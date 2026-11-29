@@ -16,95 +16,68 @@
 <meta name="twitter:description" content="One call per action. Counted outside the company that ran it.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
-<link rel="icon" href="/stk-icon-512-dark.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.dc35048.css">
+<link rel="stylesheet" href="/site.479fbfd.css">
 </head>
 <body class="home">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/#keys">Keys</a></nav>
 </div></header>
-<div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/docs">Docs</a></li>
-<li><a href="/price">Price</a></li>
-<li><a href="/terms">Terms</a></li>
-</ul></nav></div>
 <main class="wrap">
 <style>
-/* The first page (stage 4, CEO 2026-11-28): the words first, white; then the numbers, apart, on the dark band. Spaces 8, 16, 24, 40, 64 or 96 px.
-   Gutter = var(--pad). Content at most 720 px wide; 960 px from 900 px. */
-:root{--sec:96px;--black:96px;--measure:720px;--round:20px}
-@media (min-width:900px){:root{--sec:144px;--black:144px;--measure:960px;--round:28px}}
+/* the first page (CEO 2026-11-29): one column of 880 px, everything on its left edge; spacing 8, 16, 24, 48 or 96 only */
 main.wrap{max-width:none;padding-inline:0}
-.bar .wrap,footer .wrap{max-width:none}
-main > *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-/* the first screen (CEO 2026-11-24, as Visa's): the headline and one button, nothing else; the next part below the fold */
-.hero{position:relative;box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--bar) var(--pad) 96px}
-.hero h1{margin:0 auto;font-size:47.6px;font-weight:400;line-height:1.3;letter-spacing:-.025em;max-width:16em;text-wrap:balance}
-@media (min-width:768px){.hero h1{font-size:89.6px}}
-.hero .lead{margin:24px auto 0;font-size:21.85px;line-height:1.5;letter-spacing:-.01em;max-width:34em;text-wrap:balance}
-.hero .lead + .lead{margin-top:8px}
-.cue{position:absolute;left:50%;bottom:40px;width:16px;height:16px;margin-left:-8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg)}   /* more below */
-.tool{box-sizing:border-box;width:100%;max-width:36rem;margin:40px auto 0;padding:0;text-align:left}   /* the keys on the first screen, under the two lines (CEO 2026-11-27) */
-/* The numbers (stage 4, CEO 2026-11-28): apart from the words, one dark grey band, edge to edge, white words: the price and
-   Get an API key. Then the black footer */
-.cost{box-sizing:border-box;text-align:center;background:#1F1F22;color:#FFFFFF;padding:var(--sec) var(--pad)}
-.cost .in{max-width:1200px;margin:0 auto}
-.cost h2{margin:0 auto;font-size:28.75px;font-weight:400;line-height:1.3;letter-spacing:-.015em;max-width:18em;text-wrap:balance}
-@media (min-width:900px){.cost h2{font-size:40.25px}}
-.cta{display:inline-block;margin-top:32px;font-size:17.25px;line-height:1.5;padding:16px 24px;border-radius:4px;color:#000000;background:#FFFFFF;text-decoration:none}
-.tool{scroll-margin-top:var(--bar)}
-.tool p{margin:16px 0 0;font-size:17.25px;line-height:1.55}
-.tool .only{margin:8px 0 0;font-size:13.8px;color:var(--muted)}
-.tool #keysout{box-sizing:border-box;width:100%;margin:16px 0 0;border:1px solid var(--line);border-radius:4px;padding:16px}
-.tool .kt{margin:0 0 16px;font-size:17.25px}
+.col{max-width:880px;margin:0 auto;padding:calc(var(--bar) + 48px) 24px 48px;text-align:left}
+.col h1{max-width:16ch;margin:0;font-size:40px;font-weight:700;line-height:1.02;letter-spacing:-.02em}
+@media (min-width:768px){.col h1{font-size:64px}}
+.col .lead{margin:24px 0 0;font-size:20px;line-height:1.5}
+.panel{background:#f6f7f9;border:1px solid #e3e5e8;border-radius:10px;padding:24px;color:#000000}
+pre.panel{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}
+.calls{display:grid;gap:16px;margin:48px 0 0;min-width:0}
+.calls pre{min-width:0}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0 0}
+.nums .n{display:block;font-size:44px;line-height:1.1;font-weight:400;font-variant-numeric:tabular-nums}
+.nums .l{display:block;margin-top:8px;font-size:12px;color:#7a7f87}
+.terms{margin:16px 0 0;font-size:13px;color:#7a7f87}
+.terms a{color:inherit}
+.tool{width:100%;margin:48px 0 0;padding:0;text-align:left;scroll-margin-top:var(--bar)}
+.tool #kf{display:flex;margin:0;max-width:560px}
+.tool #kf input{flex:1 1 auto;min-width:0;height:56px;margin:0;padding:0 16px;font:inherit;font-size:16px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-right:0;border-radius:10px 0 0 10px}
+.tool #kf button{height:56px;margin:0;padding:0 24px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:1px solid #111111;border-radius:0 10px 10px 0;cursor:pointer;white-space:nowrap}
+.tool #kf[hidden],.tool [hidden]{display:none}
+.tool p{margin:16px 0 0;font-size:16px;line-height:1.5}
+.tool #ks:empty{display:none}
+.tool #keysout{margin:16px 0 0;border:1px solid #e3e5e8;border-radius:10px;padding:16px}
+.tool .kt{margin:0 0 16px;font-size:16px}
 .tool .krow{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px;align-items:start;margin:0 0 16px}
 .tool .krow:last-child{margin:0}
-.tool .kl{font-size:14.95px;line-height:1.6;color:var(--muted)}
-.tool .kv{font-family:var(--mono);font-size:13.8px;line-height:1.6;overflow-wrap:anywhere;word-break:break-all;min-width:0}   /* a long key wraps and stays readable */
-.tool .copy{font:inherit;font-size:13.8px;line-height:1.5;padding:4px 12px;border-radius:4px;color:var(--ink);background:var(--bg);border:1px solid var(--line);cursor:pointer}
+.tool .kl{font-size:14px;line-height:1.6;color:#7a7f87}
+.tool .kv{font-family:var(--mono);font-size:13px;line-height:1.6;overflow-wrap:anywhere;word-break:break-all;min-width:0}
+.tool .copy{font:inherit;font-size:13px;line-height:1.5;padding:8px 16px;border-radius:10px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;cursor:pointer}
 @media (max-width:479px){.tool .krow{grid-template-columns:1fr auto}.tool .kl{grid-column:1 / -1}}
-.tool #pricenote2{margin:16px 0 0;font-size:14.95px;line-height:1.5;color:var(--muted)}
-.tool #pricenote2 a{color:inherit}
-.tool button{font:inherit;font-size:16.1px;line-height:1.5;border-radius:4px;padding:8px 16px;color:var(--bg);background:var(--ink);border:1px solid var(--ink);cursor:pointer}
-.tool #kf{display:flex;flex-wrap:wrap;gap:16px;margin:0}
-.tool #kf input{flex:1 1 14rem;min-width:0;font:inherit;font-size:18.4px;line-height:1.5;border-radius:4px;padding:8px 16px;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
-.tool #ks:empty{display:none}
-.tool #kf[hidden],.tool [hidden]{display:none}   /* keys taken: the form to take them is gone */
+.tool #pricenote,.tool #pricenote2,.tool #banknote{margin:16px 0 0;font-size:14px;line-height:1.5;color:#7a7f87}
+.tool #pricenote a,.tool #pricenote2 a{color:inherit}
 .tool #pay{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0}
-.tool #banknote{margin:8px 0 0;font-size:13.8px;line-height:1.5;color:var(--muted)}
-.tool #pricenote{margin:16px 0 0;font-size:14.95px;line-height:1.5;color:var(--muted)}
-.tool #pricenote a{color:inherit}
-footer.dark{padding-block:var(--black)}
-footer .toplinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;justify-content:normal;text-align:left;max-width:var(--measure);margin:0 auto}
-@media (min-width:900px){footer .toplinks{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}}
-footer .toplinks h2{margin:0 0 16px;font-size:14.95px;line-height:1.5}
-footer .toplinks li{margin:0 0 8px;font-size:17.25px;line-height:1.5}
-/* the section on top (CEO 2026-11-29): the line, the price, one call and its receipt, the way to a key */
-.first{box-sizing:border-box;max-width:var(--measure);margin:0 auto;padding:calc(var(--bar) + 64px) var(--pad) 64px;text-align:center}
-.first h1{margin:0 auto;font-size:47.6px;font-weight:400;line-height:1.3;letter-spacing:-.025em}
-@media (min-width:768px){.first h1{font-size:89.6px}}
-.first .lead{margin:24px auto 0;font-size:21.85px;line-height:1.5}
-.first pre.code{margin:40px 0 0;text-align:left;overflow-x:auto}
-.first .tool{margin:40px auto 0}
+.tool #pay button{height:56px;padding:0 24px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:0;border-radius:10px;cursor:pointer}
 </style>
-<section class="first" aria-labelledby="first-line">
+<section class="col" aria-labelledby="first-line">
 <h1 id="first-line">We count what the world's AI finishes.</h1>
-<p class="lead">One call per action. Counted outside the company that ran it. $0.30 each.</p>
-<pre class="code">SEAL=$({ openssl rand 32; printf 'your row'; } | shasum -a 256 | cut -c1-64)
-curl -s https://api.stk-evidence.com/v1/count \
-  -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" \
-  -d "{\"unit\": \"refund_decision\", \"seal\": \"$SEAL\", \"recorded_ms\": $(date +%s)000}"
-
-{"receipt": {"v": 4, "seal": "c424ecb4caafcc017188dcc8f1396362bccfa928a9b6a9f822f9b09ec80e8aa9", "time_ms": 1795926544444, "recorded_ms": 1795926544000, "unit": "refund_decision", "account": "642a36da29004570", "which_key": "test", "kid": "20261129-fd18ead5"}, "sig": "DgDro7M/D4LtopjK5ODXI0xIj/IkBxu6hgc/En0APYuRZpg6c2lJ7VSQPUSqFr7RVeEVvlLYs1T/lk9SyV57Bw=="}</pre>
+<p class="lead">One call per action. $0.30 each.</p>
 <div class="tool" id="keys" role="region" aria-label="Get an API key">
 <form id="kf"><input id="em" type="email" required autocomplete="email" placeholder="email" aria-label="email"><button type="submit">Get an API key</button></form>
-<p class="only">Email only.</p>
 <p id="ks" role="status"></p>
 <div id="keysout" hidden></div>
 </div>
+<p class="terms"><a href="/terms">Terms</a></p>
+<div class="calls" aria-label="One call">
+<pre class="panel code">SEAL=$({ openssl rand 32; printf 'your row'; } | shasum -a 256 | cut -c1-64)
+curl -s https://api.stk-evidence.com/v1/count \
+  -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" \
+  -d "{\"unit\": \"refund_decision\", \"seal\": \"$SEAL\", \"recorded_ms\": $(date +%s)000}"</pre>
+<pre class="panel code">{"receipt": {"v": 4, "seal": "c424ecb4caafcc017188dcc8f1396362bccfa928a9b6a9f822f9b09ec80e8aa9", "time_ms": 1795926544444, "recorded_ms": 1795926544000, "unit": "refund_decision", "account": "642a36da29004570", "which_key": "test", "kid": "20261129-fd18ead5"}, "sig": "DgDro7M/D4LtopjK5ODXI0xIj/IkBxu6hgc/En0APYuRZpg6c2lJ7VSQPUSqFr7RVeEVvlLYs1T/lk9SyV57Bw=="}</pre>
+</div>
+<div class="nums panel" role="group" aria-label="Counted so far"><div><span class="n" id="n-companies">0</span><span class="l">companies</span></div><div><span class="n" id="n-actions">0</span><span class="l">actions counted</span></div></div>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 <script>
@@ -177,25 +150,26 @@ curl -s https://api.stk-evidence.com/v1/count \
       addEventListener('focus', function(){ check(''); });
     }, function(){ s.textContent = 'STK cannot be reached. Try again in a minute.'; });
   };
+  if (self.fetch) fetch('https://api.stk-evidence.com/v1/roster').then(function(r){ return r.json(); }).then(function(j){   // the two numbers as built, read again
+    var cs = (j && j.companies) || [], n = 0;
+    cs.forEach(function(x){ if (x.verified === true) n += Number(x.actions_counted) || 0; });
+    document.getElementById('n-companies').textContent = cs.length.toLocaleString('en-US');
+    document.getElementById('n-actions').textContent = n.toLocaleString('en-US');
+  }, function(){});
 })();
 </script>
 </main>
 <footer class="dark"><div class="wrap">
-<nav class="toplinks" aria-label="Pages"><div class="group"><h2>Docs</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
-<div class="group"><h2>The tool</h2><ul><li><a href="/price">Price</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/ask">When you would ask a person</a></li></ul></div>
-<div class="group"><h2>The institution</h2><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/dpa">Data Processing Agreement</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
-<div class="group"><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div></nav>
+<div class="head">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+<p class="last">We count what the world's AI finishes.</p>
+<a class="get" href="/#keys">Get an API key</a>
+</div>
+<div class="top">
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/vendors">For AI vendors</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/ask">When you would ask a person</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+</div>
+<div class="end"><p>© 2026 STK</p></div>
 </div></footer>
-<script>
-(function(){
-  var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
-  function line(){ bar.classList.toggle('scrolled', scrollY > 0); }
-  addEventListener('scroll', line, {passive: true}); line();
-  function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
-  btn.addEventListener('click', function(){ open(menu.hidden); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
-  menu.addEventListener('click', function(e){ if (e.target.closest('a')) open(false); });
-})();
-</script>
 </body>
 </html>

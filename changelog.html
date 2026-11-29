@@ -16,22 +16,14 @@
 <meta name="twitter:description" content="One timeline, newest first: every change to the service, every mistake STK found in itself.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
-<link rel="icon" href="/stk-icon-512-dark.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.dc35048.css">
+<link rel="stylesheet" href="/site.479fbfd.css">
 </head>
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/#keys">Keys</a></nav>
 </div></header>
-<div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/docs">Docs</a></li>
-<li><a href="/ledger">The ledger</a></li>
-<li><a href="/vendors">For AI vendors</a></li>
-<li><a href="/price">Price</a></li>
-<li><a href="/changelog" aria-current="page">Changelog</a></li>
-</ul></nav></div>
 <main class="wrap">
 <style>
 .k{display:inline-block;min-width:7.5em;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid currentColor;text-align:center;white-space:nowrap}
@@ -49,6 +41,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Our mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-11-29T06:15:36Z" data-kind="change"><td>2026-11-29 06:15:36</td><td><span class="k k-change">Change</span></td><td>The site, to be used: on every page the same bar, Docs, Pricing, Ledger and Keys, one column of 880 px, and a footer of two columns with every page in it. The first page: the line, the price, the keys, the call and a real answer, and two numbers from <code>GET /v1/roster</code> (the companies listed, and the actions counted for them). Two pages: <a href="/who">Who, What &amp; Why</a> and <a href="/if-stk-disappears">If STK disappears</a>. STK's address is contact@stk-evidence.com. Every page reads with scripts off; no font, no large image.</td></tr>
 <tr data-at="2026-11-29T05:35:38Z" data-kind="change"><td>2026-11-29 05:35:38</td><td><span class="k k-change">Change</span></td><td>Deployed: the change above is what STK runs. <code>POST /v1/count</code> answers the receipt and its signature, nothing else; the public keys are at <code>GET /v1/keys</code>.</td></tr>
 <tr data-at="2026-11-29T05:09:52Z" data-kind="change"><td>2026-11-29 05:09:52</td><td><span class="k k-change">Change</span></td><td><code>POST /v1/count</code> answers the receipt and its signature, and nothing else; a count STK does not sign is an HTTP error (402, 429 or 503) with <code>{"error", "message"}</code>. STK takes <code>recorded_ms</code> as written, and bills every count it signs for a live key. The public keys are at <code>GET /v1/keys</code>. The files STK shipped, the past versions and the pages that told of them are taken off; what STK receives, its known limits and how to call it from your own code or AWS Lambda are on <a href="/docs">Docs</a>, with thirty lines that check a receipt. Not deployed yet.</td></tr>
 <tr data-at="2026-11-29T03:51:47Z" data-kind="change"><td>2026-11-29 03:51:47</td><td><span class="k k-change">Change</span></td><td>Deployed: the changes of 2026-11-28 above are now what STK runs. <code>POST /v1/count</code> counts every action your AI finishes, at $0.30; <code>POST /v1/ask</code> answers 404.</td></tr>
@@ -213,10 +206,10 @@
 <tr data-at="2026-11-21T05:52:14Z" data-kind="change"><td>2026-11-21 05:52:14</td><td><span class="k k-change">Change</span></td><td>The first page has three short blocks: the tool, the rules, and the institution (who approves the rules: STK's operator; when they can change; that no version is deleted), each with one link. The Price page no longer works out what a company would save: it gives the price and how it is worked out (35% of the published cost of the same action performed by a person, with its source).</td></tr>
 <tr data-at="2026-11-21T05:45:33Z" data-kind="mistake"><td>2026-11-21 05:45:33</td><td><span class="k k-mistake">Our mistake</span></td><td>The Price page's description, the text search engines show, still said "Invoice on the first, card, thirty days", from monthly billing. Billing has been weekly since 2026-11-19: each week (Monday to Sunday, UTC) is invoiced the next Monday and charged that day. The description now says so.</td></tr>
 <tr data-at="2026-11-21T05:30:30Z" data-kind="mistake"><td>2026-11-21 05:30:30</td><td><span class="k k-mistake">Our mistake</span></td><td>The rules pages said that in US financial rules the law does not name a person, and that the law naming a person for financial actions is European and British. That holds for US federal law, not for all US law: Colorado (C.R.S. § 6-1-1705, meaningful human review of a consequential decision, including a financial or lending service) and California's rules under the CCPA (11 CCR § 7221(b), an appeal to a human reviewer offered in place of an opt-out) name a person, both from 2027-01-01. The sentence now says so. The rules pages also now say which US states' laws have been read; the others are being read, and until then STK does not say that the rules follow every law that names a person. The rules are unchanged.</td></tr>
+<tr data-at="2026-11-21T05:00:00Z" data-kind="change"><td>2026-11-21 05:00</td><td><span class="k k-change">Change</span></td><td>The site in two layers. The first page: what STK is, the version of the rules with its SHA-256, and two entries by industry. The rules page: each action on one line, its side and why (a law names a person, or no law does), linking to a page of its own with the law, its official text, the clock and duties, the names by industry and the two industries' difference. Everything else of the rules page moved to The rules in full, under Docs; the key form moved to Docs. Removed: the setup guides for Zendesk, Genesys Cloud, Salesforce Agentforce and Intercom Fin (they said little beyond "not known"), the duplicate lists of certifications (kept on Vendor review), a duplicate contact line, sentences written twice, and a paragraph on how the monthly report may be used. The rules and the price are unchanged.</td></tr>
 <tr data-at="2026-11-21T04:39:31Z" data-kind="change"><td>2026-11-21 04:39:31</td><td><span class="k k-change">Change</span></td><td>The first page is shorter: STK, its headline, one sentence on what STK is, the version of the rules (its hash is on the rules page), the two entries by industry, and five links: Rules, Docs, Price, Contact, All pages. Every page is listed on All pages; no page was removed.</td></tr>
 <tr data-at="2026-11-21T04:30:09Z" data-kind="change"><td>2026-11-21 04:30:09</td><td><span class="k k-change">Change</span></td><td>Deployed: when a company's customer is deleted at Stripe, its day's counts are dropped and written to STK's log, the other companies' days are written as before, and <code>/v1/health</code> stays <code>ok: true</code>. The card page now returns to Docs, where the key form is; under a grant, a late answer STK did not sign leaves a <code>not_signed</code> line; the invoice footer no longer says that Stripe emails you. Known limits say what a load test found: 300 of 450 company-days billed less than the test counted, by 1.32% in all, none more, the cause not known. The rules and the price are unchanged.</td></tr>
 <tr data-at="2026-11-21T04:30:09Z" data-kind="change"><td>2026-11-21 04:30:09</td><td><span class="k k-change">Change</span></td><td>What counts as an unexpected stop of STK's server changed. Before: any start after 00:15 UTC, or one without a clean stop before it. Now: a deploy (a start running another commit) is not a stop, at any hour; only a start of the same commit again (a crash, a kill, a restart) is. Why: with the grant, stk.py and stk.mjs finish and queue the seals while a deploy starts the server, so a deploy does not stop a company's work. Deploys are made at any time of day, each in this Changelog. Counted again by the new rule: the two starts recorded as unexpected, 2026-11-19 03:10 and 2026-11-21 02:55 UTC, were both deploys (by Render's deploy history), so 0 unexpected stops in the last 250 days. They are kept in the record as deploys, not removed. <code>/v1/health</code> was <code>ok: false</code> from 03:15 UTC today by the old rule; it is judged again by the new one from this deploy.</td></tr>
-<tr data-at="2026-11-21T05:00:00Z" data-kind="change"><td>2026-11-21 05:00</td><td><span class="k k-change">Change</span></td><td>The site in two layers. The first page: what STK is, the version of the rules with its SHA-256, and two entries by industry. The rules page: each action on one line, its side and why (a law names a person, or no law does), linking to a page of its own with the law, its official text, the clock and duties, the names by industry and the two industries' difference. Everything else of the rules page moved to The rules in full, under Docs; the key form moved to Docs. Removed: the setup guides for Zendesk, Genesys Cloud, Salesforce Agentforce and Intercom Fin (they said little beyond "not known"), the duplicate lists of certifications (kept on Vendor review), a duplicate contact line, sentences written twice, and a paragraph on how the monthly report may be used. The rules and the price are unchanged.</td></tr>
 <tr data-at="2026-11-21T03:40:00Z" data-kind="mistake"><td>2026-11-21 03:40</td><td><span class="k k-mistake">Our mistake</span></td><td>From 02:57 UTC, The rules said that a seal sent again after the API restarted is counted and billed again. It is counted again, but not billed twice: a restart day is billed the larger of the counts before and after the restart, not their sum. Known limits and the Terms now say the same in one way: a bill can come out lower than the number of actions STK permitted, and cannot come out higher.</td></tr>
 <tr data-at="2026-11-21T02:56:12Z" data-kind="change"><td>2026-11-21 02:56:12</td><td><span class="k k-change">Change</span></td><td>A grant: each answer of STK now carries one, signed, for 10 minutes. While it holds and STK cannot be reached, stk.py and stk.mjs finish what the rules say finish and send the seal from a queue (at most 10,000) when STK answers again; the grant expired or the queue full, escalate, as before. Receipts now have two times: when the library recorded the action (the company's claim) and when STK signed (what STK attests); they differ only for a seal that waited in the queue, and the receipt shows both. Each seal of a day is now counted once; past the number of seals STK can hold for a day, STK does not sign. Until now, past about 20 million seals in a day, some were signed and not billed. The DPA no longer shows a street address (a signed copy with the full registered address on request), and its contact is email. The rules are unchanged.</td></tr>
 <tr data-at="2026-11-21T02:36:00Z" data-kind="mistake"><td>2026-11-21 02:36</td><td><span class="k k-mistake">Our mistake</span></td><td>We deleted 200 test companies of a load test from Stripe while the server still held their counts. Its writes of those counts then failed, and <code>/v1/health</code> answered <code>ok: false</code> from 02:36 UTC until the server started again at a deploy at 02:55 UTC the same day. Signing went on: no server error in that time. It is the second time: the rule was to delete test companies only after the server lets go of their counts, and we deleted them after their last write instead.</td></tr>
@@ -235,60 +228,25 @@
 <tr data-at="2026-11-18T09:45:29Z" data-kind="mistake"><td>2026-11-18 09:45:29</td><td><span class="k k-mistake">Our mistake</span></td><td>Some sentences on this site did not say what STK and its files do. Corrected: an account is deleted 30 days after it was made if its <em>live</em> key was never used (a finish with the test key does not keep it); the permission kept for an answer that came after <code>ask()</code> returned is followed by a <code>joined</code> line, not marked <code>cancelled</code>; when an answer never reached your code, no line is kept for it; lines go to standard output only when the folder cannot be written; a start after 00:15 UTC, or one without a clean stop before it, is counted as an unexpected stop. What it could do to you: an account used only with the test key, kept on the strength of the old sentence, would be deleted after 30 days. Nothing was billed differently.</td></tr>
 <tr data-at="2026-11-18T09:15:24Z" data-kind="notice"><td>2026-11-18 09:15:24</td><td><span class="k k-notice">Notice</span></td><td>From today: each company's count of the day is written to Stripe every 2 minutes, and a day STK's server starts again on is billed as the larger count before or after the start, less every person joining that day (it was billed nothing). A live key is signed up to 20,000,000 permissions a day (it was 100,000); the limit for all accounts together is gone. The same seal sent twice the same day is signed again, and counted once. An address whose keys were never used can take keys again 10 minutes after they were made. stk.py and stk.mjs keep each line before <code>ask()</code> returns, write the row one way in both, read an intent without spaces around it and in lower case, and keep a <code>not_listed</code> line for an intent on no list; stk_verify.py marks a test key's row as not a live permission. STK counts its server's unexpected stops: more than 1 in 250 days makes <code>/v1/health</code> say <code>ok</code> false for 24 hours.</td></tr>
 <tr data-at="2026-11-17T16:53:22Z" data-kind="notice"><td>2026-11-17 16:53:22</td><td><span class="k k-notice">Notice</span></td><td>From today, Stripe keeps your account, the keys' hashes, each day's count, STK's public keys and the reports, as Subprocessors says.</td></tr>
-<tr data-at="2026-11-17T05:25:00Z" data-kind="mistake"><td>2026-11-17 05:25:00</td><td><span class="k k-mistake">Our mistake</span></td><td>From about 04:25 to 05:25 UTC, STK's API answered every call with 503. STK's own work had used up the storage the API wrote to. What it could do to you: every ask got no answer, so stk.py and stk.mjs answered escalate and your code handed the conversation to a person. Fixed at 05:25 UTC the same day.</td></tr>
 <tr data-at="2026-11-17T13:27:48Z" data-kind="notice"><td>2026-11-17 13:27:48</td><td><span class="k k-notice">Notice</span></td><td>From 2026-12-01, the company that serves this site changes from Vercel to GitHub, and the domain's DNS from Vercel to Name.com.</td></tr>
-<tr id="none"><td colspan="3">Nothing yet.</td></tr>
+<tr data-at="2026-11-17T05:25:00Z" data-kind="mistake"><td>2026-11-17 05:25:00</td><td><span class="k k-mistake">Our mistake</span></td><td>From about 04:25 to 05:25 UTC, STK's API answered every call with 503. STK's own work had used up the storage the API wrote to. What it could do to you: every ask got no answer, so stk.py and stk.mjs answered escalate and your code handed the conversation to a person. Fixed at 05:25 UTC the same day.</td></tr>
 </tbody>
 </table></div>
-<p id="more">A signing key made invalid is added to this timeline from <code>GET /v1/keys</code> each time this page opens.</p>
+<p id="more">A signing key made invalid is in this timeline from <code>GET /v1/keys</code>, as it answered when this page was last published.</p>
+
 </div>
-<script>
-(function(){
-  var t = document.getElementById('rows');
-  var label = {mistake: 'Our mistake', notice: 'Notice', change: 'Change'};
-  function row(at, kind, what){
-    var tr = document.createElement('tr'); tr.setAttribute('data-at', at); tr.setAttribute('data-kind', kind);
-    var a = document.createElement('td'); a.textContent = at.replace('T', ' ').replace('Z', '');
-    var b = document.createElement('td'); var s = document.createElement('span'); s.className = 'k k-' + kind; s.textContent = label[kind]; b.appendChild(s);
-    var c = document.createElement('td'); c.textContent = what;
-    tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); return tr;
-  }
-  function sort(){
-    var rs = Array.prototype.slice.call(t.querySelectorAll('tr[data-at]'));
-    var none = document.getElementById('none'); if (none && rs.length) none.remove();
-    rs.sort(function(x, y){ return x.getAttribute('data-at') < y.getAttribute('data-at') ? 1 : -1; }).forEach(function(r){ t.appendChild(r); });
-  }
-  sort();
-  fetch('https://api.stk-evidence.com/v1/keys', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(h){
-    if (!h || !Array.isArray(h.keys)) return;
-    h.keys.filter(function(k){ return k.invalid; }).forEach(function(k){ t.appendChild(row(k.invalid, 'mistake', 'The signing key of ' + k.day + ' (' + k.kid + ') was made invalid: no receipt of that day checks with STK\'s keys any more. ' + (k.invalid_note || ''))); });
-    sort();
-  }, function(){});
-})();
-</script>
 </main>
 <footer class="dark"><div class="wrap">
-<div class="top">
-<div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li></ul></div>
-<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/ask">When you would ask a person</a></li></ul></div>
-<div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
-<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
-<div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
+<div class="head">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+<p class="last">We count what the world's AI finishes.</p>
+<a class="get" href="/#keys">Get an API key</a>
 </div>
-<div class="end"><p>© 2026 STK</p>
-<p class="last">We count what the world's AI finishes.</p></div>
+<div class="top">
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/vendors">For AI vendors</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/ask">When you would ask a person</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+</div>
+<div class="end"><p>© 2026 STK</p></div>
 </div></footer>
-<script>
-(function(){
-  var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
-  function line(){ bar.classList.toggle('scrolled', scrollY > 0); }
-  addEventListener('scroll', line, {passive: true}); line();
-  function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
-  btn.addEventListener('click', function(){ open(menu.hidden); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
-  menu.addEventListener('click', function(e){ if (e.target.closest('a')) open(false); });
-})();
-</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* shared by every page. White, with a little black: the API band, the menu and the footer. Text and lines only. */
+/* shared by every page. White, with a little black: the footer. Text and lines only; no font, no image, no script. */
 :root{--bg:#FFFFFF;--ink:#000000;--muted:#6E6E73;--line:#E5E5EA;
   --sans:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -7,9 +7,6 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar) - 1px)}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-html.locked{overflow:hidden}
-html.locked .bar{--bg:#000000;--ink:#FFFFFF;--line:#1F1F22;background:var(--bg)}
-html.locked .burger{color:var(--ink)}
 body{font-family:var(--sans);font-size:15px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;font-variant-numeric:tabular-nums}
 body.page{padding-top:var(--bar)}
 ::selection{background:var(--ink);color:var(--bg)}
@@ -17,32 +14,20 @@ a{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);tex
 a:hover{text-decoration-color:var(--ink)}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 code,pre,kbd{font-family:var(--mono);font-size:.9em}
-.wrap{max-width:calc(1080px + 2 * var(--pad));margin:0 auto;padding-inline:var(--pad)}
+.wrap{max-width:880px;margin:0 auto;padding-inline:24px}   /* one column of 880 px on every page: every left edge on one line (CEO 2026-11-29) */
 
 /* the bar: the mark on the left, the button on the right; a line under it once the page has moved */
-.bar{position:fixed;inset:0 0 auto 0;z-index:20;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s}
-.bar.scrolled{border-bottom-color:var(--line)}
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding-top:8px}
 .mark{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 .mark .case{display:block;border:2px solid var(--ink);border-radius:8px;padding:2.5px}
 .mark .cell{display:block;background:var(--ink);color:var(--bg);border-radius:4px;font-size:13px;line-height:1;font-weight:700;letter-spacing:.07em;padding:5px 11px 5px 12px}
 .mark .nub{display:block;width:3.5px;height:10px;margin-left:1px;background:var(--ink);border-radius:0 2px 2px 0}
-.burger{position:relative;z-index:25;width:40px;height:40px;margin-right:-10px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
-.burger span{position:absolute;left:11px;width:18px;height:0;border-top:1.5px solid currentColor;transition:transform .2s,opacity .2s}
-.burger span:nth-child(1){top:14px}
-.burger span:nth-child(2){top:19.5px}
-.burger span:nth-child(3){top:25px}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.bar .links{display:flex;gap:4px 20px;flex-wrap:wrap;justify-content:flex-end;font-size:15px}
+.bar .links a{color:var(--ink);text-decoration:none;padding-block:8px}
+.bar .links a:hover,.bar .links a[aria-current="page"]{text-decoration:underline}
 
 /* the list behind the button: the whole screen, black, one page a line */
-.menu{position:fixed;inset:0;z-index:15;--bg:#000000;--ink:#FFFFFF;--muted:#8A8A8E;--line:#1F1F22;background:var(--bg);color:var(--ink);overflow-y:auto;padding:calc(var(--bar) + 24px) 0 40px}
-.menu[hidden]{display:none}
-.menu ul{list-style:none;margin:0;padding:0}
-.menu li{border-bottom:1px solid var(--line)}
-.menu a{display:block;padding-block:16px;font-size:24px;line-height:1.25;color:var(--ink);text-decoration:none}
-.menu a[aria-current="page"],.menu a:hover{color:var(--muted)}
 
 /* the pages: one column of text, tables as ruled lines */
 .doc{max-width:720px;padding-block:56px 72px}
@@ -65,24 +50,20 @@ code,pre,kbd{font-family:var(--mono);font-size:.9em}
 .doc td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc td:last-child,.doc th:last-child{padding-right:0}
 
-/* the footer: black; the mark, then the groups side by side, each a heading and its links one under another */
-footer{padding-block:72px 48px;border-top:0}
-footer .top{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}
-footer .brand{grid-column:1/-1}
-footer h2{margin:0 0 16px;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:.04em}
+/* the footer (CEO 2026-11-29): the mark, the line and Get an API key, as HIBP's; then two columns of equal width */
+footer{padding:64px 0 48px;border-top:0}
+footer .head{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+footer .head .last{margin:0;font-size:20px;line-height:1.3;color:var(--ink)}
+footer .get{display:inline-block;padding:16px 24px;border-radius:10px;background:#FFFFFF;color:#111111;text-decoration:none;font-size:16px;line-height:1}
+footer .top{display:grid;grid-template-columns:1fr 1fr;gap:48px 24px;margin-top:64px}
+footer h2{margin:0 0 8px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#7a7f87}
 footer ul{list-style:none;margin:0;padding:0}
-footer li{margin:0 0 12px;font-size:15px;line-height:1.4}
-footer li a{text-decoration:none}
+footer li{margin:0;font-size:15px;line-height:2.2}
+footer li a{color:#c9ccd1;text-decoration:none}
 footer li a:hover{text-decoration:underline}
-footer .end{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-footer .end p{margin:0 0 6px}
-footer .last{color:var(--ink)}
-footer .toplinks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;font-size:15px}
-footer .toplinks a{text-decoration:none}
-footer .toplinks a:hover{text-decoration:underline}
+footer .end{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:#7a7f87;font-size:13px}
+footer .end p{margin:0}
 @media (min-width:768px){
-  footer .top{grid-template-columns:1.3fr repeat(5,1fr);gap:0 24px}
-  footer .brand{grid-column:auto}
 }
 @media (min-width:900px){
   :root{--pad:48px;--bar:96px}
