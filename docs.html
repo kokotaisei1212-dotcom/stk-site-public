@@ -54,6 +54,14 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
   -d '{"unit": "refund_decision", "seal": "&lt;64 hex characters&gt;", "recorded_ms": 1795926544000}'</pre>
 <p>There is no limit, no range and no comparison: every seal is counted, once a day (UTC). The same seal again the same day is signed again and not counted again: when your code gets no answer, it sends the same seal again.</p>
 
+<h2 id="not-done">What STK does not do</h2>
+<p>STK does not watch your AI. We count what you send, when you send it, and sign it.</p>
+<p>We cannot know about actions you do not send. A count you never make does not exist, and it will not show up on your bill.</p>
+<p>Inside a vendor's product, what is counted is what the vendor reported.</p>
+
+<h2 id="compare">Check us against your own count</h2>
+<p>Compare your own count with the ledger every day. A missing count never raises your bill, so nothing will tell you it is missing except this comparison.</p>
+
 <h2 id="receive">What STK receives</h2>
 <ul>
 <li><code>unit</code>: the name of what your company counts; lowercase letters, digits, <code>_</code> and <code>.</code>, at most 64, starting with a letter.</li>

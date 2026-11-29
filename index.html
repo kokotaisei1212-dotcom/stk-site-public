@@ -26,58 +26,69 @@
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-11-29): one column of 880 px, everything on its left edge; spacing 8, 16, 24, 48 or 96 only */
+/* the first page (CEO 2026-11-29): one column of 880 px, everything on its left edge; four groups, 12 px inside a group,
+   72 px between groups (A the line, B the keys, C the call, D the numbers) */
 main.wrap{max-width:none;padding-inline:0}
-.col{max-width:880px;margin:0 auto;padding:calc(var(--bar) + 48px) 24px 48px;text-align:left}
-.col h1{max-width:16ch;margin:0;font-size:40px;font-weight:700;line-height:1.02;letter-spacing:-.02em}
-@media (min-width:768px){.col h1{font-size:64px}}
-.col .lead{margin:24px 0 0;font-size:20px;line-height:1.5}
-.panel{background:#f6f7f9;border:1px solid #e3e5e8;border-radius:10px;padding:24px;color:#000000}
-pre.panel{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}
-.calls{display:grid;gap:16px;margin:48px 0 0;min-width:0}
-.calls pre{min-width:0}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0 0}
+.col{max-width:880px;margin:0 auto;padding:calc(var(--bar) + 72px) 24px 72px;text-align:left}
+.g{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:72px 0 0;min-width:0}
+.g:first-child{margin-top:0}
+.col h1{margin:0;font-size:clamp(28px, 7.4vw, 60px);font-weight:700;line-height:1.02;letter-spacing:-.02em}
+.col h1 span{white-space:nowrap}
+.col .lead{margin:0;font-size:20px;line-height:1.5}
+.panel{background:#f6f7f9;border:1px solid #e3e5e8;border-radius:10px;color:#000000}
+.calls{padding:0;overflow:hidden}
+.calls pre{margin:0;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre;min-width:0}
+.calls pre + pre{border-top:1px solid #e3e5e8}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
 .nums .n{display:block;font-size:44px;line-height:1.1;font-weight:400;font-variant-numeric:tabular-nums}
-.nums .l{display:block;margin-top:8px;font-size:12px;color:#7a7f87}
-.terms{margin:16px 0 0;font-size:13px;color:#7a7f87}
+.nums .l{display:block;margin-top:12px;font-size:12px;color:#7a7f87}
+.terms{margin:0;font-size:13px;color:#7a7f87}
 .terms a{color:inherit}
-.tool{width:100%;margin:48px 0 0;padding:0;text-align:left;scroll-margin-top:var(--bar)}
-.tool #kf{display:flex;margin:0;max-width:560px}
-.tool #kf input{flex:1 1 auto;min-width:0;height:56px;margin:0;padding:0 16px;font:inherit;font-size:16px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-right:0;border-radius:10px 0 0 10px}
-.tool #kf button{height:56px;margin:0;padding:0 24px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:1px solid #111111;border-radius:0 10px 10px 0;cursor:pointer;white-space:nowrap}
+.tool{width:100%;margin:0;padding:0;text-align:left;scroll-margin-top:var(--bar)}
+.tool #kf{display:flex;margin:0;max-width:520px}
+.tool #kf input{flex:0 1 360px;min-width:0;height:56px;margin:0;padding:0 16px;font:inherit;font-size:16px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-right:0;border-radius:10px 0 0 10px}
+.tool #kf button{flex:0 0 auto;height:56px;margin:0;padding:0 24px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:1px solid #111111;border-radius:0 10px 10px 0;cursor:pointer;white-space:nowrap}
 .tool #kf[hidden],.tool [hidden]{display:none}
-.tool p{margin:16px 0 0;font-size:16px;line-height:1.5}
+.tool p{margin:12px 0 0;font-size:16px;line-height:1.5}
 .tool #ks:empty{display:none}
-.tool #keysout{margin:16px 0 0;border:1px solid #e3e5e8;border-radius:10px;padding:16px}
-.tool .kt{margin:0 0 16px;font-size:16px}
-.tool .krow{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px;align-items:start;margin:0 0 16px}
+.tool #keysout{margin:12px 0 0;border:1px solid #e3e5e8;border-radius:10px;padding:12px}
+.tool .kt{margin:0 0 12px;font-size:16px}
+.tool .krow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;margin:0 0 12px}
 .tool .krow:last-child{margin:0}
 .tool .kl{font-size:14px;line-height:1.6;color:#7a7f87}
 .tool .kv{font-family:var(--mono);font-size:13px;line-height:1.6;overflow-wrap:anywhere;word-break:break-all;min-width:0}
-.tool .copy{font:inherit;font-size:13px;line-height:1.5;padding:8px 16px;border-radius:10px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;cursor:pointer}
+.tool .copy{font:inherit;font-size:13px;line-height:1.5;padding:0 12px;border-radius:10px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;cursor:pointer}
 @media (max-width:479px){.tool .krow{grid-template-columns:1fr auto}.tool .kl{grid-column:1 / -1}}
-.tool #pricenote,.tool #pricenote2,.tool #banknote{margin:16px 0 0;font-size:14px;line-height:1.5;color:#7a7f87}
+.tool #pricenote,.tool #pricenote2,.tool #banknote{margin:12px 0 0;font-size:14px;line-height:1.5;color:#7a7f87}
 .tool #pricenote a,.tool #pricenote2 a{color:inherit}
-.tool #pay{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0}
+.tool #pay{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0}
 .tool #pay button{height:56px;padding:0 24px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:0;border-radius:10px;cursor:pointer}
 </style>
 <section class="col" aria-labelledby="first-line">
-<h1 id="first-line">We count what the world's AI finishes.</h1>
+<div class="g">
+<h1 id="first-line"><span>We count what</span><br><span>the world's AI finishes.</span></h1>
 <p class="lead">One call per action. $0.30 each.</p>
+</div>
+<div class="g">
 <div class="tool" id="keys" role="region" aria-label="Get an API key">
 <form id="kf"><input id="em" type="email" required autocomplete="email" placeholder="email" aria-label="email"><button type="submit">Get an API key</button></form>
 <p id="ks" role="status"></p>
 <div id="keysout" hidden></div>
 </div>
 <p class="terms"><a href="/terms">Terms</a></p>
-<div class="calls" aria-label="One call">
-<pre class="panel code">SEAL=$({ openssl rand 32; printf 'your row'; } | shasum -a 256 | cut -c1-64)
+</div>
+<div class="g">
+<div class="calls panel" aria-label="One call">
+<pre class="code">SEAL=$({ openssl rand 32; printf 'your row'; } | shasum -a 256 | cut -c1-64)
 curl -s https://api.stk-evidence.com/v1/count \
   -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" \
   -d "{\"unit\": \"refund_decision\", \"seal\": \"$SEAL\", \"recorded_ms\": $(date +%s)000}"</pre>
-<pre class="panel code">{"receipt": {"v": 4, "seal": "c424ecb4caafcc017188dcc8f1396362bccfa928a9b6a9f822f9b09ec80e8aa9", "time_ms": 1795926544444, "recorded_ms": 1795926544000, "unit": "refund_decision", "account": "642a36da29004570", "which_key": "test", "kid": "20261129-fd18ead5"}, "sig": "DgDro7M/D4LtopjK5ODXI0xIj/IkBxu6hgc/En0APYuRZpg6c2lJ7VSQPUSqFr7RVeEVvlLYs1T/lk9SyV57Bw=="}</pre>
+<pre class="code">{"receipt": {"v": 4, "seal": "c424ecb4caafcc017188dcc8f1396362bccfa928a9b6a9f822f9b09ec80e8aa9", "time_ms": 1795926544444, "recorded_ms": 1795926544000, "unit": "refund_decision", "account": "642a36da29004570", "which_key": "test", "kid": "20261129-fd18ead5"}, "sig": "DgDro7M/D4LtopjK5ODXI0xIj/IkBxu6hgc/En0APYuRZpg6c2lJ7VSQPUSqFr7RVeEVvlLYs1T/lk9SyV57Bw=="}</pre>
 </div>
+</div>
+<div class="g">
 <div class="nums panel" role="group" aria-label="Counted so far"><div><span class="n" id="n-companies">0</span><span class="l">companies</span></div><div><span class="n" id="n-actions">0</span><span class="l">actions counted</span></div></div>
+</div>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 <script>
