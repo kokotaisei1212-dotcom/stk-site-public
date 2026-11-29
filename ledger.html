@@ -35,7 +35,6 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th></th></tr></thead>
 <tbody>
-<tr><td><code>v</code></td><td>The form of the receipt: 4.</td></tr>
 <tr><td><code>seal</code></td><td>SHA-256 of the 32 random bytes followed by your row: 64 hex.</td></tr>
 <tr><td><code>time_ms</code></td><td>When STK signed it, in milliseconds since 1970 (UTC). What STK attests, and the day it is counted for.</td></tr>
 <tr><td><code>recorded_ms</code></td><td>When your code recorded the action, in milliseconds since 1970 (UTC), as your code sent it: your own claim, not STK's, taken as written. STK does not check it against its clock.</td></tr>
@@ -87,7 +86,7 @@
 <p>With STK's public key of that day, from <a href="/keys.json">/keys.json</a>, the snippet on Docs (<a href="/docs#check">checking a receipt</a>) needs nothing else. A person given these can check, asking neither the company nor STK, that STK counted that row's action at that time (<a href="#proves">what a receipt proves, and what it does not</a>). How the company gives them is the company's choice; STK asks for nothing.</p>
 
 <h2 id="later">Seven years later</h2>
-<p>The same two checks, the same way. Public keys are never deleted: <a href="/keys.json">/keys.json</a> is only added to. Keep a copy of it with your rows.</p>
+<p>The same two checks, the same way. Keep a copy of <a href="/keys.json">/keys.json</a> with your rows.</p>
 
 <h2 id="gone">If STK is gone</h2>
 <p>With your rows, their random bytes, the receipts and a copy of <a href="/keys.json">/keys.json</a>, the snippet on Docs (<a href="/docs#check">checking a receipt</a>) checks each row with nothing of STK running.</p>
@@ -103,7 +102,7 @@
 </table></div>
 
 <h2 id="fails">When a check fails</h2>
-<p>That line is not a receipt STK can stand behind: leave it out of your count, and out of any reply to the invoice.</p>
+<p>That line is not a receipt: leave it out of your count, and out of any reply to the invoice.</p>
 
 <h2 id="returned">Where a receipt comes from</h2>
 <p>A receipt is STK's answer to <a href="/docs#count"><code>POST /v1/count</code></a>: <code>receipt</code> and <code>sig</code>, and nothing else. Your code keeps it beside your row and its random bytes.</p>
@@ -113,7 +112,7 @@
 
 <h2 id="keep">Where your rows are kept</h2>
 <p>Where your own code chooses: a file, a database, the system that holds the row. Keep each action's row, its 32 random bytes, and the receipt with its signature together, for as long as the action may need to be checked.</p>
-<p>Nobody can give one back: STK never had it. <a href="/docs#limits">Known limits</a></p>
+<p>STK never had it. <a href="/docs#limits">Known limits</a></p>
 
 <h2 id="days">What STK keeps</h2>
 <p><code>GET /v1/ledger</code> with your key gives <code>days</code>: one row a day, with the day (<code>day</code>), the day's count of seals counted (<code>counted</code>), what was billed (<code>billed</code>), whether the day has been sent to Stripe (<code>sent</code>), and whether its record in Stripe carries STK's signature over what it says (<code>verified</code>); <code>events</code>: your account's changes (new keys, keys stopped, a bank account changed, the month's email), each with <code>at</code>, <code>event</code>, <code>detail</code> and <code>outcome</code>; <code>uses</code>, the uses you declared; and <code>notice</code>, when new keys were asked for your account with another bank account. <code>from</code> and <code>to</code> (dates) choose the days, at most a year apart; without them, the last 31 days. 60 reads an hour for each account. To compare with what you kept. <a href="/docs#ledger">Docs</a></p>
@@ -127,8 +126,8 @@
 <a class="get" href="/#keys">Get an API key</a>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/vendors">For AI vendors</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/ask">When you would ask a person</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>

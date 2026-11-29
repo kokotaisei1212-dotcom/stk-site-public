@@ -31,18 +31,18 @@
 <p class="lead">Every receipt you hold stays checkable, by anyone, with nothing of STK running.</p>
 
 <h2 id="receipts">Your receipts are signed</h2>
-<p>Each answer of <code>POST /v1/count</code> is a receipt and STK's Ed25519 signature of it. You keep both, beside your row and its 32 random bytes. STK keeps no copy of them, so nothing is lost with STK.</p>
+<p>Each answer of <code>POST /v1/count</code> is a receipt and STK's Ed25519 signature of it. You keep both, beside your row and its 32 random bytes. STK keeps no copy of them.</p>
 
 <h2 id="keys">The public keys are published, and copied</h2>
 <ul>
-<li><code>GET https://api.stk-evidence.com/v1/keys</code>: every public key STK has signed with, never deleted.</li>
-<li><a href="/keys.json">keys.json</a>, the same keys, copied every hour into the public repository <a href="https://github.com/kokotaisei1212-dotcom/stk-site-public">stk-site-public</a> on GitHub, and only added to.</li>
+<li><code>GET https://api.stk-evidence.com/v1/keys</code>: every public key STK has signed with.</li>
+<li><a href="/keys.json">keys.json</a>, the same keys, copied every hour into the public repository <a href="https://github.com/kokotaisei1212-dotcom/stk-site-public">stk-site-public</a> on GitHub.</li>
 <li>After each publish of this site, a copy of keys.json, <code>/v1/keys</code>, Docs, the ledger page and the Changelog is sent to the Internet Archive, and the public repository to Software Heritage.</li>
 </ul>
 <p>Keep a copy of keys.json with your receipts: then you need none of these.</p>
 
 <h2 id="check">The check is thirty lines</h2>
-<p>Thirty lines of Python on <a href="/docs#check">Docs</a> check a receipt: its eight fields, the key of its <code>kid</code>, the signature, and, with your row and its 32 bytes, the seal. They need Python and the <code>cryptography</code> package, a copy of the keys, and nothing of STK. Copy them now; they are in the copies above too.</p>
+<p>Thirty lines of Python on <a href="/docs#check">Docs</a> check a receipt: the key of its <code>kid</code>, the signature, and, with your row and its 32 bytes, the seal. They need Python and the <code>cryptography</code> package, a copy of the keys, and nothing of STK. Copy them now; they are in the copies above too.</p>
 
 <h2 id="money">What you paid is on your side</h2>
 <p>Each month's amount is debited from your bank account (ACH): each debit is on your bank statement, and STK sends one email a month with the amount. Your own rows and receipts are the count behind it.</p>
@@ -51,7 +51,6 @@
 <ul>
 <li>Counting: no count is answered, so nothing more is counted or billed.</li>
 <li>Debits: STK debits only what it counted. With nothing counted, nothing is debited.</li>
-<li>Nothing you hold stops working: a receipt you have checks forever with the keys above.</li>
 </ul>
 </div>
 </main>
@@ -62,8 +61,8 @@
 <a class="get" href="/#keys">Get an API key</a>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/vendors">For AI vendors</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/ask">When you would ask a person</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>

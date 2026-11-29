@@ -63,7 +63,7 @@
   <li>A debit counts as paid for signing from when it begins, before your bank answers.</li>
   <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, that month is not owed, and nothing stops.</li>
   <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, answers every count with 402 (<a href="/docs#errors">Docs</a>), and nothing is billed. The month's email says so. <code>GET /v1/health</code> with your key says so too.</li>
-  <li>To sign again: register a bank account (<code>POST /v1/keys/bank</code> with your live key, <a href="/docs#bank">Docs</a>). STK debits it at once and signs again from your next call. No one at STK does anything.</li>
+  <li>To sign again: register a bank account (<code>POST /v1/keys/bank</code> with your live key, <a href="/docs#bank">Docs</a>). STK debits it at once and signs again from your next call.</li>
   <li>What STK signed while a debit was under way is billed as any day. If it is never paid, STK loses it.</li>
 </ol>
 
@@ -77,20 +77,19 @@
 <h2 id="pay">One way to pay</h2>
 <ul>
   <li><strong>US bank account required.</strong> This is the only way: a US bank account, debited by STK (ACH). No card, no invoice to pay yourself, no other way in any country.</li>
-  <li>You register it once, on Stripe's page: you sign in to your bank and authorize the debits. That is the last thing STK asks of you.</li>
+  <li>You register it once, on Stripe's page: you sign in to your bank and authorize the debits.</li>
   <li>A month above $999,999.99 is debited in several parts, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. The month's email gives one amount.</li>
   <li>STK never receives your full account number: Stripe holds it.</li>
 </ul>
 
 <h2 id="why-stripe">Why Stripe</h2>
 <ul>
-  <li>STK holds no billing ledger and has no store of its own. Every count is written to Stripe, where the customer can read it without asking STK.</li>
-  <li>The record is Stripe's, so it survives STK disappearing, and STK cannot quietly revise its own numbers.</li>
+  <li>STK holds no billing ledger and has no store of its own.</li>
   <li>The invoices and the debits are Stripe's. STK has no billing screen of its own.</li>
 </ul>
 
-<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals, signed by STK; <code>GET /v1/ledger</code> gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note the company sees. If a count is wrong, it is wrong in a place the company can see.</p>
-<p><strong>Why monthly.</strong> One debit a month, one email a month. There is no term and no notice period: leaving is one call (<a href="/ask#leave">how</a>).</p>
+<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals, signed by STK; <code>GET /v1/ledger</code> gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note.</p>
+<p><strong>Why monthly.</strong> One debit a month, one email a month. There is no term and no notice period: leaving is one call (<a href="/docs#stop">how</a>).</p>
 
 <p id="priced"><strong>The price is for a receipt.</strong> What is priced is the receipt: STK's signature, as a third party, that one action of your company was counted, at a time.</p>
 
@@ -122,8 +121,8 @@
 <a class="get" href="/#keys">Get an API key</a>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/vendors">For AI vendors</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/ask">When you would ask a person</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>
