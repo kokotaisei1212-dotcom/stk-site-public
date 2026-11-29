@@ -39,7 +39,7 @@
 
 <h2>3. The service</h2>
 <p>An API at <code>api.stk-evidence.com</code>. When your AI has finished an action, your code sends STK the action's unit with the seal of its row, and STK counts it and signs a receipt (section 5). STK does not decide or judge anything: it counts what your code sends. The row (the fields you give and the unit) and the 32 random bytes of its seal stay with you, with STK's receipt (<a href="/ledger">The ledger</a>).</p>
-<p>What STK receives. In a count (<code>POST /v1/count</code>): exactly <code>unit</code>, <code>seal</code> (SHA-256 of the 32 random bytes and your row) and <code>recorded_ms</code> (the time your code recorded the action). For keys (<code>POST /v1/keys</code>): an email address. To be listed on Companies, only if you ask (<code>POST /v1/roster</code>, section 7): your company's name. With a call: its key in a header, if it has one, and the address of the connection, which STK uses for rate limits. A count with any other field is refused.</p>
+<p>What STK receives. In a count (<code>POST /v1/count</code>): exactly <code>unit</code>, <code>seal</code> (SHA-256 of the 32 random bytes and your row) and <code>recorded_ms</code> (the time your code recorded the action). For keys (<code>POST /v1/keys</code>): an email address. With a call: its key in a header, if it has one, and the address of the connection, which STK uses for rate limits. A count with any other field is refused.</p>
 <p>What STK does not receive: the conversation, any name of your customer, the content of the case, or any value or amount. What STK keeps, and for how long: section 11.</p>
 <p>The API and the service are under these Terms.</p>
 
@@ -62,7 +62,7 @@
 <p>A debit of any account disputed with its bank (the bank takes it back at your request): STK keeps signing. A dispute decided against STK: STK debits the account once more for the amount the bank took back; if the bank refuses that debit for good, STK stops as for any debit refused for good. Fees for closed months remain payable.</p>
 
 <h2>7. What reaches other companies</h2>
-<p>What you send is not shown to other companies, not sold, and not used to rank or score anyone. One thing is shown only if you ask for it: <code>POST /v1/roster</code> with your key and your company's name lists that name on <a href="/companies">Companies</a>, with the number of counted actions billed to your account over the days that ended; no unit, and nothing else of your account. By default your company is not listed. <code>POST /v1/roster</code> with <code>{"listed": false}</code> takes it off at once; the name is kept, in your Stripe customer's metadata, only while you are listed.</p>
+<p>What you send is not shown to other companies, not sold, and not used to rank or score anyone.</p>
 
 <h2>8. Acceptable use</h2>
 <p>Use the service only for actions and data you are entitled to process. Do not try to extract other companies' data, resell the service, or use it for decisions the law reserves for people.</p>
@@ -95,7 +95,7 @@
 <a class="get" href="/#keys">Get an API key</a>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/companies">Companies</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
