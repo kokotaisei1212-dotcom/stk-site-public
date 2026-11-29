@@ -52,17 +52,15 @@ main.wrap{max-width:none;padding-inline:0}
 .terms a{color:inherit;text-decoration:underline}
 .tool p{margin:12px 0 0;font-size:16px;line-height:1.5}
 .tool #ks:empty{display:none}
-.tool #keysout{margin:12px 0 0;border:1px solid #e3e5e8;border-radius:10px;padding:12px}
-.tool .kt{margin:0 0 12px;font-size:16px}
-.tool .krow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;margin:0 0 12px}
-.tool .krow:last-child{margin:0}
-.tool .kl{font-size:14px;line-height:1.6;color:#7a7f87}
-.tool .kv{font-family:var(--mono);font-size:13px;line-height:1.6;overflow-wrap:anywhere;word-break:break-all;min-width:0}
-.tool .copy{font:inherit;font-size:13px;line-height:1.5;padding:0 12px;border-radius:10px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;cursor:pointer}
-.tool #pricenote,.tool #pricenote2,.tool #banknote{margin:12px 0 0;font-size:14px;line-height:1.5;color:#7a7f87}
-.tool #pricenote a,.tool #pricenote2 a{color:inherit}
-.tool #pay{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0}
-.tool #pay button{height:56px;padding:0 24px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:0;border-radius:10px;cursor:pointer}
+/* after the email (CEO 2026-11-29): the bank step alone; then the key alone, shown once */
+.step{text-align:center}
+.step h2{margin:0;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.step .one{margin:16px 0 0;font-size:17px;line-height:1.5}
+.step .go{height:56px;margin:32px 0 0;padding:0 32px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:0;border-radius:999px;cursor:pointer}
+.step .rate{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280}
+.step .kv{display:block;margin:32px 0 0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:nowrap}
+.step .copy{height:44px;margin:16px 0 0;padding:0 24px;font:inherit;font-size:15px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-radius:999px;cursor:pointer}
+.col.alone > :not(.step){display:none}
 </style>
 <section class="col" aria-labelledby="first-line">
 <h1 id="first-line">Use more AI.</h1>
@@ -72,79 +70,50 @@ main.wrap{max-width:none;padding-inline:0}
 <div class="tool" id="keys" role="region" aria-label="Get an API key">
 <form id="kf"><input id="em" type="email" required autocomplete="email" placeholder="email" aria-label="email"><button type="submit">Get an API key</button></form>
 <p id="ks" role="status"></p>
-<div id="keysout" hidden></div>
 </div>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 <script>
 (function(){
-  var f = document.getElementById('kf'), s = document.getElementById('ks'), k = document.getElementById('keysout');
-  var API = 'https://api.stk-evidence.com/v1/keys', ch = self.BroadcastChannel ? new BroadcastChannel('stk_bank') : null, rate = '0.30';
-  function post(body, key){
-    var h = {'Content-Type': 'application/json'}; if (key) h['X-STK-Key'] = key;
-    return fetch(API, {method: 'POST', headers: h, body: JSON.stringify(body)}).then(function(r){ return r.json().then(function(j){ return [r.status, j]; }); });
+  var col = document.querySelector('.col'), f = document.getElementById('kf'), s = document.getElementById('ks');
+  var API = 'https://api.stk-evidence.com/v1/keys', rate = '0.30';
+  function post(body){
+    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(function(r){ return r.json().then(function(j){ return [r.status, j]; }); });
   }
-  function row(label, key){                      // a key on its own line, and its copy button: one tap copies it
-    var r = document.createElement('div'); r.className = 'krow';
-    var l = document.createElement('span'); l.className = 'kl'; l.textContent = label;
-    var c = document.createElement('code'); c.className = 'kv'; c.textContent = key;
-    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy';
-    btn.onclick = function(){
-      var done = function(){ btn.textContent = 'Copied'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, function(){});
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function alone(parts){                          // the screen holds this step only
+    var st = el('div', 'step'); st.setAttribute('role', 'region'); parts.forEach(function(p){ st.append(p); });
+    col.append(st); col.classList.add('alone'); scrollTo(0, 0); return st;
+  }
+  function bank(url){                             // the email taken: the bank account, and nothing else
+    var b = el('button', 'go', 'Register your bank account'); b.type = 'button';
+    b.onclick = function(){ location.assign(url); };
+    alone([el('h2', '', 'Register your bank account.'), el('p', 'one', 'US bank account, debited monthly. Nothing is debited now.'),
+           b, el('p', 'rate', '$' + rate + ' per finished action.')]);
+  }
+  function key(k){                                // the bank account registered: the key, once
+    var c = el('code', 'kv', k), b = el('button', 'copy', 'Copy'); b.type = 'button';
+    b.onclick = function(){
+      var done = function(){ b.textContent = 'Copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, function(){});
       else { var sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); sel.removeAllRanges(); sel.addRange(rg); if (document.execCommand('copy')) done(); }
     };
-    r.append(l, c, btn); return r;
-  }
-  function show(v){
-    k.textContent = '';
-    var t = document.createElement('p'); t.className = 'kt'; t.textContent = 'Your keys. Shown once.';
-    k.append(t, row('Test key:', v.test));
-    if (v.live) k.append(row('Live key:', v.live));
-    k.hidden = false;
-    f.hidden = true; var o = document.querySelector('.tool .only'); if (o) o.hidden = true;   // keys taken: the form to take them goes
+    alone([el('h2', '', 'Your API key.'), c, b, el('p', 'rate', 'Shown once. STK keeps only its hash.')]);
   }
   var q = new URLSearchParams(location.search).get('bank');
-  if (q) {                                        // this tab is back from Stripe's page: tell the tab with the keys at once, and close
-    if (ch) ch.postMessage(q);
-    s.textContent = 'Your bank account is registered. Your live key is on the page where you took your keys.';
-    setTimeout(function(){ close(); }, 300);
+  if (q) {                                        // back from Stripe's page: its session, alone, gives the key once
+    history.replaceState(null, '', '/');
+    post({bank: q}).then(function(a){
+      if (a[0] === 200 && a[1].key) key(a[1].key);
+      else s.textContent = (a[1] && a[1].message) || 'STK cannot do this just now. Try again in a minute.';
+    }, function(){ s.textContent = 'STK cannot be reached. Try again in a minute.'; });
   }
   f.onsubmit = function(e){
     e.preventDefault(); s.textContent = '';
-    var em = document.getElementById('em').value;
-    post({email: em}).then(function(a){
-      if (a[0] === 409) { s.innerHTML = 'This email already has keys.<br>To add one, send POST /v1/keys with your live key. <a href="/docs#get-keys">Docs</a>'; return; }
-      if (a[0] !== 200) { s.textContent = (a[1] && a[1].message) || 'STK cannot do this just now. Try again in a minute.'; return; }
-      var v = {test: a[1].test_key, live: ''}, url = a[1].bank_url, done = false, asking = false;
-      show(v);
-      var b = document.createElement('button');
-      b.type = 'button'; b.id = 'bank'; b.textContent = 'Register your bank account';
-      b.onclick = function(){ open(url, '_blank'); };
-      var n = document.createElement('p'); n.id = 'pricenote';
-      n.innerHTML = 'Your live key comes when your bank account is registered, once. <a href="/docs#pay">Docs</a>';
-      k.after(n);
-      var pn = document.createElement('p'); pn.id = 'pricenote2';
-      pn.innerHTML = '$' + rate + ' per finished action. <a href="/price">Price</a>';
-      n.after(pn);
-      var bs = document.createElement('div'); bs.id = 'pay'; bs.append(b);
-      var bl = document.createElement('p'); bl.id = 'banknote';
-      bl.textContent = 'US bank account required. The only way STK is paid: a US bank account, debited each month (ACH). Nothing is debited when you register it. One email a month from STK.';
-      pn.after(bs); bs.after(bl);
-      function check(id){                         // the bank page done: the live key, in one call
-        if (done || asking) return;
-        asking = true;
-        post(id ? {email: em, bank: id} : {email: em}, v.test).then(function(r){
-          asking = false;
-          if (r[0] === 200 && r[1].live_key) {
-            done = true; v.live = r[1].live_key; show(v); b.remove(); bl.remove();
-            n.innerHTML = 'Next: set one as STK_KEY, and count each action your AI finishes. <a href="/docs">Docs</a>';
-          }
-        }, function(){ asking = false; });
-      }
-      if (ch) ch.onmessage = function(ev){ check(ev.data); };
-      addEventListener('focus', function(){ check(''); });
+    post({email: document.getElementById('em').value}).then(function(a){
+      if (a[0] === 200 && a[1].bank_url) bank(a[1].bank_url);
+      else s.textContent = (a[1] && a[1].message) || 'STK cannot do this just now. Try again in a minute.';
     }, function(){ s.textContent = 'STK cannot be reached. Try again in a minute.'; });
   };
 })();

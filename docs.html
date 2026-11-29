@@ -40,7 +40,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <div class="eyebrow">Docs</div>
 <h1 id="top">One call per action</h1>
 <ol class="steps">
-  <li>Get your keys: enter your email on the <a href="/#keys">first page</a>, or <a href="#keys"><code>POST /v1/keys</code></a>. The test key at once; the live key once you register a US bank account on Stripe's page, once, working at once. STK keeps only their hashes.</li>
+  <li>Get your key: enter your email on the <a href="/#keys">first page</a>, or <a href="#keys"><code>POST /v1/keys</code></a>, and register a US bank account on Stripe's page, once. Then your key is shown, once, working at once. STK keeps only its hash.</li>
   <li>Where your AI has finished an action, your code makes one call: <a href="#count"><code>POST /v1/count</code></a>, with the name of what your company counts, the seal of your row and the time your code recorded it.</li>
   <li>Keep STK's answer beside your row: the receipt and its signature. Anyone can <a href="#check">check it</a> with STK's public keys.</li>
 </ol>
@@ -71,25 +71,21 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <p>Nothing of the conversation, the customer, the row or the 32 bytes. The seals of the day are held in memory, to count each once.</p>
 
 <h2 id="returns">What STK returns</h2>
-<p>200, exactly two fields: the receipt and its signature. A real answer, of STK's test company's test key, on 2026-11-29:</p>
-<pre class="code">{"receipt": {"seal": "8fada746465aa1782f65c242c4005f9ccc2b2abac5419ef5afa9204db95ffdfe", "time_ms": 1795939637820, "recorded_ms": 1795939637000, "unit": "refund_decision", "account": "642a36da29004570", "which_key": "test", "kid": "20261129-fd18ead5"}, "sig": "uUzuWV6Y1/e2FsqSJi2amYAgIofCFzC1YgnliYU1BF+jVJbLt1L+70ITFnKXM6tk2yqmJHxjp0ujWQixgBPpCA=="}</pre>
-<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "which_key", "kid"}</code>, in this order. <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>which_key</code>: <code>live</code> or <code>test</code>. <code>kid</code>: the signing key, at <a href="#keys-get"><code>GET /v1/keys</code></a>. <code>sig</code>: Ed25519, base64, over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces.</p>
-<ul>
-<li>Billed: each seal counted for your live key, $0.30 (<a href="/price">Price</a>).</li>
-<li>Not billed: a test key.</li>
-</ul>
+<p>200, exactly two fields: the receipt and its signature.</p>
+<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}</code>, in this order. <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, at <a href="#keys-get"><code>GET /v1/keys</code></a>. <code>sig</code>: Ed25519, base64, over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces.</p>
+<p>Billed: each seal counted for your key, $0.30 (<a href="/price">Price</a>).</p>
 <p id="lock"><strong>The lock.</strong> STK keeps no receipt. What it keeps of the receipts it signed is each company's day: one invoice item in Stripe, with the day's count. Each write of it carries STK's signature over what it says (the account, the day, the amount and the counts), and each server's own count in it its own signature. The day of an item is the day Stripe made it, or the day before; a day whose item could not be made by then is not billed. STK's server does not start, and closes no month, while an item of STK's not yet on a finalized invoice (pending, or on a draft) does not carry STK's signature over what it says, or is of another day, or while a draft invoice of STK's holds anything else. An invoice once finalized cannot be changed. One found after the start: STK signs nothing (503), closes no month, and <a href="#health"><code>GET /v1/health</code></a> says <code>ok: false</code>.</p>
 
 <h2 id="errors">Errors</h2>
 <p>Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else. Nothing in an error is counted or billed.</p>
 <div class="table"><table>
 <tbody>
-<tr><td>402</td><td><code>POST /v1/count</code>: your bank refused a debit for good (<a href="/price#unpaid">when</a>), until another bank account is registered (<a href="#bank"><code>POST /v1/keys/bank</code></a>); or no bank account is registered for the account, with the live key.</td></tr>
-<tr><td>429</td><td><code>POST /v1/count</code>: a test key past 1,000 actions in a day (UTC); a live key has no day limit. <code>POST /v1/keys</code> and <code>POST /v1/keys/reissue</code>: more than 3 calls from one address in an hour (a call with one of your keys is not counted), or more than 300 new accounts in all in an hour; the message says when it opens again, and <code>Retry-After</code> gives it in seconds. <code>GET /v1/ledger</code>: 60 calls of your account this hour. More than 120 calls a minute from one address with a key that is not one of STK's.</td></tr>
+<tr><td>402</td><td><code>POST /v1/count</code>: your bank refused a debit for good (<a href="/price#unpaid">when</a>), until another bank account is registered (<a href="#bank"><code>POST /v1/keys/bank</code></a>); or no bank account is registered for the account.</td></tr>
+<tr><td>429</td><td><code>POST /v1/keys</code> and <code>POST /v1/keys/reissue</code>: more than 3 calls from one address in an hour (a call with one of your keys is not counted), or more than 300 new accounts in all in an hour; the message says when it opens again, and <code>Retry-After</code> gives it in seconds. <code>GET /v1/ledger</code>: 60 calls of your account this hour. More than 120 calls a minute from one address with a key that is not one of STK's.</td></tr>
 <tr><td>503</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, <a href="#lock">the lock</a>, or as many seals today, of all accounts, as STK can count exactly (129,138,682). Send the same seal again later.</td></tr>
 <tr><td>401</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped.</td></tr>
 <tr><td>422</td><td>A field missing, not of its form, or a field the call does not take.</td></tr>
-<tr><td>409</td><td><code>POST /v1/keys</code>: this address has keys; send its live key to make new ones (keys never used: again, 10 minutes after they were made).</td></tr>
+<tr><td>409</td><td><code>POST /v1/keys</code>: this address has a key; send it to make a new one (a key never used: again, 10 minutes after it was made); or a bank page not done, not the address's latest, or whose key was shown already.</td></tr>
 <tr><td>413</td><td>A body over 16,384 bytes.</td></tr>
 <tr><td>400</td><td><code>POST /v1/stripe/webhook</code>: not signed by Stripe.</td></tr>
 <tr><td>500</td><td>A fault in STK. Send the same seal again later.</td></tr>
@@ -103,7 +99,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 import base64, hashlib, json, sys, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "which_key", "kid")
+FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid")
 
 def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | None = None) -&gt; str:
     r = answer["receipt"]
@@ -177,12 +173,12 @@ def lambda_handler(event, context):
 <h2 id="limits">Known limits</h2>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
 <h3 id="only-ach">US bank account required</h3>
-<p><strong>What happens.</strong> STK is paid one way only: a US bank account, debited by STK (ACH). A company with no US bank account cannot have a live key. There is no card, no invoice to pay yourself, and nothing per country.</p>
-<p><strong>What you can do.</strong> Register a US bank account once (<a href="#keys">how</a>). The test key needs none.</p>
+<p><strong>What happens.</strong> STK is paid one way only: a US bank account, debited by STK (ACH). A company with no US bank account cannot have a key. There is no card, no invoice to pay yourself, and nothing per country.</p>
+<p><strong>What you can do.</strong> Register a US bank account once (<a href="#keys">how</a>).</p>
 
 <h3 id="debit-refused">A debit is refused</h3>
 <p><strong>What happens.</strong> STK signs from when a debit begins, before your bank answers. Refused for want of money, or for any reason not in the next sentence, it is debited again 3 days later, 3 tries in all, and STK signs throughout; after the third, STK does not try again, that month is not owed, and nothing stops. Refused for good (a closed account, no such account, an invalid account number, the account restricted, or debits not authorized): STK signs nothing for your account from the next call, and the month's email says so. STK cannot debit a refused account again by itself: the US bank network lets a refused debit be presented again twice at most, and after the other refusals Stripe ends the authorization.</p>
-<p><strong>What you can do.</strong> Register a bank account (<code>POST /v1/keys/bank</code> with your live key): it is debited at once and STK signs again from your next call. <code>GET /v1/health</code> with your key says whether STK signs for your account.</p>
+<p><strong>What you can do.</strong> Register a bank account (<code>POST /v1/keys/bank</code> with your key): it is debited at once and STK signs again from your next call. <code>GET /v1/health</code> with your key says whether STK signs for your account.</p>
 
 <h3 id="payment-max">One payment is at most $999,999.99</h3>
 <p><strong>What happens.</strong> Stripe takes one debit in US dollars of at most $999,999.99, and does not issue an invoice above it that a bank account can pay. A month above it is debited by STK on its own as several debits, as few and as equal as can be (each at most $999,999.98, the last can be a few cents less), together its amount to the cent. Each is its own invoice in Stripe; the month's one email gives one amount. No one is asked.</p>
@@ -202,7 +198,7 @@ def lambda_handler(event, context):
 <p><strong>Who pays.</strong> STK.</p>
 
 <h3 id="how-much">How much STK signs</h3>
-<p><strong>What happens.</strong> A live key has no day limit. A test key: 1,000 actions a day (UTC). The seals of a day, of all accounts together, are each counted once, up to 129,138,682 in a day; past that, STK signs no new seal that day (503). They are kept in the API's memory only: when the API restarts they are lost, and a seal signed before the restart and sent again the same day is counted again in the count after the restart; the day is billed the larger of the two counts, not their sum, so it is not billed twice. 300 new accounts an hour are made in all, and 3 calls an hour come from one address; then <code>POST /v1/keys</code> answers 429, saying when it opens again (a call with one of your keys is not held up).</p>
+<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 129,138,682 in a day; past that, STK signs no new seal that day (503). They are kept in the API's memory only: when the API restarts they are lost, and a seal signed before the restart and sent again the same day is counted again in the count after the restart; the day is billed the larger of the two counts, not their sum, so it is not billed twice. 300 new accounts an hour are made in all, and 3 calls an hour come from one address; then <code>POST /v1/keys</code> answers 429, saying when it opens again (a call with one of your keys is not held up).</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h3 id="load-test">What a load test found</h3>
@@ -216,13 +212,13 @@ def lambda_handler(event, context):
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed receipt.</td></tr>
 <tr><td><a href="#keys-get"><code>GET /v1/keys</code></a></td><td>STK's public keys. No key.</td></tr>
 <tr><td><a href="#ledger"><code>GET /v1/ledger</code></a></td><td>Your account's days, one row each.</td></tr>
-<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Your test key and the bank page; then your live key, once. No key.</td></tr>
+<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>The bank page; then your key, once. No key.</td></tr>
 <tr><td><a href="#health"><code>GET /v1/health</code></a></td><td>Whether STK can sign as it should. No key.</td></tr>
 <tr><td><a href="#reissue"><code>POST /v1/keys/reissue</code></a></td><td>New keys without a key. No key.</td></tr>
-<tr><td><a href="#cancel"><code>POST /v1/keys/cancel</code></a></td><td>New keys asked with another bank account do not start. The live key.</td></tr>
-<tr><td><a href="#bank"><code>POST /v1/keys/bank</code></a></td><td>Another bank account for your account. The live key.</td></tr>
-<tr><td><a href="#stop"><code>POST /v1/stop</code></a></td><td>Leaving, in one call. The live key.</td></tr>
-<tr><td><a href="#roster"><code>POST /v1/roster</code></a></td><td>Your company on Companies, only if you ask: its name, or off. The live key.</td></tr>
+<tr><td><a href="#cancel"><code>POST /v1/keys/cancel</code></a></td><td>New keys asked with another bank account do not start. Your key.</td></tr>
+<tr><td><a href="#bank"><code>POST /v1/keys/bank</code></a></td><td>Another bank account for your account. Your key.</td></tr>
+<tr><td><a href="#stop"><code>POST /v1/stop</code></a></td><td>Leaving, in one call. Your key.</td></tr>
+<tr><td><a href="#roster"><code>POST /v1/roster</code></a></td><td>Your company on Companies, only if you ask: its name, or off. Your key.</td></tr>
 <tr><td><a href="#rosterlist"><code>GET /v1/roster</code></a></td><td>The companies that asked to be listed. No key.</td></tr>
 <tr><td><a href="#stripe"><code>POST /v1/stripe/webhook</code></a></td><td>Stripe's events only.</td></tr>
 </tbody>
@@ -234,35 +230,35 @@ def lambda_handler(event, context):
 <h3 id="ledger"><code>GET /v1/ledger</code></h3>
 <p>Your account's days, one row each: <code>{"days": [{"day": "2026-12-17", "counted": 412, "billed": 412, "sent": true, "verified": true}]}</code>, with <code>"events"</code> and, while new keys asked with another bank account wait, <code>"notice"</code>. <code>?from=2026-11-01&amp;to=2026-11-17</code>, dates (UTC), both included; a year at most; without them, the last 31 days. How to read it: <a href="/ledger">The ledger</a>.</p>
 
-<h2 id="get-keys">Get keys</h2>
+<h2 id="get-keys">Get a key</h2>
 <p>On the <a href="/#keys">first page</a>, or with <a href="#keys"><code>POST /v1/keys</code></a> below.</p>
 <script>
-(function(){                                       // back from Stripe's bank page: the first page tells the tab with the keys
+(function(){                                       // back from Stripe's bank page: the first page shows the key
   var p = new URLSearchParams(location.search), q = p.get('bank');
   if (q && !p.get('for')) location.replace('/?bank=' + encodeURIComponent(q) + '#keys');   // the bank page of new keys; the others come back here
 })();
 </script>
 
 <h3 id="keys"><code>POST /v1/keys</code></h3>
-<p>No key. One call: <code>{"email": "you@example.com"}</code>; the answer is <code>{"test_key": "stk_test_…", "bank_url": "https://checkout.stripe.com/…", "note": "…"}</code>. The test key is shown once, works at once and is never billed. There is no live key yet: on <code>bank_url</code>, Stripe's page, you register a US bank account once, by signing in to your bank, and authorize STK to debit it (nothing is debited there; STK never sees the full account number; there are no small test deposits to confirm later). Stripe then sends you back to <code>stk-evidence.com</code>, and the first page sends the page's session with your test key: <code>{"email", "bank": "cs_…"}</code> answers <code>{"live_key": "stk_live_…"}</code>, shown once, working at once. The return lost: <code>{"email"}</code> again with the test key in <code>X-STK-Key</code> answers the live key if the page was done, or a new <code>bank_url</code> if not. The address is taken without spaces around it, in lower case, with its domain as the DNS has it. The same address again: 409, unless the call carries that account's live key in <code>X-STK-Key</code> (then two new keys at once, on the same bank account, and the old ones stop at once), or the keys have never been used and were made at least 10 minutes before (then a new test key and a new bank page). A call with the live key is how a leaked key is replaced. When STK cannot write to Stripe: 503, and no key was made. 3 an hour from one address on the internet; then 429, with the minutes to wait in the message and <code>Retry-After</code>. New accounts: 300 an hour in all; then 429 for a new address (replacing keys is not held up).</p>
-<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on <code>bank_url</code>, debited by STK (ACH). There is nothing to choose and no other way, in any country. Each month (UTC) is debited on the 1st, from 01:00 UTC; a month above $999,999.99 in several debits, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. A debit counts as paid for signing from when it begins. Refused for want of money, or for any reason not below: debited again 3 days later, 3 tries in all, signing as usual throughout; the third refused, STK does not try again, that month is not owed, and nothing stops. Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): <code>POST /v1/count</code> answers 402, saying why, until another bank account is registered (<a href="#bank"><code>POST /v1/keys/bank</code></a>), which is debited at once. A live key has no day or month limit on its counts. STK sends one email a month, the month's amount, once the month's debits have gone through or STK has stopped trying one (from 2026-12-11 12:00 UTC). Stripe sends none of its own, except the one email the US bank network requires when the authorization is given.</p>
-<p><strong>Use.</strong> The same call may carry <code>"use"</code>: it is kept as information, and the price does not change ($0.30 for every key). With your live key in <code>X-STK-Key</code> and a <code>use</code>, the call gives another test key and live key on the same account and bank account (up to 20 such pairs an account): <code>{"test_key", "live_key", "use", "price_cents", "note"}</code>. A pair's live key signs; it does not change the account (its bank account, its keys). New keys for the account stop every key before, the pairs among them.</p>
+<p>No key. One kind of key. One call: <code>{"email": "you@example.com"}</code>; the answer is <code>{"bank_url": "https://checkout.stripe.com/…", "note": "…"}</code>, and no key. On <code>bank_url</code>, Stripe's page, you register a US bank account once, by signing in to your bank, and authorize STK to debit it (nothing is debited there; STK never sees the full account number; there are no small deposits to confirm later). Stripe then sends you back to <code>stk-evidence.com</code>, and the first page sends the page's session, alone: <code>{"bank": "cs_…"}</code> answers <code>{"key": "stk_live_…", "note": "…"}</code>, shown once, working at once. A page gives its key once, and only the address's latest page, within a day of being made; the return lost: <code>{"email"}</code> again gives a new <code>bank_url</code>. The address is taken without spaces around it, in lower case, with its domain as the DNS has it. The same address again, once it has a key: 409, unless the call carries that key in <code>X-STK-Key</code> (then a new key at once, on the same bank account, and the old one stops at once), or the key has never been used and was made at least 10 minutes before (then a new bank page). A call with the key is how a leaked key is replaced. When STK cannot write to Stripe: 503, and no key was made. 3 an hour from one address on the internet; then 429, with the minutes to wait in the message and <code>Retry-After</code>. New accounts: 300 an hour in all; then 429 for a new address (replacing a key is not held up).</p>
+<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on <code>bank_url</code>, debited by STK (ACH). There is nothing to choose and no other way, in any country. Each month (UTC) is debited on the 1st, from 01:00 UTC; a month above $999,999.99 in several debits, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. A debit counts as paid for signing from when it begins. Refused for want of money, or for any reason not below: debited again 3 days later, 3 tries in all, signing as usual throughout; the third refused, STK does not try again, that month is not owed, and nothing stops. Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): <code>POST /v1/count</code> answers 402, saying why, until another bank account is registered (<a href="#bank"><code>POST /v1/keys/bank</code></a>), which is debited at once. A key has no day or month limit on its counts. STK sends one email a month, the month's amount, once the month's debits have gone through or STK has stopped trying one (from 2026-12-11 12:00 UTC). Stripe sends none of its own, except the one email the US bank network requires when the authorization is given.</p>
+<p><strong>Use.</strong> The same call may carry <code>"use"</code>: it is kept as information, and the price does not change ($0.30 for every key). With your key in <code>X-STK-Key</code> and a <code>use</code>, the call gives another key on the same account and bank account (up to 20 such keys an account): <code>{"key", "use", "price_cents", "note"}</code>. A key taken with a use signs; it does not change the account (its bank account, its keys). A new key for the account stops every key before, these among them.</p>
 
 <h3 id="reissue"><code>POST /v1/keys/reissue</code></h3>
 <p>No key. For keys lost, leaked and stopped, or never kept. First <code>{"email": "you@example.com"}</code>: the answer is <code>{"bank_url": "…"}</code>, a page of Stripe's where you sign in to your account's bank (nothing is debited). The page brings you back to this page with its session in the address (<code>?for=reissue&amp;bank=cs_…</code>); send it with the address: <code>{"email": "you@example.com", "bank": "cs_…"}</code>.</p>
 <ul>
-<li><strong>The account's own bank account</strong> (the same account, by Stripe's fingerprint): <code>{"test_key": "…", "live_key": "…"}</code> at once, and the keys before stop.</li>
-<li><strong>Another bank account, or an account with none:</strong> new keys that start 7 days later, with <code>"starts"</code>. Until then they do not work and the keys before do, and <code>GET /v1/ledger</code> and <code>GET /v1/health</code> with the keys before carry <code>"notice"</code> saying so. One call to <a href="#cancel"><code>POST /v1/keys/cancel</code></a> with the live key before stops them. Not cancelled: on that day the new keys start, the keys before stop, and that bank account is the account's. STK also sends one email to the account's address about it (from 2026-12-05 12:00 UTC; before that, none is sent, and the ledger says so). Besides the month's email (<a href="#pay">Pay</a>), STK sends no other.</li>
+<li><strong>The account's own bank account</strong> (the same account, by Stripe's fingerprint): <code>{"key": "…"}</code> at once, and the keys before stop.</li>
+<li><strong>Another bank account, or an account with none:</strong> a new key that starts 7 days later, with <code>"starts"</code>. Until then it does not work and the keys before do, and <code>GET /v1/ledger</code> and <code>GET /v1/health</code> with the keys before carry <code>"notice"</code> saying so. One call to <a href="#cancel"><code>POST /v1/keys/cancel</code></a> with the key before stops it. Not cancelled: on that day the new key starts, the keys before stop, and that bank account is the account's. STK also sends one email to the account's address about it (from 2026-12-05 12:00 UTC; before that, none is sent, and the ledger says so). Besides the month's email (<a href="#pay">Pay</a>), STK sends no other.</li>
 </ul>
 <p>A page is taken once, and only within a day of being made. One request with another bank account can wait at a time. Each step is in <a href="#ledger"><code>GET /v1/ledger</code></a>.</p>
-<form id="rf"><input id="rem" type="email" required autocomplete="email" placeholder="email" aria-label="email"><button type="submit" id="rbt">New keys</button></form>
+<form id="rf"><input id="rem" type="email" required autocomplete="email" placeholder="email" aria-label="email"><button type="submit" id="rbt">New key</button></form>
 <p id="rs" role="status"></p>
 <pre id="rout" hidden></pre>
 <script>
-(function(){                                       // new keys without a key: the bank page, then its session back; the keys are shown here once and kept nowhere
+(function(){                                       // a new key without a key: the bank page, then its session back; the key is shown here once and kept nowhere
   var API = 'https://api.stk-evidence.com/v1/keys/reissue', p = new URLSearchParams(location.search);
   var back = p.get('for') === 'reissue' ? p.get('bank') : null, f = document.getElementById('rf'), st = document.getElementById('rs'), out = document.getElementById('rout');
-  if (back) { document.getElementById('rbt').textContent = 'Send the bank page back'; st.textContent = 'Your bank account is registered on Stripe\'s page. Enter the address again to get the keys.'; }
+  if (back) { document.getElementById('rbt').textContent = 'Send the bank page back'; st.textContent = 'Your bank account is registered on Stripe\'s page. Enter the address again to get the key.'; }
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var body = {email: document.getElementById('rem').value};
@@ -270,8 +266,8 @@ def lambda_handler(event, context):
     st.textContent = '…';
     fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(function(r){ return r.json(); }).then(function(j){
       if (j.bank_url) { location.href = j.bank_url; return; }
-      if (j.live_key) {
-        out.textContent = 'test key: ' + j.test_key + '\nlive key: ' + j.live_key + (j.starts ? '\nthey start: ' + j.starts : '');
+      if (j.key) {
+        out.textContent = 'key: ' + j.key + (j.starts ? '\nit starts: ' + j.starts : '');
         out.hidden = false; st.textContent = j.note || ''; history.replaceState(null, '', '/docs#reissue'); return;
       }
       st.textContent = j.message || 'Not done.';
@@ -281,27 +277,27 @@ def lambda_handler(event, context):
 </script>
 
 <h3 id="cancel"><code>POST /v1/keys/cancel</code></h3>
-<p>The live key in <code>X-STK-Key</code>, no body. New keys asked with another bank account (above) do not start; your keys stay as they are. Answer: <code>{"cancelled": true}</code>; 409 when none is waiting; 403 with the test key.</p>
+<p>Your key in <code>X-STK-Key</code>, no body. A new key asked with another bank account (above) does not start; your keys stay as they are. Answer: <code>{"cancelled": true}</code>; 409 when none is waiting; 403 with a key taken with a use.</p>
 
 <h3 id="bank"><code>POST /v1/keys/bank</code></h3>
-<p>The live key in <code>X-STK-Key</code>. Needed only if your bank refused a debit for good, or you move to another bank. First <code>{}</code>: <code>{"bank_url": "…"}</code>, a page of Stripe's where you sign in to the bank (nothing is debited there). It brings you back to this page with <code>?for=bank&amp;bank=cs_…</code>; send <code>{"bank": "cs_…"}</code> with the live key. The answer names the account (<code>"… account ending 6789"</code>): it is your account's from then on, what was refused for good is debited from it at once, STK signs again from your next call, and the change is in <a href="#ledger"><code>GET /v1/ledger</code></a>.</p>
+<p>Your key in <code>X-STK-Key</code> (a key taken with a use gets 403). Needed only if your bank refused a debit for good, or you move to another bank. First <code>{}</code>: <code>{"bank_url": "…"}</code>, a page of Stripe's where you sign in to the bank (nothing is debited there). It brings you back to this page with <code>?for=bank&amp;bank=cs_…</code>; send <code>{"bank": "cs_…"}</code> with your key. The answer names the account (<code>"… account ending 6789"</code>): it is your account's from then on, what was refused for good is debited from it at once, STK signs again from your next call, and the change is in <a href="#ledger"><code>GET /v1/ledger</code></a>.</p>
 <p id="cs" hidden></p>
 <script>
-(function(){                                       // back from the page of another bank account: the session to send with the live key
+(function(){                                       // back from the page of another bank account: the session to send with your key
   var p = new URLSearchParams(location.search), c = p.get('for') === 'bank' ? p.get('bank') : null, el = document.getElementById('cs');
   if (!c || !/^cs_[A-Za-z0-9_]+$/.test(c)) return;
-  el.textContent = 'Send this with your live key: curl -X POST https://api.stk-evidence.com/v1/keys/bank -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" -d \'{"bank": "' + c + '"}\'';
+  el.textContent = 'Send this with your key: curl -X POST https://api.stk-evidence.com/v1/keys/bank -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" -d \'{"bank": "' + c + '"}\'';
   el.hidden = false; location.hash = 'bank';
 })();
 </script>
 
 <h3 id="roster"><code>POST /v1/roster</code></h3>
-<p>Companies (<a href="/companies">the page</a>, and <code>GET /v1/roster</code> with no key) lists only the companies that asked. The live key in <code>X-STK-Key</code> (a test key gets 403). Body: <code>{"listed": true, "name": "&lt;your company's name&gt;"}</code> (1 to 80 characters, no <code>&lt;</code> or <code>&gt;</code>, no control characters), or <code>{"listed": false}</code>; anything else, 422. Listed: the name, and the number of actions counted and billed to your account over the days that ended (as <code>GET /v1/ledger</code>'s <code>billed</code>), read again at most once an hour. Nothing else of your account is shown: no unit. By default no company is listed.</p>
+<p>Companies (<a href="/companies">the page</a>, and <code>GET /v1/roster</code> with no key) lists only the companies that asked. Your key in <code>X-STK-Key</code>. Body: <code>{"listed": true, "name": "&lt;your company's name&gt;"}</code> (1 to 80 characters, no <code>&lt;</code> or <code>&gt;</code>, no control characters), or <code>{"listed": false}</code>; anything else, 422. Listed: the name, and the number of actions counted and billed to your account over the days that ended (as <code>GET /v1/ledger</code>'s <code>billed</code>), read again at most once an hour. Nothing else of your account is shown: no unit. By default no company is listed.</p>
 <h3 id="rosterlist"><code>GET /v1/roster</code></h3>
 <p>No key. Answers <code>{"companies": [{"name", "actions_counted", "verified"}], "note"}</code>, sorted by name; a company with a day that does not check against STK's signature has <code>"verified": false</code> and <code>actions_counted</code> null: only the companies that asked (<a href="#roster">POST /v1/roster</a>). With none listed, <code>companies</code> is <code>[]</code>.</p>
 
 <h3 id="stop"><code>POST /v1/stop</code></h3>
-<p>Leaving. The live key in <code>X-STK-Key</code> (a test key gets 403: it stops nothing), no body, nothing asked, no second step. Every key of the account stops at once: from then STK counts nothing for it, and <code>POST /v1/count</code> answers 401. What is owed (the days so far, and any invoice not paid) is debited once, and then STK ends its authorization to debit your bank account (it detaches it at Stripe). Nothing after it is billed. From then the address can take keys again, as a new account. Answer: <code>{"stopped": true, "owed_cents": …, "note": "…"}</code>.</p>
+<p>Leaving. Your key in <code>X-STK-Key</code>, no body, nothing asked, no second step. Every key of the account stops at once: from then STK counts nothing for it, and <code>POST /v1/count</code> answers 401. What is owed (the days so far, and any invoice not paid) is debited once, and then STK ends its authorization to debit your bank account (it detaches it at Stripe). Nothing after it is billed. From then the address can take keys again, as a new account. Answer: <code>{"stopped": true, "owed_cents": …, "note": "…"}</code>.</p>
 
 <h3 id="health"><code>GET /v1/health</code></h3>
 <p>No key: <code>{"ok": true}</code>. <code>ok</code> is <code>false</code> when STK cannot sign as it should, or a day's count it wrote in Stripe no longer carries its signature (<a href="#lock">the lock</a>), or something it keeps in Stripe or sends there did not go as it should, or for 24 hours after its server stopped unexpectedly a second time in 250 days (a start of the same commit again: a crash, a kill, a restart; a deploy is not a stop). While a starting server has not read its records yet: <code>{"ok": false}</code> with 503.</p>

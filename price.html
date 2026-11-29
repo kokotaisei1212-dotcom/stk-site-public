@@ -29,13 +29,13 @@
 <div class="eyebrow">Price</div>
 <h1>Price</h1>
 <p id="price-line"><strong>$0.30 per finished action.</strong></p>
-<p>A count STK does not sign is not billed, and a test key is never billed.</p>
+<p>A count STK does not sign is not billed.</p>
 
 <h2 id="how">How it is billed</h2>
 <ul class="no">
   <li><strong>$0 until you use it.</strong> Keys cost nothing; there is no minimum.</li>
-  <li><strong>$0.30 for each finished action</strong>: each seal your live key sends to <code>POST /v1/count</code> that STK counts and signs, whatever the unit or the action. The same seal again the same day is counted once a day (UTC). A test key is never billed.</li>
-  <li>Each month (UTC) is debited on the 1st of the next, from 01:00 UTC, from the US bank account you registered once when you took your live key. You do nothing. You receive one email a month from STK (from 2026-12-11 12:00 UTC): the month's amount, once the month's debits have gone through or STK has stopped trying one. One other email only, if new keys are asked for your account by someone else (<a href="/docs#reissue">Docs</a>).</li>
+  <li><strong>$0.30 for each finished action</strong>: each seal your key sends to <code>POST /v1/count</code> that STK counts and signs, whatever the unit or the action. The same seal again the same day is counted once a day (UTC).</li>
+  <li>Each month (UTC) is debited on the 1st of the next, from 01:00 UTC, from the US bank account you registered once when you took your key. You do nothing. You receive one email a month from STK (from 2026-12-11 12:00 UTC): the month's amount, once the month's debits have gone through or STK has stopped trying one. One other email only, if new keys are asked for your account by someone else (<a href="/docs#reissue">Docs</a>).</li>
 </ul>
 
 <h2 id="example">An example</h2>
@@ -51,9 +51,8 @@
 
 <h2 id="not-billed">Not billed</h2>
 <ul>
-  <li>Anything with your test key.</li>
   <li>An action your code does not send to STK.</li>
-  <li>A seal STK did not sign: a debit refused for good, no bank account registered, no published key, a test key's day limit.</li>
+  <li>A seal STK did not sign: a debit refused for good, no bank account registered, no published key.</li>
   <li>On a day (UTC) STK's server started again (a deploy, or after it stopped): the actions of the smaller of the two counts, before and after the start. The day is billed as the larger of the two counts, never their sum. Each count is written to Stripe every 2 minutes; what was not written when the server stopped is not billed.</li>
   <li>A day whose signing key STK made invalid, for every company. Not yet on an invoice: taken off. Already on one: a credit note from Stripe (an open invoice owes less; a paid one is refunded, or credited to the next invoice when it cannot be).</li>
 </ul>
@@ -63,12 +62,12 @@
   <li>A debit counts as paid for signing from when it begins, before your bank answers.</li>
   <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, that month is not owed, and nothing stops.</li>
   <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, answers every count with 402 (<a href="/docs#errors">Docs</a>), and nothing is billed. The month's email says so. <code>GET /v1/health</code> with your key says so too.</li>
-  <li>To sign again: register a bank account (<code>POST /v1/keys/bank</code> with your live key, <a href="/docs#bank">Docs</a>). STK debits it at once and signs again from your next call.</li>
+  <li>To sign again: register a bank account (<code>POST /v1/keys/bank</code> with your key, <a href="/docs#bank">Docs</a>). STK debits it at once and signs again from your next call.</li>
   <li>What STK signed while a debit was under way is billed as any day. If it is never paid, STK loses it.</li>
 </ol>
 
 <h2 id="charges">What STK charges for</h2>
-<p>STK charges for one thing: a seal it counted and signed for a live key. Nothing else: not a key, not a test key's count.</p>
+<p>STK charges for one thing: a seal it counted and signed for a key. Nothing else: not a key itself.</p>
 <p>STK does not choose what a company sends it. Every seal counted is billed $0.30, whatever the unit: STK never learns the action.</p>
 
 <h2 id="uses">One price</h2>
