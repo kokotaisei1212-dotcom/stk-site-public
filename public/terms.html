@@ -22,7 +22,7 @@
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/#keys">Keys</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/docs#get-keys">Keys</a></nav>
 </div></header>
 <main class="wrap">
 <div class="doc">
@@ -32,7 +32,7 @@
 
 <h2>1. Who provides STK</h2>
 <p>STK is a service provided by Taisei Izawa (井澤大成), an individual in Toyama, Japan. In these terms, "STK" means its provider, or the service, as the context requires.</p>
-<p>Contact: <a href="https://www.linkedin.com/in/taisei-izawa-8140123b9" rel="noopener">LinkedIn</a>.<br>Email: <a href="mailto:contact@stk-evidence.com">contact@stk-evidence.com</a></p>
+<p>Contact: <a href="https://www.linkedin.com/in/taisei-izawa-8140123b9" rel="noopener">LinkedIn</a>.<br>Email: <a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></p>
 
 <h2>2. Agreement</h2>
 <p>Taking an STK key means you accept these terms and the <a href="/dpa">Data Processing Agreement</a>. If you take a key for an organisation, you confirm you may bind it.</p>
@@ -44,8 +44,8 @@
 <p>The API and the service are under these Terms.</p>
 
 <h2>4. Keys</h2>
-<p>A key is taken by email to contact@stk-evidence.com: STK sends you a page of Stripe's where you register a US bank account, once: you sign in to your bank, and authorize STK to debit that account for what STK bills you under these Terms. There is no key before it; when it is registered, your key is sent to you. Nothing else is asked of you. STK keeps only the key's hash, never sees the account's full number, and keeps your address itself, in your Stripe customer's metadata, not as Stripe's customer email: Stripe sends you nothing of its own, except the one email the US bank network requires when you authorize the debits. STK sends you one email a month (from 2026-12-11 12:00 UTC). Keep your keys confidential; you are responsible for use under them.</p>
-<p>A new key, a lost key, or another bank account: email contact@stk-evidence.com.</p>
+<p>A key is taken by email to izatai12@icloud.com: STK sends you a page of Stripe's where you register a US bank account, once: you sign in to your bank, and authorize STK to debit that account for what STK bills you under these Terms. There is no key before it; when it is registered, your key is sent to you. Nothing else is asked of you. STK keeps only the key's hash, never sees the account's full number, and keeps your address itself, in your Stripe customer's metadata, not as Stripe's customer email: Stripe sends you nothing of its own, except the one email the US bank network requires when you authorize the debits. STK sends you one email a month (from 2026-12-11 12:00 UTC). Keep your keys confidential; you are responsible for use under them.</p>
+<p>A new key, a lost key, or another bank account: email izatai12@icloud.com.</p>
 <p>Your row stays with you, in the shape you choose: any fields you give, with the unit. Of the row itself STK receives only its seal, 32 bytes from which nothing can be read back without the random bytes you keep. Beside the seal a count sends the unit and the time your code recorded the action (section 3); nothing else in the row reaches STK.</p>
 
 <h2>5. Counts</h2>
@@ -56,7 +56,7 @@
 <h2 id="fees">6. Fees</h2>
 <p>In short: $0.30 per finished action. The rest of this section is what that means exactly.</p>
 <p>$0.30 for each counted action (section 5): each seal your key sent to <code>POST /v1/count</code> that STK counted and signed (the same seal twice the same day (UTC) is one). For each day (UTC), the counted actions of that day. A seal STK did not sign is not billed. On a day (UTC) STK's server started again, the counted actions are the larger of the counts before and after the start, never their sum, and what was not yet written to Stripe when the server stopped is not billed; a day whose signing key STK made invalid is billed nothing, credited with a Stripe credit note if it was already invoiced: the bill can come out lower than the number of actions STK signed. It cannot come out higher: a seal sent again after a restart is counted in the count after the start, and the day is billed the larger of the two counts, not their sum. STK does not see your row, so it bills each counted action whatever the row says. The price is the same for every company; nothing you send changes it.</p>
-<p id="pay">STK is paid one way only: from the US bank account you registered, debited by STK (ACH). There is no other way, for any company in any country. Each month (UTC) is closed on the 1st of the next, from 01:00 UTC, and its amount is debited that day: $0.30 for each counted action billed, as above. A month above $999,999.99 is debited as several debits, as few and as equal as can be (the last can be a few cents less), together its amount to the cent; each is its own invoice in Stripe, and the month's email gives one amount. A debit counts as paid for signing from when it begins, before your bank answers. If your bank refuses a debit for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized), STK signs no seal of your account (a condition of these Terms) until it is paid: registering another bank account (by email, contact@stk-evidence.com) debits it at once and signs again from then. If your bank refuses it for any other reason (want of money among them), STK debits it again 3 days later, at most 3 times in all; STK signs as usual throughout, and if the third try is refused, STK does not try again and that month is not owed. What STK signed while a debit was under way is billed as any day. Nothing is billed while STK signs nothing. If STK changes the day of the month it debits, it says so here 7 days before. Each billed action is a signed receipt; the month's email gives each day's counts.</p>
+<p id="pay">STK is paid one way only: from the US bank account you registered, debited by STK (ACH). There is no other way, for any company in any country. Each month (UTC) is closed on the 1st of the next, from 01:00 UTC, and its amount is debited that day: $0.30 for each counted action billed, as above. A month above $999,999.99 is debited as several debits, as few and as equal as can be (the last can be a few cents less), together its amount to the cent; each is its own invoice in Stripe, and the month's email gives one amount. A debit counts as paid for signing from when it begins, before your bank answers. If your bank refuses a debit for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized), STK signs no seal of your account (a condition of these Terms) until it is paid: registering another bank account (by email, izatai12@icloud.com) debits it at once and signs again from then. If your bank refuses it for any other reason (want of money among them), STK debits it again 3 days later, at most 3 times in all; STK signs as usual throughout, and if the third try is refused, STK does not try again and that month is not owed. What STK signed while a debit was under way is billed as any day. Nothing is billed while STK signs nothing. If STK changes the day of the month it debits, it says so here 7 days before. Each billed action is a signed receipt; the month's email gives each day's counts.</p>
 <p>STK sets no ceiling on what an account owes. Of what an account owes, only a debit refused for good stops STK signing for it.</p>
 <p id="refunds">STK makes no refund on request. What you are billed is set by the number of actions STK counted and signed, and you can check each one, line by line.</p>
 <p>A debit of any account disputed with its bank (the bank takes it back at your request): STK keeps signing. A dispute decided against STK: STK debits the account once more for the amount the bank took back; if the bank refuses that debit for good, STK stops as for any debit refused for good. Fees for closed months remain payable.</p>
@@ -74,7 +74,7 @@
 <p>The service has no uptime commitment. Your code decides what your AI does whether or not STK answers.</p>
 
 <h2>11. Leaving and ending</h2>
-<p id="leave">To leave: email contact@stk-evidence.com. Every key stops the same day, nothing is asked, and the authorization to debit your bank account ends. What is owed (the days so far and any invoice not paid) is debited once. Nothing after it is billed. From then the address can take keys again, as a new account. Not calling STK also bills nothing: no month with no counted action is billed.</p>
+<p id="leave">To leave: email izatai12@icloud.com. Every key stops the same day, nothing is asked, and the authorization to debit your bank account ends. What is owed (the days so far and any invoice not paid) is debited once. Nothing after it is billed. From then the address can take keys again, as a new account. Not calling STK also bills nothing: no month with no counted action is billed.</p>
 <p id="keeps">What STK keeps, and for how long. STK receives and keeps no row (section 3). The seals of the day are held in memory, to count each once. STK keeps: your account (your email address, in your Stripe customer's metadata, and the hashes of your keys); your bank account, held by Stripe; and each day's counts, as an invoice item with Stripe for each day that is billed something, holding that day's counted actions and what was billed, signed by STK. Your account is deleted 7 years after its last day (UTC) on which its key had a counted action; if it has none, 30 days after it was made. With the invoices, Stripe keeps the invoice items as payment records, and STK does not delete them. Stripe's invoices name the account by its id, not by its address. The month's email gives your days' counts.</p>
 <p>STK may end these terms with a notice in the <a href="/changelog">Changelog</a>. Fees for closed months remain payable.</p>
 
@@ -92,10 +92,10 @@
 <div class="head">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
 <p class="last">We count what the world's AI finishes.</p>
-<a class="get" href="/#keys">Get an API key</a>
+<a class="get" href="/docs#get-keys">Get an API key</a>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/#keys">Get an API key</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/docs#get-keys">Get an API key</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
