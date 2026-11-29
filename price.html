@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Price · STK</title>
-<meta name="description" content="$5 per action an AI finishes alone. $0 when a person must decide. Each month (UTC) debited on the 1st from the US bank account registered once (ACH), the only way STK is paid.">
+<meta name="description" content="$0.30 per finished action your code sends STK. Each month (UTC) debited on the 1st from the US bank account registered once (ACH), the only way STK is paid.">
 <link rel="canonical" href="https://stk-evidence.com/price">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/price">
 <meta property="og:title" content="Price · STK">
-<meta property="og:description" content="$5 per action an AI finishes alone. $0 when a person must decide. Each month (UTC) debited on the 1st from the US bank account registered once (ACH), the only way STK is paid.">
+<meta property="og:description" content="$0.30 per finished action your code sends STK. Each month (UTC) debited on the 1st from the US bank account registered once (ACH), the only way STK is paid.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Price · STK">
-<meta name="twitter:description" content="$5 per action an AI finishes alone. $0 when a person must decide. Each month (UTC) debited on the 1st from the US bank account registered once (ACH), the only way STK is paid.">
+<meta name="twitter:description" content="$0.30 per finished action your code sends STK. Each month (UTC) debited on the 1st from the US bank account registered once (ACH), the only way STK is paid.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/stk-icon-512-dark.png" type="image/png" sizes="512x512">
@@ -26,7 +26,6 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/rules">Rules</a></li>
 <li><a href="/ledger">The ledger</a></li>
 <li><a href="/receive">What STK receives</a></li>
 <li><a href="/when">What happens when</a></li>
@@ -40,36 +39,34 @@
 <div class="doc">
 <div class="eyebrow">Price</div>
 <h1>Price</h1>
-<p id="price-line"><strong>$5 per action an AI finishes alone. $0 when a person must decide.</strong></p>
-<p>Where the law says a person must decide, STK does not sign and does not charge.</p>
+<p id="price-line"><strong>$0.30 per finished action.</strong></p>
+<p>A count STK does not sign is not billed, and a test key is never billed.</p>
 
 <h2 id="how">How it is billed</h2>
 <ul class="no">
   <li><strong>$0 until you use it.</strong> Keys cost nothing; there is no minimum.</li>
-  <li><strong>$5 for each permission</strong> under these rules (the domain <code>conversation</code>, <a href="/rules-full#scope">what it covers</a>): each seal your live key sends that STK signs, whatever the action or the jurisdiction. A test key is never billed.</li>
-  <li><strong>$0 when a person joins it the same day (UTC).</strong> Told by 00:10 UTC the day after, with the permission's seal (stk.py and stk.mjs send it while the process that got the permission still runs), it still counts for its day. Told on a later day after that: it stays billed.</li>
+  <li><strong>$0.30 for each finished action</strong>: each seal your live key sends to <code>POST /v1/count</code> that STK counts and signs, whatever the unit or the action. The same seal again the same day is counted once a day (UTC). A test key is never billed.</li>
   <li>Each month (UTC) is debited on the 1st of the next, from 01:00 UTC, from the US bank account you registered once when you took your live key. You do nothing. You receive one email a month from STK (from 2026-12-11 12:00 UTC): the month's amount, once the month's debits have gone through or STK has stopped trying one. One other email only, if new keys are asked for your account by someone else (<a href="/docs#reissue">Docs</a>).</li>
 </ul>
 
 <h2 id="example">An example</h2>
 <div class="table"><table>
-<thead><tr><th>Day (UTC)</th><th>Permissions</th><th>A person joined</th><th>Billed</th></tr></thead>
+<thead><tr><th>Day (UTC)</th><th>Counted</th><th>Answered late</th><th>Billed</th></tr></thead>
 <tbody>
-<tr><td>3 March</td><td>4</td><td>1</td><td>max(0, 4 − 1) = 3</td></tr>
-<tr><td>4 March</td><td>1</td><td>2</td><td>max(0, 1 − 2) = 0</td></tr>
-<tr><td>5 March</td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>3 March</td><td>4</td><td>0</td><td>4</td></tr>
+<tr><td>4 March</td><td>2</td><td>1</td><td>2 − 1 = 1</td></tr>
+<tr><td>5 March</td><td>3</td><td>0</td><td>3</td></tr>
 </tbody>
 </table></div>
-<p>March so far: 3 + 0 + 2 = 5 permissions, $25. A person who joins on 4 March after 00:10 UTC takes nothing off 3 March.</p>
+<p>March so far: 4 + 1 + 3 = 8 actions, 8 × $0.30. An action STK answered late is counted and signed and not billed (<a href="#not-billed">below</a>).</p>
 
 <h2 id="not-billed">Not billed</h2>
 <ul>
   <li>Anything with your test key.</li>
-  <li>Every ask the rules answer <code>escalate</code>: the file does not call STK.</li>
-  <li>The same conversation and intent asked again the same day (UTC) on the same server: the file does not call STK again.</li>
-  <li>A seal STK did not sign: a debit refused for good, no published key, or STK not answering.</li>
-  <li><strong>An answer of STK that came too late to be used is not billed.</strong> An answer STK itself took more than 3 seconds for (the time the files wait) is signed and not billed, unless a grant of your account held: then the file had finished under it, and the permission is billed. An answer that came after your code stopped waiting, or never reached it, while no grant held: the file tells STK a person has it; if your process ends first, the file keeps that and tells STK when it starts again (its first <code>ask()</code> with a conversation). Under a grant the file finishes, and the permission is billed. If STK cannot be told: after 00:10 UTC the day after, it stays billed.</li>
-  <li>On a day (UTC) STK's server started again (a deploy, or after it stopped): the permissions of the smaller of the two counts, before and after the start. The day is billed as the larger count less every person joining that day. Each count is written to Stripe every 2 minutes; what was not written when the server stopped is not billed.</li>
+  <li>An action your code does not send to STK.</li>
+  <li>A seal STK did not sign: a debit refused for good, no bank account registered, no published key, a test key's day limit.</li>
+  <li><strong>An answer of STK that came too late to be used is not billed.</strong> An answer STK itself took more than 3 seconds for (the time the files wait) is counted, signed and not billed, unless a grant of your account held: then the file had queued the seal under it, and the action is billed.</li>
+  <li>On a day (UTC) STK's server started again (a deploy, or after it stopped): the actions of the smaller of the two counts, before and after the start. The day is billed as the larger of the two counts, never their sum. Each count is written to Stripe every 2 minutes; what was not written when the server stopped is not billed.</li>
   <li>A day whose signing key STK made invalid, for every company. Not yet on an invoice: taken off. Already on one: a credit note from Stripe (an open invoice owes less; a paid one is refunded, or credited to the next invoice when it cannot be).</li>
 </ul>
 
@@ -77,17 +74,17 @@
 <ol>
   <li>A debit counts as paid for signing from when it begins, before your bank answers.</li>
   <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, that month is not owed, and nothing stops.</li>
-  <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then the file answers <code>escalate</code> to every ask, and nothing is billed. The month's email says so. <code>GET /v1/health</code> with your key says so too.</li>
+  <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, the file answers <code>not_counted</code> to every action, and nothing is billed. The month's email says so. <code>GET /v1/health</code> with your key says so too.</li>
   <li>To sign again: register a bank account (<code>POST /v1/keys/bank</code> with your live key, <a href="/docs#bank">Docs</a>). STK debits it at once and signs again from your next call. No one at STK does anything.</li>
   <li>What STK signed while a debit was under way is billed as any day. If it is never paid, STK loses it.</li>
 </ol>
 
 <h2 id="charges">What STK charges for</h2>
-<p>STK charges for one thing: a permission it signed. Nothing else.</p>
-<p>STK does not decide what a company routes through it. Every permission signed is billed $5, whatever the action: STK never learns the action.</p>
+<p>STK charges for one thing: a seal it counted and signed for a live key. Nothing else: not a key, not a test key's count.</p>
+<p>STK does not choose what a company sends it. Every seal counted is billed $0.30, whatever the unit: STK never learns the action.</p>
 
 <h2 id="uses">One price</h2>
-<p>One price for every key. A key may be taken with a <code>use</code> you declare (<a href="/docs#keys">Docs</a>): it is kept as information and changes no price. An action that requires human review is never signed, so it costs $0.</p>
+<p>One price for every key. A key may be taken with a <code>use</code> you declare (<a href="/docs#keys">Docs</a>): it is kept as information and changes no price.</p>
 
 <h2 id="pay">One way to pay</h2>
 <ul>
@@ -104,21 +101,21 @@
   <li>The invoices and the debits are Stripe's. STK has no billing screen of its own.</li>
 </ul>
 
-<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of permissions; <code>GET /v1/ledger</code> gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note the company sees. If a count is wrong, it is wrong in a place the company can see.</p>
+<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals and of those answered late, signed by STK; <code>GET /v1/ledger</code> gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note the company sees. If a count is wrong, it is wrong in a place the company can see.</p>
 <p><strong>Why monthly.</strong> One debit a month, one email a month. There is no term and no notice period: leaving is one call (<a href="/ask#leave">how</a>).</p>
 
-<p id="rules-free"><strong>The rules are free. The price is for a receipt.</strong> The rules are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and using them costs nothing, with STK or without it (<a href="/rules#licence">the licence</a>). What is priced is the receipt: an optional proof of conformity by a third party, STK, signed for one action. The receipt is not part of the rules, and following the rules does not need one.</p>
+<p id="rules-free"><strong>The price is for a receipt.</strong> What is priced is the receipt: STK's signature, as a third party, that one action of your company was counted, at a time. STK's rules of <code>POST /v1/ask</code>, removed on 2026-11-28, are kept as past versions at <a href="/rules-full">Past versions</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (<a href="/rules#licence">the licence</a>), and cost nothing; STK no longer answers by them.</p>
 
 <h2 id="holds">What STK holds</h2>
 <ul>
-  <li>One right only: if a debit is refused for good, STK stops signing. It is a condition in the <a href="/terms">Terms</a>, not part of the rules. There is no other remedy and no interest.</li>
+  <li>One right only: if a debit is refused for good, STK stops signing. It is a condition in the <a href="/terms">Terms</a>. There is no other remedy and no interest.</li>
 </ul>
 
 <h2 id="currency">Currency and tax</h2>
-<p>US dollars. The month is $5 times its count of permissions in conversations. STK adds no tax to it.</p>
+<p>US dollars. The month is $0.30 times its count of billed actions. STK adds no tax to it.</p>
 <section id="how-set" class="how-set">
 <h2 id="why-5">How this price was set</h2>
-<p>A record, kept as it was on 2026-11-24, that the price was not set at STK's discretion; it changes nothing. Until 2026-11-24 a key's price was set by its use, each 35% of the published or derived cost of the same work by a person, rounded to the dollar; where no figure was found, $5 (each line below explains its figure). From 2026-11-24 there is one price, $5. The figures:</p>
+<p>A record, kept as it was on 2026-11-24, of how the price was set until 2026-11-28; it changes nothing. Until 2026-11-24 a key's price was set by its use, each 35% of the published or derived cost of the same work by a person, rounded to the dollar; where no figure was found, $5 (each line below explains its figure). From 2026-11-24 to 2026-11-28 there was one price, $5. On 2026-11-28 STK's operator set it to $1, and then the same day, with the count of every finished action, to $0.30; neither is drawn from these figures. The figures:</p>
 <ul>
 <li>Prior authorization, coverage, claims, eligibility and appeals.: $20.24 (× 35% = $7.08). Derived: <a href="https://www.bls.gov/oes/current/oes291141.htm">BLS OEWS, May 2025: registered nurses&#x27; median annual wage, $97,550; BLS ECEC, December 2025: total compensation 1.4265 times wages; 6,875 decisions a year by one reviewer: 27.5 a day × 250 working days, the 27.5 a day being the claim of a vendor, Toney Healthcare, not a published study</a>. Derived: $97,550 × 1.4265 ÷ 6,875 = $20.24, the cost of the decision itself, from a reviewer&#x27;s wage and the decisions a reviewer makes in a year. The count of decisions is not verified: it rests on a vendor&#x27;s claim. The $40 of Sahni et al. (Health Affairs Scholar 1(5):qxad053, 2023) is the whole administrative cost of one claim, not the cost of the decision, and the 35% is not taken of it.</li>
 <li>Credit decisions, account opening, limits and collections.: no figure. No published figure: No published count of credit decisions or collection accounts a year by one person was found. BLS OEWS, May 2025: Credit Analysts (13-2041), 67,800 employed, median annual wage $80,970; Loan Officers (13-2072), 301,400, median $74,180; Bill and Account Collectors (43-3011), 166,900, median $46,040. Without a count of decisions a year no cost per decision can be derived.</li>
@@ -133,14 +130,14 @@
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The rule</h2><ul><li><a href="/rules">Rules</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
 <div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
 <div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">All the AI the law allows.</p></div>
+<p class="last">Move it to AI.</p></div>
 </div></footer>
 <script>
 (function(){

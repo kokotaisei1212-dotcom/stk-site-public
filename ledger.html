@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The ledger · STK</title>
-<meta name="description" content="Your code keeps each permission: the row, 32 random bytes, and STK&#x27;s signed receipt of the seal. STK keeps a count a day.">
+<meta name="description" content="Your code keeps each count: the row, 32 random bytes, and STK&#x27;s signed receipt. STK keeps a count a day.">
 <link rel="canonical" href="https://stk-evidence.com/ledger">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/ledger">
 <meta property="og:title" content="The ledger · STK">
-<meta property="og:description" content="Your code keeps each permission: the row, 32 random bytes, and STK&#x27;s signed receipt of the seal. STK keeps a count a day.">
+<meta property="og:description" content="Your code keeps each count: the row, 32 random bytes, and STK&#x27;s signed receipt. STK keeps a count a day.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="The ledger · STK">
-<meta name="twitter:description" content="Your code keeps each permission: the row, 32 random bytes, and STK&#x27;s signed receipt of the seal. STK keeps a count a day.">
+<meta name="twitter:description" content="Your code keeps each count: the row, 32 random bytes, and STK&#x27;s signed receipt. STK keeps a count a day.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/stk-icon-512-dark.png" type="image/png" sizes="512x512">
@@ -26,7 +26,6 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/rules">Rules</a></li>
 <li><a href="/ledger" aria-current="page">The ledger</a></li>
 <li><a href="/receive">What STK receives</a></li>
 <li><a href="/when">What happens when</a></li>
@@ -40,110 +39,122 @@
 <div class="doc">
 <div class="eyebrow">The ledger</div>
 <h1>The ledger</h1>
-<p class="lead">Each permission is one line your code keeps: your row, the 32 random bytes that sealed it, and STK's receipt of the seal with its signature. STK has only the seal and its time, and keeps no line.</p>
+<p class="lead">Each action your AI finished is one line your code keeps: your row, the 32 random bytes that sealed it, and STK's receipt with its signature. STK keeps no line of an action: only the day's counts.</p>
 
 <h2 id="row">What a receipt holds</h2>
+<p>The receipt of <code>POST /v1/count</code>, in the order STK signs its values:</p>
 <div class="table"><table>
 <thead><tr><th>Field</th><th></th></tr></thead>
 <tbody>
-<tr><td><code>v</code></td><td>The form of the receipt: 2, with both times; 1, from before 2026-11-21 or from a call with the seal alone, without <code>recorded_ms</code>.</td></tr>
-<tr><td><code>seal</code></td><td>SHA-256 of the 32 random bytes followed by your row: 64 hex. With <code>recorded_ms</code>, the only thing of yours STK received.</td></tr>
-<tr><td><code>time_ms</code></td><td>When STK signed it, in milliseconds since 1970 (UTC). What STK attests, and the day it is billed for.</td></tr>
-<tr><td><code>recorded_ms</code></td><td>When your library recorded the action, in milliseconds since 1970 (UTC): your own claim, not STK's. Apart from <code>time_ms</code> by the time the call took (STK accepts them up to a minute apart), unless the seal waited in the library's queue while STK could not be reached: then up to 1 hour apart.</td></tr>
-<tr><td><code>rule_version</code></td><td>The SHA-256 of the full text of the rules in use when STK signed it. <a href="/rules-full#all-texts">The rules in full</a></td></tr>
+<tr><td><code>v</code></td><td>The form of the receipt: 4. (Receipts of <code>POST /v1/ask</code> and <code>POST /v1/check</code>, before 2026-11-28, are 1, 2 and 3: <a href="#past">below</a>.)</td></tr>
+<tr><td><code>seal</code></td><td>SHA-256 of the 32 random bytes followed by your row: 64 hex.</td></tr>
+<tr><td><code>time_ms</code></td><td>When STK signed it, in milliseconds since 1970 (UTC). What STK attests, and the day it is counted for.</td></tr>
+<tr><td><code>recorded_ms</code></td><td>When your library recorded the action, in milliseconds since 1970 (UTC): your own claim, not STK's. Apart from <code>time_ms</code> by the time the call took (STK accepts them up to a minute apart), unless the seal waited in the library's queue while STK could not be reached: then up to 1 hour apart under a grant.</td></tr>
+<tr><td><code>unit</code></td><td>The name of what your company counts, as your code sent it (<code>refund_decision</code>).</td></tr>
 <tr><td><code>account</code></td><td>Your account's id at STK.</td></tr>
 <tr><td><code>which_key</code></td><td><code>test</code> or <code>live</code>. Only <code>live</code> is billed.</td></tr>
-<tr><td><code>kid</code></td><td>The key that signed it: one of the keys made for its day (UTC), two a day, 200 days ahead since 2026-11-21; a server that starts again signs with the same keys.</td></tr>
+<tr><td><code>kid</code></td><td>The key that signed it: one of the keys made for its day (UTC), two a day, 200 days ahead; a server that starts again signs with the same keys.</td></tr>
 </tbody>
 </table></div>
-<p>Beside the receipt, in what your code keeps: <code>row</code> (your row, as the text that was sealed: <code>intent</code>, <code>trigger</code> and any fields of yours), <code>nonce</code> (the 32 random bytes, hex), <code>sig</code>, and <code>cancelled</code> when your file told STK a person has it before it answered (newer rules say <code>escalate</code>, or it could not be kept).</p>
+<p>The signature, <code>sig</code>, is Ed25519 over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces, in base64.</p>
+
+<h2 id="lines">The lines your code keeps</h2>
+<p>stk.py and stk.mjs keep one JSON line for each of these:</p>
+<ul>
+<li><strong>An action STK counted and signed.</strong> <code>row</code> (your row, as the text that was sealed: <code>unit</code> and any fields of yours), <code>nonce</code> (the 32 random bytes, hex), <code>receipt</code>, <code>sig</code>. Also <code>from_queue: true</code> when the seal waited in the queue.</li>
+<li><code>key</code>: the public key of a receipt's <code>kid</code>, as STK published it. Kept once for each key.</li>
+<li><code>grant</code>: the grant of STK's last answer and its signature, kept for a restart while STK cannot be reached.</li>
+<li><code>queued</code>: an action whose seal STK had not signed yet (no answer within 3 seconds, or STK not reached): the row, its random bytes, the seal, <code>recorded_ms</code>, the unit and the grant that held then. Its signed line follows when STK signs it.</li>
+<li><code>not_signed</code>: a seal STK answered without signing, refused for good from the queue, or that the full queue could not take, and why.</li>
+</ul>
 
 <h2 id="check">How to check a row</h2>
-<p><strong>Your rows are only on your side. STK holds not one of them. Keep the files the library saved: if you lose one, that permission can no longer be checked afterwards.</strong></p>
+<p><strong>Your rows are only on your side. STK holds not one of them. Keep the files the library saved: if you lose one, that action can no longer be checked afterwards.</strong></p>
 <p><a href="/stk_verify.py" download>stk_verify.py</a> (Python 3 with <code>pip install cryptography</code>) checks each line alone, three things, no secret needed:</p>
 <ol>
 <li><strong>The seal.</strong> SHA-256 of the random bytes and the row is the seal in the receipt. A row changed after it was sealed does not match.</li>
-<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <code>GET https://api.stk-evidence.com/v1/rules?keys=1</code> or <a href="/keys.json">/keys.json</a>, checks STK's Ed25519 signature over the receipt's values in the order above, as a JSON array with no spaces.</li>
-<li><strong>The rules.</strong> The version named in the receipt, its text signed by STK (<code>GET /v1/rules?history=1</code>), answers <code>finish</code> for the row's <code>intent</code> and <code>trigger</code>. A row with a Never intent, an intent that version closed (<a href="/rules-full#closed">closed names</a>), or one that only an older version would pass, does not.</li>
+<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <code>GET https://api.stk-evidence.com/v1/rules?keys=1</code> or <a href="/keys.json">/keys.json</a>, checks STK's Ed25519 signature over the receipt's values in the order above.</li>
+<li><strong>The unit.</strong> The row's unit is the receipt's.</li>
 </ol>
-<p>A key signs for one day only; its private half stays in Stripe, encrypted, and STK signs with it only on its day. Its public key stays published, so a permission of years ago is checked with its day's key.</p>
+<p>A key signs for one day only; its private half stays in Stripe, encrypted, and STK signs with it only on its day. Its public key stays published, so a receipt of years ago is checked with its day's key.</p>
 
 <h2 id="proves">What a receipt proves, and what it does not</h2>
 <p><strong>Proves:</strong></p>
 <ul>
-<li>STK signed this seal, at this time, under this version of the rules, with this key.</li>
+<li>STK signed this seal, at this time, for this unit and this account, with this key, and counted it.</li>
 <li>With the row and its random bytes, that the row has not changed since it was signed.</li>
-<li>The version of the rules is public, so anyone can run the same judgment again and get the same answer.</li>
 </ul>
 <p><strong>Does not prove:</strong></p>
 <ul>
-<li>That every conversation was sealed. A company can choose not to call STK.</li>
-<li>That the row is a true record of the conversation.</li>
-<li>That a person actually took over, or what that person did.</li>
+<li>That every action was sent. A company can choose not to call STK.</li>
+<li>That the row is a true record of the action, or that the action happened.</li>
+<li>That the action was one an AI should have finished. STK compares nothing and judges nothing.</li>
 <li>That the time is attested by anyone other than STK.</li>
 <li>When the action happened, if the receipt's two times differ: only when STK signed.</li>
 <li>That STK's handling of its signing keys has been audited. It has not.</li>
-<li>That the rules are sufficient for any one company's legal duties. Each company remains responsible for its own.</li>
+<li>That the company meets any of its legal duties. Each company remains responsible for its own.</li>
 </ul>
 <p>STK attests to the time STK signed. The time the library recorded the action is the customer's own claim. In normal operation they are apart only by the time the call took. When STK could not be reached, they are further apart, and the receipt shows both.</p>
 
 <h2 id="receipt">A receipt and its signature only</h2>
 <p>With a receipt and its signature, and no row and no random bytes, anyone can check whether STK signed it:</p>
 <pre class="code">python3 stk_verify.py --receipt receipt.json keys.json</pre>
-<p><code>receipt.json</code> is <code>{"receipt": {...}, "sig": "..."}</code> as STK returned them. <code>keys.json</code> is a copy of STK's public keys (<a href="/keys.json">/keys.json</a>); with it, nothing goes over the network. It tells one thing: that STK signed this seal, at this time, under this version of the rules, for this account. It cannot tell what the row was: the intent and the trigger are not in a receipt.</p>
+<p><code>receipt.json</code> is <code>{"receipt": {...}, "sig": "..."}</code> as STK returned them. <code>keys.json</code> is a copy of STK's public keys (<a href="/keys.json">/keys.json</a>); with it, nothing goes over the network. It tells one thing: that STK signed this seal, at this time, for this unit and this account. It cannot tell what else the row held.</p>
 
 <h2 id="for-a-person">What a company can give a person, for the whole check</h2>
-<p>A company can give a person affected by an act of its AI these five things, in one line of JSON:</p>
+<p>A company can give a person affected by an act of its AI these four things, in one line of JSON:</p>
 <pre class="code">{"row": "&lt;the row, as the text that was sealed&gt;", "nonce": "&lt;the 32 random bytes, 64 hex&gt;",
- "receipt": {...}, "sig": "&lt;base64&gt;", "rule_version": "&lt;the version of the rules in the receipt&gt;"}</pre>
-<p>With the signed text of that version of the rules and STK's public key of that day in the same file (<code>{"rules": &lt;one item of "versions"&gt;}</code> from <code>GET /v1/rules?history=1</code> and <code>{"key": ...}</code> from <a href="/keys.json">/keys.json</a>), <code>python3 stk_verify.py --from-file person.jsonl</code> needs nothing else. A person given these five things can check, asking neither the company nor STK, whether the row the company declared was permitted by the rules (<a href="#proves">what a receipt proves, and what it does not</a>). How the company gives them is the company's choice; STK asks for nothing.</p>
+ "receipt": {...}, "sig": "&lt;base64&gt;"}</pre>
+<p>With STK's public key of that day in the same file (<code>{"key": ...}</code>, as the library keeps it, or from <a href="/keys.json">/keys.json</a>), <code>python3 stk_verify.py --from-file person.jsonl</code> needs nothing else. A person given these can check, asking neither the company nor STK, that STK counted that row's action at that time (<a href="#proves">what a receipt proves, and what it does not</a>). How the company gives them is the company's choice; STK asks for nothing.</p>
 
 <h2 id="later">Seven years later</h2>
-<p>The same three checks, the same way: <code>python3 stk_verify.py &lt;file.jsonl&gt;</code>. Public keys are never deleted, and every version of the rules stays in <code>GET /v1/rules?history=1</code>, so what you kept on any day checks with its own day's key and its own Rule.</p>
+<p>The same three checks, the same way: <code>python3 stk_verify.py --from-file &lt;file.jsonl&gt;</code>. Public keys are never deleted; the library keeps each one it used in your file, so keep that file with your lines.</p>
 
 <h2 id="gone">If STK is gone</h2>
-<p>stk.py and stk.mjs already keep, beside your lines, the signed Rule they applied and the public key of every receipt they got, as they read them from STK at the time. <code>python3 stk_verify.py --from-file &lt;file.jsonl&gt;</code> checks your lines with those and nothing of STK running (put a month's files together into one first). A copy of every public key is also at <a href="/keys.json">/keys.json</a>.</p>
+<p>stk.py and stk.mjs already keep, beside your lines, the public key of every receipt they got, as they read it from STK at the time. <code>python3 stk_verify.py --from-file &lt;file.jsonl&gt;</code> checks your lines with those and nothing of STK running (put a month's files together into one first). A copy of every public key is also at <a href="/keys.json">/keys.json</a>.</p>
 
 <h2 id="forged">Where a forgery fails</h2>
 <div class="table"><table>
 <tbody>
-<tr><td>A row changed after it was sealed (another intent, another field)</td><td>Check 1: the seal does not match.</td></tr>
-<tr><td>A receipt changed (another time, account or Rule)</td><td>Check 2: the signature does not match.</td></tr>
+<tr><td>A row changed after it was sealed (another field)</td><td>Check 1: the seal does not match.</td></tr>
+<tr><td>A receipt changed (another time, unit or account)</td><td>Check 2: the signature does not match.</td></tr>
 <tr><td>A receipt not made by STK</td><td>Check 2: no public key of STK's checks it.</td></tr>
-<tr><td>A row the rules do not permit, sealed anyway (a Never intent, a trigger other than <code>unknown</code>)</td><td>Check 3: its Rule does not answer <code>finish</code>.</td></tr>
-<tr><td>A row that only an older Rule would permit</td><td>Check 3: the receipt names the Rule in use when it was signed.</td></tr>
+<tr><td>A row whose unit is not the receipt's</td><td>Check 3: they do not match.</td></tr>
 <tr><td>A day whose signing key STK made invalid</td><td>Check 2: that key is marked invalid.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="fails">When a check fails</h2>
-<p>That line is not a permission STK can stand behind: leave it out of your count, and out of any reply to the invoice. One marked <code>cancelled</code> that fails check 3 is expected: your file told STK a person had it, and it was taken off the bill.</p>
+<p>That line is not a receipt STK can stand behind: leave it out of your count, and out of any reply to the invoice.</p>
 
 <h2 id="returned">Where a receipt comes from</h2>
-<p>A receipt is STK's answer to <a href="/docs#ask"><code>POST /v1/ask</code></a>: <code>receipt</code> and <code>sig</code>, with the rules in use and the grant. stk.py and stk.mjs write it into the line of that action, beside your row and its random bytes, at once; a seal that waited in the queue gets its receipt when STK answers again.</p>
+<p>A receipt is STK's answer to <a href="/docs#count"><code>POST /v1/count</code></a>: <code>receipt</code> and <code>sig</code>, with the grant. stk.py and stk.mjs write it into the line of that action, beside your row and its random bytes, at once; a seal that waited in the queue gets its receipt when STK answers again.</p>
 
 <h2 id="invoice">A receipt and an invoice</h2>
-<p>A receipt is one permission: STK's signature that one action was decided by a named version of the rules, at a time, for your account. It is kept by you, never by STK, and checks without STK. An invoice is a bill: Stripe's, for a month, debited from your bank account, of $5 for each permission STK signed for your live key, less those a person joined the same day. Each line of the invoice's count is a receipt in your file; a receipt of a test key, or of a permission a person joined in time (the same day, or within 10 minutes after it ended), is on no invoice.</p>
+<p>A receipt is one action: STK's signature that it counted one seal, at a time, for a unit of your account. It is kept by you, never by STK, and checks without STK. An invoice is a bill: Stripe's, for a month, debited from your bank account, of $0.30 for each seal STK counted for your live key, less those it answered late (<a href="/docs#ledger">Docs</a>). Each action in the invoice's count is a receipt STK signed; a receipt of a test key is on no invoice.</p>
 
 <h2 id="keep">Where your lines are kept</h2>
-<p>stk.py and stk.mjs write each line to <code>stk-rows/&lt;day&gt;.jsonl</code> next to your code, or give it to a function of yours (for a place where files are not kept, like a serverless function), or, if the folder cannot be written, print it to standard output. They also keep the signed rules they applied, the public key of each receipt, and a <code>joined</code> line each time they tell STK a person has a conversation. Each permission's line is kept before <code>ask()</code> returns. A permission that arrives after your code stopped waiting is kept as it came, followed by a <code>joined</code> line with its seal; if STK cannot be told then, a <code>to_tell</code> line first, and the <code>joined</code> line when STK answers. An intent on no list of the rules leaves a <code>not_listed</code> line, for your own count; STK is not told.</p>
+<p>stk.py and stk.mjs write each line to <code>stk-rows/&lt;day&gt;.jsonl</code> next to your code (or the folder in <code>STK_ROWS_DIR</code>), or give it to a function of yours (<code>ON_ROW</code>, <code>setOnRow</code>: for a place where files are not kept, like a serverless function), or, if the folder cannot be written, print it to standard output. Each action's line is kept before <code>count()</code> returns: the signed line, or the <code>queued</code> line, followed by the signed line when STK signs it.</p>
 <p>Nobody can give one back: STK never had it. <a href="/limits#rows">Known limits</a></p>
 
 <h2 id="days">What STK keeps</h2>
-<p><code>GET /v1/ledger</code> with your key: one row a day, the day's counts of permissions and of people joining, and what was billed. To compare with what you kept. <a href="/docs#ledger">Docs</a></p>
+<p><code>GET /v1/ledger</code> with your key gives <code>days</code>: one row a day, with the day's count of seals counted (<code>counted</code>), of those answered late (<code>late</code>), what was billed (<code>billed</code>), whether the day has been sent to Stripe (<code>sent</code>), and whether its item says what STK signed (<code>verified</code>; false: no numbers); <code>events</code>: your account's changes (new keys, keys stopped, a bank account changed, the month's email), each with <code>at</code>, <code>event</code>, <code>detail</code> and <code>outcome</code>; and <code>uses</code>, the uses you declared. <code>from</code> and <code>to</code> (dates) choose the days, at most a year apart; without them, the last 31 days. 60 reads an hour for each account. To compare with what you kept. <a href="/docs#ledger">Docs</a></p>
+
+<h2 id="past">Receipts before 2026-11-28</h2>
+<p>Until 2026-11-28, STK answered <code>POST /v1/ask</code> by its own published rules, and signed receipts of form 1 (<code>v</code>, <code>seal</code>, <code>time_ms</code>, <code>rule_version</code>, <code>account</code>, <code>which_key</code>, <code>kid</code>) and form 2 (the same with <code>recorded_ms</code> after <code>time_ms</code>), signed over the values alone. The rules they name are kept, signed, at <code>GET /v1/rules?history=1</code> and <a href="/rules-full">Past versions</a>, so that those receipts can still be read; STK no longer answers by them. Form 3 was the receipt of <code>POST /v1/check</code>, removed on 2026-11-28 before it was deployed. stk_verify.py still checks the seal and the signature of all three.</p>
 </div>
 </main>
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The rule</h2><ul><li><a href="/rules">Rules</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
 <div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
 <div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">All the AI the law allows.</p></div>
+<p class="last">Move it to AI.</p></div>
 </div></footer>
 <script>
 (function(){

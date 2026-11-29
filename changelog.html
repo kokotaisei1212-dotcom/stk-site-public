@@ -26,7 +26,6 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/rules">Rules</a></li>
 <li><a href="/ledger">The ledger</a></li>
 <li><a href="/receive">What STK receives</a></li>
 <li><a href="/when">What happens when</a></li>
@@ -54,6 +53,12 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Our mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-11-29T03:51:47Z" data-kind="change"><td>2026-11-29 03:51:47</td><td><span class="k k-change">Change</span></td><td>Deployed: the changes of 2026-11-28 above are now what STK runs. <code>POST /v1/count</code> counts every action your AI finishes, at $0.30; <code>POST /v1/ask</code> answers 404.</td></tr>
+<tr data-at="2026-11-28T13:44:15Z" data-kind="change"><td>2026-11-28 13:44:15</td><td><span class="k k-change">Change</span></td><td>The ledger (<code>GET /v1/ledger</code>) and Companies read each day's count only as STK signed it. A day whose record was changed in Stripe after STK wrote it, also on a finalized invoice, shows no numbers and <code>"verified": false</code>; on Companies, that company shows "Cannot be verified" in place of a number. What is debited is unchanged: Stripe keeps a finalized invoice's amount. Not deployed yet.</td></tr>
+<tr data-at="2026-11-28T13:26:08Z" data-kind="mistake"><td>2026-11-28 13:26:08</td><td><span class="k k-mistake">Our mistake</span></td><td>The version of the change above, as first written, let an item of a day before 2026-12-01 go unchecked, by the day written on the item, which whoever writes it chooses, and did not check an item on a draft invoice. Such an item could have been billed in any amount. Neither was deployed. Fixed before any deploy: no day is excepted; the day of an item is the day Stripe made it, or the day before; an item without STK's signature, or a draft of STK's holding anything else, stops the server's start, every month's close and every signature.</td></tr>
+<tr data-at="2026-11-28T13:07:13Z" data-kind="change"><td>2026-11-28 13:07:13</td><td><span class="k k-change">Change</span></td><td>STK now counts every action your AI finishes, one call: <code>POST /v1/count</code>, with the unit, the seal of your row and the time it was recorded. There is no limit, no range and no comparison: every seal is counted, once a day (UTC), and signed. The price is $0.30 per finished action, lowered from the price set earlier today; a test key is never billed. <code>POST /v1/declarations</code>, <code>GET /v1/declarations</code> and <code>POST /v1/check</code>, never deployed, are removed, and so is <code>POST /v1/joined</code>: no action is taken off for a person joining. Their code is kept, frozen, in STK's records. STK's server now does not start while a day's count it wrote in Stripe no longer carries its signature. Not deployed yet: this is the version the site describes.</td></tr>
+<tr data-at="2026-11-28T08:02:42Z" data-kind="change"><td>2026-11-28 08:02:42</td><td><span class="k k-change">Change</span></td><td>The price is lowered to $1 for each action your AI finishes inside the limit, from this day. $0 when it goes to a person, as before. A month is billed a fifth of what the same actions were billed before; the rest of the bill does not change.</td></tr>
+<tr data-at="2026-11-28T07:34:21Z" data-kind="change"><td>2026-11-28 07:34:21</td><td><span class="k k-change">Change</span></td><td>STK now records against a limit each company declares. A company declares a unit it already counts, an amount at most and a period (<code>POST /v1/declarations</code>); each version is fixed when it is issued, and a change is a new version. For each action its code sends the unit, the value, the version and a seal (<code>POST /v1/check</code>); STK signs a receipt either way: inside the limit, billed at the price; outside it, $0. STK does not store the value. <code>POST /v1/ask</code> and <code>POST /v1/incident</code> are removed; the rules they used are kept as <a href="/rules-full">Past versions</a> for their receipts. The first page, the Docs, the Terms, the DPA, the MSA and every page that told of the rules are rewritten, and stk.py, stk.mjs and stk_verify.py are replaced.</td></tr>
 <tr data-at="2026-11-27T07:21:52Z" data-kind="change"><td>2026-11-27 07:21:52</td><td><span class="k k-change">Change</span></td><td>The first page, white, then grey, then black: under the first screen, one dark grey band holds what the STK API does, what it keeps (a size smaller), and the price with Get an API key, a rule between each; the same words.</td></tr>
 <tr data-at="2026-11-27T07:10:26Z" data-kind="change"><td>2026-11-27 07:10:26</td><td><span class="k k-change">Change</span></td><td>The first page, shorter again, the same words: the three things the STK API does close together in one section; the two it keeps a size smaller, on a pale grey ground; the price and Get an API key under them.</td></tr>
 <tr data-at="2026-11-27T06:58:23Z" data-kind="change"><td>2026-11-27 06:58:23</td><td><span class="k k-change">Change</span></td><td>The first page, longer and the same words: each of the three things the STK API does on a screen of its own, a large heading and one line; the two it keeps in one section, a size smaller; the price in one section, with Get an API key under it. One type scale and one spacing throughout, white; the dark band is gone.</td></tr>
@@ -269,14 +274,14 @@
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The rule</h2><ul><li><a href="/rules">Rules</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
 <div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
 <div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">All the AI the law allows.</p></div>
+<p class="last">Move it to AI.</p></div>
 </div></footer>
 <script>
 (function(){

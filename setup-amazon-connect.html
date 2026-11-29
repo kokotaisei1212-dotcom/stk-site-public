@@ -26,7 +26,6 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/rules">Rules</a></li>
 <li><a href="/ledger">The ledger</a></li>
 <li><a href="/receive">What STK receives</a></li>
 <li><a href="/when">What happens when</a></li>
@@ -40,12 +39,12 @@
 <div class="doc">
 <div class="eyebrow">Where it goes</div>
 <h1>Amazon Connect</h1>
-<p class="lead">In the flow, an AWS Lambda function block before the transfer to the queue. The two lines go in that Lambda.</p>
+<p class="lead">In the flow, an AWS Lambda function block after the step where your bot finishes the action. The one line goes in that Lambda.</p>
 <h2>Where</h2>
 <ol>
 <li>Make a Lambda function (Python or Node.js). Put <a href="/stk.py" download>stk.py</a> or <a href="/stk.mjs" download>stk.mjs</a> in its package, and set <code>STK_KEY</code> to your key in the function's environment variables.</li>
-<li>In the flow, before <strong>Transfer to queue</strong>, add the <strong>AWS Lambda function</strong> block (Integrate), Execution mode <strong>Synchronous</strong>, pointing to that Lambda.</li>
-<li>After it, <strong>Check contact attributes</strong> on <code>$.External.decision</code>: <code>finish</code> goes back to your bot; anything else, and the block's Error and Timeout branches, go on to <strong>Transfer to queue</strong>.</li>
+<li>In the flow, after the step where your bot has finished the action, add the <strong>AWS Lambda function</strong> block (Integrate), Execution mode <strong>Synchronous</strong>, pointing to that Lambda.</li>
+<li>After it, the flow goes on as it does today, on every branch: what the Lambda returns does not change what the contact gets.</li>
 </ol>
 <h2>The Lambda (Python)</h2>
 <pre class="code">import stk
@@ -56,14 +55,12 @@ def keep_line(line):                                        # yours: each line (
 stk.ON_ROW = keep_line
 
 def lambda_handler(event, context):
-    a = event["Details"]["ContactData"]["Attributes"]       # set by your flow: the intent your bot gave
     cid = event["Details"]["ContactData"]["ContactId"]
-    decision = stk.ask(a.get("intent", "other"), a.get("trigger", "unknown"), conversation_id=cid)
+    result = stk.count("refund_decision", contact_id=cid)   # the contact id stays in your row
     stk.flush(timeout=2)                                    # a seal waiting in the queue is sent before the Lambda returns
-    return {"decision": decision}</pre>
-<p>When an agent takes the contact over, a Lambda on that path can call <code>stk.joined(contact_id)</code>: a finish of it that day is taken off the bill. An answer from STK after 3 seconds may not be told to STK once the Lambda has returned (<a href="/limits#serverless">Known limits</a>).</p>
-<p>Amazon Connect waits at most 8 seconds for a synchronous Lambda; stk.py itself stops waiting for STK at 3 seconds and returns <code>escalate</code>, unless a grant holds. A Lambda is stopped when it returns, so the example calls <code>stk.flush(timeout=2)</code> before it returns: a seal waiting in the queue is sent first, and the Lambda still answers within Amazon Connect's 8 seconds (at most 2 seconds reading the rules on a first <code>ask()</code>, 3 seconds waiting for STK, 2 for <code>flush</code>).</p>
-<p>The file goes inside Amazon Connect's Lambda: it decides there and sends STK only the seal and its time. The contact id and the intent stay in your row, with you. Keep what stk.py writes in your own store with <code>ON_ROW</code> (S3, DynamoDB or another): what happens to a Lambda's files is not on the pages read, so do not count on them.</p>
+    return {"result": result}</pre>
+<p>Amazon Connect waits at most 8 seconds for a synchronous Lambda; stk.py itself stops waiting for STK at 3 seconds and returns <code>queued</code>. A Lambda is stopped when it returns, so the example calls <code>stk.flush(timeout=2)</code> before it returns: a seal waiting in the queue is sent first, and the Lambda still answers within Amazon Connect's 8 seconds (3 seconds waiting for STK, 2 for <code>flush</code>). A seal still in the queue when the Lambda is stopped is lost (<a href="/limits#serverless">Known limits</a>).</p>
+<p>The file goes inside Amazon Connect's Lambda: it sends STK the unit, the seal of the row and the time it recorded the action. The contact id and anything else in the row stay with you. Keep what stk.py writes in your own store with <code>ON_ROW</code> (S3, DynamoDB or another): what happens to a Lambda's files is not on the pages read, so do not count on them.</p>
 <h2>Not known</h2><ul><li>The handover inside Amazon Lex or Amazon Q in Connect: not read.</li></ul>
 <h2>Read on 2026-11-17</h2>
 <p>From Amazon Connect's own documentation. What it does not say is under Not known, not guessed.</p>
@@ -74,14 +71,14 @@ def lambda_handler(event, context):
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The rule</h2><ul><li><a href="/rules">Rules</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
 <div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
 <div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">All the AI the law allows.</p></div>
+<p class="last">Move it to AI.</p></div>
 </div></footer>
 <script>
 (function(){

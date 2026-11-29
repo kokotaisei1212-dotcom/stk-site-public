@@ -26,7 +26,6 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/rules">Rules</a></li>
 <li><a href="/ledger">The ledger</a></li>
 <li><a href="/receive">What STK receives</a></li>
 <li><a href="/when">What happens when</a></li>
@@ -40,37 +39,33 @@
 <div class="doc">
 <div class="eyebrow">Build</div>
 <h1>For AI vendors</h1>
-<p class="lead">When your product is the AI a company runs: STK goes where your product is about to hand a conversation to a person.</p>
+<p class="lead">When your product is the AI a company runs: STK goes where your product has finished an action.</p>
 
 <h2 id="where">Where it goes</h2>
 <ol>
-<li>Put <a href="/stk.py">stk.py</a> (or <a href="/stk.mjs">stk.mjs</a>) next to the code that hands a conversation to a person.</li>
-<li>There: <code>stk.ask(intent, trigger, conversation_id=cid)</code>. On <code>finish</code> your AI goes on; on anything else it hands the conversation over, as it does today.</li>
-<li>When a person joins a conversation that got <code>finish</code>: <code>stk.joined(cid)</code>.</li>
+<li>Put <a href="/stk.py">stk.py</a> (or <a href="/stk.mjs">stk.mjs</a>) next to the code where your AI finishes an action.</li>
+<li>There, once the action is finished: <code>stk.count(unit, **fields)</code>, with the name of what the company counts and any fields of yours. STK counts it and signs a receipt; your AI goes on whatever the answer.</li>
 </ol>
-<p>Without an answer within 3 seconds, or on any error, <code>ask()</code> returns <code>escalate</code>, unless <a href="/rules-full#else">a grant</a> holds. <a href="/docs">Docs</a> · <a href="/docs#setup">Setup guides</a></p>
+<p>Without an answer within 3 seconds, or on any error, <code>count()</code> returns <code>queued</code> and sends the seal again later (<a href="/docs#grant">the queue</a>). <a href="/docs">Docs</a> · <a href="/docs#setup">Setup guides</a></p>
 
 <h2 id="key">Whose key</h2>
-<p>Keys are taken with an email address, on the <a href="/#keys">first page</a> or with <code>POST /v1/keys</code>. Permissions made with a live key are billed to the account that key belongs to; a test key is never billed. One key used for several companies' conversations bills one account for all of them. <a href="/price">Price</a></p>
+<p>Keys are taken with an email address, on the <a href="/#keys">first page</a> or with <code>POST /v1/keys</code>. Actions a live key sends are counted and billed to the account that key belongs to; a test key is never billed. One key used for several companies' actions bills one account for all of them. <a href="/price">Price</a></p>
 
 <h2 id="receives">What STK receives</h2>
-<p>The seal and the time the file recorded the action (for a seal from the file's queue, also the grant it finished under and STK's signature of it), with your key in a header, and nothing else: the seal is SHA-256 of 32 random bytes followed by the row. The row and the random bytes stay on your side, with the receipt STK signs. <a href="/receive">What STK receives</a></p>
-
-<h2 id="rules">The rules</h2>
-<p>The same for every company, published and signed by STK: <code>GET https://api.stk-evidence.com/v1/rules</code>. The file applies them on your side. <a href="/rules">The rules</a></p>
+<p>In a count: the unit, the seal and the time the file recorded the action (for a seal from the file's queue, also the grant that held then and STK's signature of it), with your key in a header, and nothing else: the seal is SHA-256 of 32 random bytes followed by the row. The row (anything you gave <code>count()</code>) and the random bytes stay on your side, with the receipt STK signs. <a href="/receive">What STK receives</a></p>
 </div>
 </main>
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The rule</h2><ul><li><a href="/rules">Rules</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
 <div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
 <div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">All the AI the law allows.</p></div>
+<p class="last">Move it to AI.</p></div>
 </div></footer>
 <script>
 (function(){

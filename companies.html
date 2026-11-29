@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Companies · STK</title>
+<meta name="description" content="The companies that asked to be listed: each one&#x27;s name and the number of actions STK counted for it. No company is listed unless it asks.">
+<link rel="canonical" href="https://stk-evidence.com/companies">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STK">
+<meta property="og:url" content="https://stk-evidence.com/companies">
+<meta property="og:title" content="Companies · STK">
+<meta property="og:description" content="The companies that asked to be listed: each one&#x27;s name and the number of actions STK counted for it. No company is listed unless it asks.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Companies · STK">
+<meta name="twitter:description" content="The companies that asked to be listed: each one&#x27;s name and the number of actions STK counted for it. No company is listed unless it asks.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/stk-icon-512-dark.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.dc35048.css">
+</head>
+<body class="page">
+<header class="bar" id="bar"><div class="wrap">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div></header>
+<div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
+<li><a href="/ledger">The ledger</a></li>
+<li><a href="/receive">What STK receives</a></li>
+<li><a href="/when">What happens when</a></li>
+<li><a href="/docs">Docs</a></li>
+<li><a href="/vendors">For AI vendors</a></li>
+<li><a href="/price">Price</a></li>
+<li><a href="/limits">Known limits</a></li>
+<li><a href="/changelog">Changelog</a></li>
+</ul></nav></div>
+<main class="wrap">
+<div class="doc">
+<div class="eyebrow"><a href="/docs#roster">Docs</a></div>
+<h1>Companies</h1>
+<p class="lead">The companies that asked to be listed, and the number of actions STK counted for each one, as billed over the days that ended.</p>
+<p>A company is listed only when it asks, with its live key (<code>POST /v1/roster</code>, <a href="/docs#roster">Docs</a>). By default no company is. No unit is shown. Each count is read from STK's own records only as STK signed it: a company with a day that does not check against STK's signature shows "Cannot be verified" in place of a number. Everything else a company sends stays as the <a href="/terms">Terms</a> say: not shown to other companies.</p>
+<div id="roster" role="region" aria-label="Companies">
+<p id="roster-empty">No company is listed yet.</p>
+<div class="table" id="roster-list" hidden><table><thead><tr><th>Company</th><th>Actions counted</th></tr></thead><tbody id="roster-rows"></tbody></table></div>
+</div>
+</div>
+<script>
+(function(){
+  var empty = document.getElementById('roster-empty'), list = document.getElementById('roster-list'), rows = document.getElementById('roster-rows');
+  fetch('https://api.stk-evidence.com/v1/roster').then(function(r){ return r.json(); }).then(function(j){
+    var cs = (j && j.companies) || [];
+    if (!cs.length) { empty.textContent = 'No company is listed yet.'; return; }   // none asked: the page says so
+    cs.forEach(function(x){
+      var tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+      a.textContent = x.name; b.textContent = x.verified === true ? Number(x.actions_counted).toLocaleString('en-US') : 'Cannot be verified';   // a day that does not check against STK's signature: no number
+      tr.append(a, b); rows.append(tr);
+    });
+    empty.hidden = true; list.hidden = false;
+  }, function(){ empty.textContent = 'The list could not be read from STK just now.'; });
+})();
+</script>
+</main>
+<footer class="dark"><div class="wrap">
+<div class="top">
+<div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
+<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
+<div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
+<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
+<div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
+</div>
+<div class="end"><p>© 2026 STK</p>
+<p class="last">Move it to AI.</p></div>
+</div></footer>
+<script>
+(function(){
+  var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
+  function line(){ bar.classList.toggle('scrolled', window.scrollY > 0); }
+  window.addEventListener('scroll', line, {passive: true}); line();
+  function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
+  btn.addEventListener('click', function(){ open(menu.hidden); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) open(false); });
+})();
+</script>
+</body>
+</html>
