@@ -34,7 +34,9 @@ main.wrap{max-width:none;padding-inline:0}
 @media (max-width:767px){.col .lead{font-size:17px}}
 .col .price{margin:8px 0 0;font-size:20px;line-height:1.5;font-weight:600}
 .ledger{display:block;max-width:640px;margin:72px auto 0;padding:16px 20px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:16px;color:#000000;text-decoration:none;text-align:left}
-.ledger:hover{border-color:#111111}
+.ledger th a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.signs{margin:12px 0 0;font-size:14px;line-height:1.5;color:#6b7280;text-align:center}
+.signs a{color:inherit;text-decoration:underline}
 .ledger .ex{display:block;margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
 .ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35}
 .ledger th{padding:0 0 6px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:left}
@@ -63,7 +65,8 @@ main.wrap{max-width:none;padding-inline:0}
 <h1 id="first-line">More work, finished by AI.</h1>
 <p class="lead">Counted and signed, month by month.</p>
 <p class="price">$0.30 an action.</p>
-<a class="ledger" href="/ledger" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc">signed by STK</span></th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1,200</td><td class="ok"></td></tr><tr><td>2026-02</td><td class="num">4,800</td><td class="ok"></td></tr><tr><td>2026-03</td><td class="num">2,100</td><td class="ok"></td></tr><tr><td>2026-04</td><td class="num">7,400</td><td class="ok"></td></tr><tr><td>2026-05</td><td class="num">6,300</td><td class="ok"></td></tr><tr class="tot"><td>Total</td><td class="num">&#8212;</td><td class="ok"></td></tr><tr class="cut"><td>2026-06</td><td class="num">8,400</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">13,900</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">19,600</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">25,800</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">32,400</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">100,100</td><td class="ok"></td></tr></tfoot></table></a>
+<div class="ledger" role="group" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc"><a href="/ledger#proves">signed by STK</a></span></th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1,200</td><td class="ok"></td></tr><tr><td>2026-02</td><td class="num">4,800</td><td class="ok"></td></tr><tr><td>2026-03</td><td class="num">2,100</td><td class="ok"></td></tr><tr><td>2026-04</td><td class="num">7,400</td><td class="ok"></td></tr><tr><td>2026-05</td><td class="num">6,300</td><td class="ok"></td></tr><tr class="tot"><td>Total</td><td class="num">&#8212;</td><td class="ok"></td></tr><tr class="cut"><td>2026-06</td><td class="num">8,400</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">13,900</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">19,600</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">25,800</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">32,400</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">100,100</td><td class="ok"></td></tr></tfoot></table></div>
+<p class="signs">&#10003; means STK signed what you sent. <a href="/ledger#proves">STK does not watch your AI</a>.</p>
 <form class="tool" id="keys" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 <p id="ks" role="status"></p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
