@@ -40,7 +40,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <div class="eyebrow">Docs</div>
 <h1 id="top">One call per action</h1>
 <ol class="steps">
-  <li>Get your key: Press <strong>Register your bank account</strong> (on the <a href="/">first page</a>, or Keys at the top): Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash.</li>
+  <li>Get your key: Press <strong>Get an API key</strong> (on the <a href="/">first page</a>, or Keys at the top): Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash.</li>
   <li>Where your AI has finished an action, your code makes one call: <a href="#count"><code>POST /v1/count</code></a>, with the name of what your company counts, the seal of your row and the time your code recorded it.</li>
   <li>Keep STK's answer beside your row: the receipt and its signature. Anyone can <a href="#check">check it</a> with STK's public keys.</li>
 </ol>
@@ -206,7 +206,7 @@ def lambda_handler(event, context):
 </table></div>
 
 <h2 id="get-keys">Get a key</h2>
-<p>Press <strong>Register your bank account</strong> (on the <a href="/">first page</a>, or Keys at the top): Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash.</p>
+<p>Press <strong>Get an API key</strong> (on the <a href="/">first page</a>, or Keys at the top): Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash.</p>
 <h3 id="keys"><code>POST /v1/keys</code></h3>
 <p>No key. A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). Then <code>{"bank": "cs_…"}</code>, which the first page sends when Stripe sends you back: <code>{"key", "note"}</code>, once. A page gives one key; an email address that has an account already gets none (409). 3 bank pages an hour from one address.</p>
 <p id="lost">Lost your key? Email izatai12@icloud.com.</p>
@@ -219,8 +219,6 @@ def lambda_handler(event, context):
 <footer class="dark"><div class="wrap">
 <div class="head">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<p class="last">We count what the world's AI finishes.</p>
-<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 </div>
 <div class="top">
 <div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><form class="linkkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></li><li><a href="/changelog">Changelog</a></li></ul></div>

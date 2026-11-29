@@ -44,7 +44,7 @@
 <p>The API and the service are under these Terms.</p>
 
 <h2>4. Keys</h2>
-<p>A key is taken with <strong>Register your bank account</strong> (<code>POST /v1/keys</code>): on Stripe's page you give your email and register a US bank account, once: you sign in to your bank, and authorize STK to debit that account for what STK bills you under these Terms. There is no key before it; when it is registered, your key is shown to you once, and works at once. Nothing else is asked of you. STK keeps only the key's hash, never sees the account's full number, and keeps your address itself, in your Stripe customer's metadata, not as Stripe's customer email: Stripe sends you nothing of its own, except the one email the US bank network requires when you authorize the debits. STK sends you one email a month (from 2026-12-11 12:00 UTC). Keep your keys confidential; you are responsible for use under them.</p>
+<p>A key is taken with <strong>Get an API key</strong> (<code>POST /v1/keys</code>): on Stripe's page you give your email and register a US bank account, once: you sign in to your bank, and authorize STK to debit that account for what STK bills you under these Terms. There is no key before it; when it is registered, your key is shown to you once, and works at once. Nothing else is asked of you. STK keeps only the key's hash, never sees the account's full number, and keeps your address itself, in your Stripe customer's metadata, not as Stripe's customer email: Stripe sends you nothing of its own, except the one email the US bank network requires when you authorize the debits. STK sends you one email a month (from 2026-12-11 12:00 UTC). Keep your keys confidential; you are responsible for use under them.</p>
 <p>A lost key, a new key for the same address, or another bank account: email izatai12@icloud.com.</p>
 <p>Your row stays with you, in the shape you choose: any fields you give, with the unit. Of the row itself STK receives only its seal, 32 bytes from which nothing can be read back without the random bytes you keep. Beside the seal a count sends the unit and the time your code recorded the action (section 3); nothing else in the row reaches STK.</p>
 
@@ -91,8 +91,6 @@
 <footer class="dark"><div class="wrap">
 <div class="head">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<p class="last">We count what the world's AI finishes.</p>
-<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 </div>
 <div class="top">
 <div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><form class="linkkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></li><li><a href="/changelog">Changelog</a></li></ul></div>
