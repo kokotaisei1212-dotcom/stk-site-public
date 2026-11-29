@@ -7,7 +7,7 @@
 - POST https://api.stk-evidence.com/v1/count, header X-STK-Key, body exactly {"unit", "seal": <64 hex characters>, "recorded_ms"}; any other field: 422.
 - The seal is SHA-256 of 32 random bytes and your row; the row and the random bytes stay with your company.
 - 200: {"receipt": {"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}, "sig"}: Ed25519 of ["stk-count", the receipt's values], base64. Not signed: 402 or 503, {"error", "message"}.
-- Public keys: GET https://api.stk-evidence.com/v1/keys.
+- Public keys: https://stk-evidence.com/keys.json.
 - Docs: https://stk-evidence.com/docs
 
 ## Price

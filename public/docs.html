@@ -57,7 +57,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <p>Inside a vendor's product, what is counted is what the vendor reported.</p>
 
 <h2 id="compare">Check us against your own count</h2>
-<p>Compare your own count with the ledger every day. A missing count never raises your bill, so nothing will tell you it is missing except this comparison.</p>
+<p>Count the receipts you kept, and compare with the amount on your bank statement divided by $0.30.</p>
 
 <h2 id="receive">What STK receives</h2>
 <ul>
@@ -70,7 +70,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 
 <h2 id="returns">What STK returns</h2>
 <p>200, exactly two fields: the receipt and its signature.</p>
-<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}</code>, in this order. <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, at <a href="#keys-get"><code>GET /v1/keys</code></a>. <code>sig</code>: Ed25519, base64, over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces.</p>
+<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}</code>, in this order. <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, in <a href="/keys.json">https://stk-evidence.com/keys.json</a>. <code>sig</code>: Ed25519, base64, over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces.</p>
 <p>Billed: each seal counted for your key, $0.30 (<a href="/price">Price</a>).</p>
 
 <h2 id="errors">Errors</h2>
@@ -78,7 +78,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <div class="table"><table>
 <tbody>
 <tr><td>402</td><td><code>POST /v1/count</code>: your bank refused a debit for good (<a href="/price#unpaid">when</a>), until another bank account is registered (by email, contact@stk-evidence.com); or no bank account is registered for the account.</td></tr>
-<tr><td>429</td><td><code>GET /v1/ledger</code>: 60 calls of your account this hour. More than 120 calls a minute from one address with a key that is not one of STK's.</td></tr>
+<tr><td>429</td><td>More than 120 calls a minute from one address with a key that is not one of STK's.</td></tr>
 <tr><td>503</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or as many seals today, of all accounts, as STK can count exactly (129,138,682). Send the same seal again later.</td></tr>
 <tr><td>401</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped.</td></tr>
 <tr><td>422</td><td>A field missing, not of its form, or a field the call does not take.</td></tr>
@@ -88,7 +88,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 </table></div>
 
 <h2 id="check">Check a receipt</h2>
-<p>Thirty lines of Python (<code>pip install cryptography</code>). Save STK's answer as it came, <code>{"receipt", "sig"}</code>; with your row, exactly as sealed, and its 32 bytes in hex, it checks the seal too. It reads the public keys from <a href="#keys-get"><code>GET /v1/keys</code></a>; a copy, append-only, is at <a href="/keys.json">/keys.json</a>.</p>
+<p>Thirty lines of Python (<code>pip install cryptography</code>). Save STK's answer as it came, <code>{"receipt", "sig"}</code>; with your row, exactly as sealed, and its 32 bytes in hex, it checks the seal too. It reads the public keys from <a href="/keys.json">https://stk-evidence.com/keys.json</a>: every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them.</p>
 <pre class="code"># Check a receipt of STK (POST /v1/count): python3 check.py receipt.json [row.json nonce_hex]
 # receipt.json is the answer as STK gave it: {"receipt": {...}, "sig": "..."}. pip install cryptography
 import base64, hashlib, json, sys, urllib.request
@@ -116,7 +116,7 @@ def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | Non
 
 
 if __name__ == "__main__":
-    keys = {k["kid"]: k for k in json.load(urllib.request.urlopen("https://api.stk-evidence.com/v1/keys"))["keys"]}
+    keys = {k["kid"]: k for k in json.load(urllib.request.urlopen("https://stk-evidence.com/keys.json"))["keys"]}
     row = open(sys.argv[2], "rb").read() if len(sys.argv) &gt; 3 else None
     print(check(json.load(open(sys.argv[1])), keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None))
 </pre>
@@ -196,21 +196,13 @@ def lambda_handler(event, context):
 <p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 129,138,682 in a day; past that, STK signs no new seal that day (503). They are kept in the API's memory only: when the API restarts they are lost, and a seal signed before the restart and sent again the same day is counted again in the count after the restart; the day is billed the larger of the two counts, not their sum, so it is not billed twice.</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
-<h2 id="reference">The other calls</h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. These three calls are all of STK's API.</p>
+<h2 id="reference">All of STK&rsquo;s API</h2>
+<p>Base: <code>https://api.stk-evidence.com</code>. This call is all of STK's API.</p>
 <div class="table"><table>
 <tbody>
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed receipt.</td></tr>
-<tr><td><a href="#keys-get"><code>GET /v1/keys</code></a></td><td>STK's public keys. No key.</td></tr>
-<tr><td><a href="#ledger"><code>GET /v1/ledger</code></a></td><td>Your account's days, one row each.</td></tr>
 </tbody>
 </table></div>
-
-<h3 id="keys-get"><code>GET /v1/keys</code></h3>
-<p>No key. Every public key STK has made, one or more a day, published 200 days ahead of its day, never deleted: <code>{"keys": [{"kid", "day", "public_key", "algorithm": "Ed25519", "invalid", "invalid_note", "root", "root_sig"}], "statements": [...]}</code>. A copy is at <a href="/keys.json">/keys.json</a>.</p>
-
-<h3 id="ledger"><code>GET /v1/ledger</code></h3>
-<p>Your account's days, one row each: <code>{"days": [{"day": "2026-12-17", "counted": 412, "billed": 412, "sent": true, "verified": true}]}</code>, with <code>"events"</code>. <code>?from=2026-11-01&amp;to=2026-11-17</code>, dates (UTC), both included; a year at most; without them, the last 31 days. How to read it: <a href="/ledger">The ledger</a>.</p>
 
 <h2 id="get-keys">Get a key</h2>
 <p>Email contact@stk-evidence.com. You register a US bank account on Stripe's page, once, and your key is sent to you.</p>

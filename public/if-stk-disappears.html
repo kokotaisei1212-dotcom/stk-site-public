@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>If STK disappears · STK</title>
-<meta name="description" content="Every receipt you hold stays checkable, by anyone, with nothing of STK running.">
+<meta name="description" content="With a copy of the keys, every receipt you hold can be checked by anyone, with nothing of STK running.">
 <link rel="canonical" href="https://stk-evidence.com/if-stk-disappears">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/if-stk-disappears">
 <meta property="og:title" content="If STK disappears · STK">
-<meta property="og:description" content="Every receipt you hold stays checkable, by anyone, with nothing of STK running.">
+<meta property="og:description" content="With a copy of the keys, every receipt you hold can be checked by anyone, with nothing of STK running.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="If STK disappears · STK">
-<meta name="twitter:description" content="Every receipt you hold stays checkable, by anyone, with nothing of STK running.">
+<meta name="twitter:description" content="With a copy of the keys, every receipt you hold can be checked by anyone, with nothing of STK running.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -28,16 +28,15 @@
 <div class="doc">
 <div class="eyebrow">Information</div>
 <h1 id="top">If STK disappears</h1>
-<p class="lead">Every receipt you hold stays checkable, by anyone, with nothing of STK running.</p>
+<p class="lead">With a copy of the keys, every receipt you hold can be checked by anyone, with nothing of STK running.</p>
 
 <h2 id="receipts">Your receipts are signed</h2>
 <p>Each answer of <code>POST /v1/count</code> is a receipt and STK's Ed25519 signature of it. You keep both, beside your row and its 32 random bytes. STK keeps no copy of them.</p>
 
 <h2 id="keys">The public keys are published, and copied</h2>
 <ul>
-<li><code>GET https://api.stk-evidence.com/v1/keys</code>: every public key STK has signed with.</li>
-<li><a href="/keys.json">keys.json</a>, the same keys, copied every hour into the public repository <a href="https://github.com/kokotaisei1212-dotcom/stk-site-public">stk-site-public</a> on GitHub.</li>
-<li>After each publish of this site, a copy of keys.json, <code>/v1/keys</code>, Docs, the ledger page and the Changelog is sent to the Internet Archive, and the public repository to Software Heritage.</li>
+<li><a href="/keys.json">https://stk-evidence.com/keys.json</a>: every public key STK has signed with. STK's API writes it into the public repository <a href="https://github.com/kokotaisei1212-dotcom/stk-site-public">stk-site-public</a> on GitHub, from which this site is served.</li>
+<li>After each publish of this site, a copy of keys.json, Docs, the ledger page and the Changelog is sent to the Internet Archive, and the public repository to Software Heritage.</li>
 </ul>
 <p>Keep a copy of keys.json with your receipts: then you need none of these.</p>
 

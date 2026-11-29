@@ -53,12 +53,12 @@
 <p>The Python snippet on Docs (<a href="/docs#check">checking a receipt</a>) checks each row alone, two things, no secret needed:</p>
 <ol>
 <li><strong>The seal.</strong> SHA-256 of the random bytes and the row is the seal in the receipt. A row changed after it was sealed does not match.</li>
-<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <code>GET https://api.stk-evidence.com/v1/keys</code> or <a href="/keys.json">/keys.json</a>, checks STK's Ed25519 signature over the receipt's values in the order above.</li>
+<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <a href="/keys.json">https://stk-evidence.com/keys.json</a>, checks STK's Ed25519 signature over the receipt's values in the order above.</li>
 </ol>
-<p>A key signs for one day only; its private half stays in Stripe, encrypted, and STK signs with it only on its day. Its public key stays published, so a receipt of years ago is checked with its day's key.</p>
+<p>A key signs for one day only; its private half stays in Stripe, encrypted, and STK signs with it only on its day. Its public key is published, and STK does not remove it.</p>
 
 <h2 id="proves">What a receipt proves, and what it does not</h2>
-<p><strong>Proves:</strong></p>
+<p><strong>Shows:</strong></p>
 <ul>
 <li>STK signed this seal, at this time, for this unit and this account, with this key, and counted it.</li>
 <li>With the row and its random bytes, that the row has not changed since it was signed.</li>
@@ -113,8 +113,8 @@
 <p>STK never had it. <a href="/docs#limits">Known limits</a></p>
 
 <h2 id="days">What STK keeps</h2>
-<p><code>GET /v1/ledger</code> with your key gives <code>days</code>: one row a day, with the day (<code>day</code>), the day's count of seals counted (<code>counted</code>), what was billed (<code>billed</code>), whether the day has been sent to Stripe (<code>sent</code>), and whether its record in Stripe carries STK's signature over what it says (<code>verified</code>); <code>events</code>: your account's changes (new keys, keys stopped, a bank account changed, the month's email), each with <code>at</code>, <code>event</code>, <code>detail</code> and <code>outcome</code>; <code>uses</code>, the uses you declared; and <code>notice</code>, when new keys were asked for your account with another bank account. <code>from</code> and <code>to</code> (dates) choose the days, at most a year apart; without them, the last 31 days. 60 reads an hour for each account. To compare with what you kept. <a href="/docs#ledger">Docs</a></p>
-<p>A day shows <code>counted</code> null, <code>billed</code> null and <code>verified</code> false when its record in Stripe does not carry STK's signature over what it says: the record was changed in Stripe after STK wrote it, or it was written before 2026-11-28, when STK began to sign each day.</p>
+<p>STK keeps each company's count of each day, as an invoice item in Stripe, signed by STK. The month's email gives each day's count (UTC) and the total. Count the receipts you kept, and compare with the amount on your bank statement divided by $0.30.</p>
+<p>A day whose record in Stripe does not carry STK's signature over what it says (changed in Stripe after STK wrote it, or written before 2026-11-28, when STK began to sign each day) is said so in the month's email, with no count.</p>
 </div>
 </main>
 <footer class="dark"><div class="wrap">

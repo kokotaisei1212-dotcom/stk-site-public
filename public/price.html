@@ -60,7 +60,7 @@
 
 <h2 id="charges">What STK charges for</h2>
 <p>STK charges for one thing: a seal it counted and signed for a key. Nothing else: not a key itself.</p>
-<p>STK does not choose what a company sends it. Every seal counted is billed $0.30, whatever the unit: STK never learns the action.</p>
+<p>STK does not choose what a company sends it. Every seal STK signs for your live key is billed $0.30, except as under <a href="#not-billed">Not billed</a>.</p>
 
 <h2 id="pay">One way to pay</h2>
 <ul>
@@ -76,7 +76,7 @@
   <li>The invoices and the debits are Stripe's. STK has no billing screen of its own.</li>
 </ul>
 
-<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals, signed by STK; <code>GET /v1/ledger</code> gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note.</p>
+<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals, signed by STK; the month's email gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note.</p>
 <p><strong>Why monthly.</strong> One debit a month, one email a month. There is no term and no notice period: leaving is one email (<a href="/docs#stop">how</a>).</p>
 
 <p id="priced"><strong>The price is for a receipt.</strong> What is priced is the receipt: STK's signature, as a third party, that one action of your company was counted, at a time.</p>
