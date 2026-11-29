@@ -34,19 +34,18 @@ main.wrap{max-width:none;padding-inline:0}
 .col .lead{margin:16px 0 0;font-size:20px;line-height:1.5}
 @media (max-width:767px){.col .lead{font-size:17px;white-space:nowrap}}
 .col .price{margin:8px 0 0;font-size:20px;line-height:1.5;font-weight:600}
-.ledgers{display:grid;grid-template-columns:1fr;gap:16px;max-width:640px;margin:72px auto 0}
-.ledgers .ledger{margin:0}
-@media (min-width:1000px){.ledgers{grid-template-columns:1fr 1fr;width:960px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}}
-.ledger{display:block;max-width:640px;margin:72px auto 0;padding:24px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:16px;color:#000000;text-decoration:none;text-align:left}
+.ledger{display:block;max-width:640px;margin:72px auto 0;padding:16px 20px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:16px;color:#000000;text-decoration:none;text-align:left}
 .ledger:hover{border-color:#111111}
-.ledger .ex{display:block;margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
-.ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
-.ledger th{padding:0 0 12px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:left}
+.ledger .ex{display:block;margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
+.ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35}
+.ledger th{padding:0 0 6px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:left}
 .ledger th .lc{text-transform:none;letter-spacing:0}
-.ledger td{padding:12px 0;border-top:1px solid #e3e5e8}
+.ledger td{padding:3px 0;border-top:1px solid #e3e5e8;white-space:nowrap}
+.ledger tr.tot td{font-weight:700}
+.ledger tr.cut td{border-top:2px solid #111111}
 .ledger .num{text-align:right}
 .ledger .ok{width:96px;text-align:right}
-.ledger tfoot td{font-weight:700;border-top:1px solid #111111}
+.ledger tfoot td{font-weight:700}
 .tool{margin:48px 0 0;scroll-margin-top:var(--bar)}
 .tool button{height:56px;margin:0;padding:0 32px;border:0;border-radius:999px;background:#111111;color:#FFFFFF;font:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
 #ks:empty{display:none}
@@ -65,7 +64,7 @@ main.wrap{max-width:none;padding-inline:0}
 <h1 id="first-line">AI meter.</h1>
 <p class="lead">Counted outside the company that ran it.</p>
 <p class="price">$0.30 an action.</p>
-<div class="ledgers"><a class="ledger" href="/ledger" aria-label="Before STK, an example"><span class="ex">Example &middot; Before STK</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">22,100</td></tr><tr><td>2026-02</td><td class="num">9,100</td></tr><tr><td>2026-03</td><td class="num">40,200</td></tr><tr><td>2026-04</td><td class="num">12,000</td></tr><tr><td>2026-05</td><td class="num">33,500</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">&#8212;</td></tr></tfoot></table></a><a class="ledger" href="/ledger" aria-label="The ledger, an example"><span class="ex">Example &middot; With STK</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc">signed by STK</span></th></tr></thead><tbody><tr><td>2026-06</td><td class="num">18,402</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">31,655</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">54,018</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">92,774</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">151,338</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">348,187</td><td class="ok"></td></tr></tfoot></table></a></div>
+<a class="ledger" href="/ledger" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc">signed by STK</span></th></tr></thead><tbody><tr><td>2026-01</td><td class="num">22,100</td><td class="ok"></td></tr><tr><td>2026-02</td><td class="num">9,100</td><td class="ok"></td></tr><tr><td>2026-03</td><td class="num">40,200</td><td class="ok"></td></tr><tr><td>2026-04</td><td class="num">12,000</td><td class="ok"></td></tr><tr><td>2026-05</td><td class="num">33,500</td><td class="ok"></td></tr><tr class="tot"><td>Total</td><td class="num">&#8212;</td><td class="ok"></td></tr><tr class="cut"><td>2026-06</td><td class="num">18,402</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">21,400</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">24,900</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">29,600</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">34,800</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">129,102</td><td class="ok"></td></tr></tfoot></table></a>
 <form class="tool" id="keys" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 <p id="ks" role="status"></p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
