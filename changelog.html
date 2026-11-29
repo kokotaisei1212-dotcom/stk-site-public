@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Changelog · STK</title>
-<meta name="description" content="One timeline, newest first: every change to the rules, every mistake STK found in itself, every report from a company.">
+<meta name="description" content="One timeline, newest first: every change to the service, every mistake STK found in itself.">
 <link rel="canonical" href="https://stk-evidence.com/changelog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/changelog">
 <meta property="og:title" content="Changelog · STK">
-<meta property="og:description" content="One timeline, newest first: every change to the rules, every mistake STK found in itself, every report from a company.">
+<meta property="og:description" content="One timeline, newest first: every change to the service, every mistake STK found in itself.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Changelog · STK">
-<meta name="twitter:description" content="One timeline, newest first: every change to the rules, every mistake STK found in itself, every report from a company.">
+<meta name="twitter:description" content="One timeline, newest first: every change to the service, every mistake STK found in itself.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/stk-icon-512-dark.png" type="image/png" sizes="512x512">
@@ -26,13 +26,10 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/ledger">The ledger</a></li>
-<li><a href="/receive">What STK receives</a></li>
-<li><a href="/when">What happens when</a></li>
 <li><a href="/docs">Docs</a></li>
+<li><a href="/ledger">The ledger</a></li>
 <li><a href="/vendors">For AI vendors</a></li>
 <li><a href="/price">Price</a></li>
-<li><a href="/limits">Known limits</a></li>
 <li><a href="/changelog" aria-current="page">Changelog</a></li>
 </ul></nav></div>
 <main class="wrap">
@@ -40,7 +37,6 @@
 .k{display:inline-block;min-width:7.5em;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid currentColor;text-align:center;white-space:nowrap}
 .k-rules{color:var(--ink)}
 .k-mistake{color:var(--ink)}
-.k-report{color:var(--muted)}
 .k-notice{color:var(--muted)}
 .k-change{color:var(--muted)}
 #rows td:first-child{white-space:nowrap}
@@ -48,11 +44,12 @@
 <div class="doc">
 <div class="eyebrow">Trust</div>
 <h1>Changelog</h1>
-<p class="lead">One timeline, newest first. Five kinds of row, mixed: <span class="k k-rules">Rules</span> STK changed the rules. <span class="k k-mistake">Our mistake</span> STK found a mistake of its own. <span class="k k-report">Report</span> a company reported a <code>finish</code> that went wrong. <span class="k k-notice">Notice</span> a change STK announces ahead, with the day it starts. <span class="k k-change">Change</span> a change to the service or the site that takes effect when it is published.</p>
+<p class="lead">One timeline, newest first. The kinds of row, mixed: <span class="k k-mistake">Our mistake</span> STK found a mistake of its own. <span class="k k-notice">Notice</span> a change STK announces ahead, with the day it starts. <span class="k k-change">Change</span> a change to the service or the site that takes effect when it is published.</p>
 <div class="table"><table>
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Our mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-11-29T05:09:52Z" data-kind="change"><td>2026-11-29 05:09:52</td><td><span class="k k-change">Change</span></td><td><code>POST /v1/count</code> answers the receipt and its signature, and nothing else; a count STK does not sign is an HTTP error (402, 429 or 503) with <code>{"error", "message"}</code>. STK takes <code>recorded_ms</code> as written, and bills every count it signs for a live key. The public keys are at <code>GET /v1/keys</code>. The files STK shipped, the past versions and the pages that told of them are taken off; what STK receives, its known limits and how to call it from your own code or AWS Lambda are on <a href="/docs">Docs</a>, with thirty lines that check a receipt. Not deployed yet.</td></tr>
 <tr data-at="2026-11-29T03:51:47Z" data-kind="change"><td>2026-11-29 03:51:47</td><td><span class="k k-change">Change</span></td><td>Deployed: the changes of 2026-11-28 above are now what STK runs. <code>POST /v1/count</code> counts every action your AI finishes, at $0.30; <code>POST /v1/ask</code> answers 404.</td></tr>
 <tr data-at="2026-11-28T13:44:15Z" data-kind="change"><td>2026-11-28 13:44:15</td><td><span class="k k-change">Change</span></td><td>The ledger (<code>GET /v1/ledger</code>) and Companies read each day's count only as STK signed it. A day whose record was changed in Stripe after STK wrote it, also on a finalized invoice, shows no numbers and <code>"verified": false</code>; on Companies, that company shows "Cannot be verified" in place of a number. What is debited is unchanged: Stripe keeps a finalized invoice's amount. Not deployed yet.</td></tr>
 <tr data-at="2026-11-28T13:26:08Z" data-kind="mistake"><td>2026-11-28 13:26:08</td><td><span class="k k-mistake">Our mistake</span></td><td>The version of the change above, as first written, let an item of a day before 2026-12-01 go unchecked, by the day written on the item, which whoever writes it chooses, and did not check an item on a draft invoice. Such an item could have been billed in any amount. Neither was deployed. Fixed before any deploy: no day is excepted; the day of an item is the day Stripe made it, or the day before; an item without STK's signature, or a draft of STK's holding anything else, stops the server's start, every month's close and every signature.</td></tr>
@@ -242,12 +239,12 @@
 <tr id="none"><td colspan="3">Nothing yet.</td></tr>
 </tbody>
 </table></div>
-<p id="more">Rules and Report rows come from <code>GET /v1/rules?history=1</code> each time this page opens: every version of the rules, and the latest 100 reports. Every report, as CSV: <a href="https://api.stk-evidence.com/v1/rules?history=1&amp;format=csv">stk-reports.csv</a>. A report changes no rule and no answer; only STK changes the rules, in a new version.</p>
+<p id="more">A signing key made invalid is added to this timeline from <code>GET /v1/keys</code> each time this page opens.</p>
 </div>
 <script>
 (function(){
   var t = document.getElementById('rows');
-  var label = {rules: 'Rules', mistake: 'Our mistake', report: 'Report', notice: 'Notice', change: 'Change'};
+  var label = {mistake: 'Our mistake', notice: 'Notice', change: 'Change'};
   function row(at, kind, what){
     var tr = document.createElement('tr'); tr.setAttribute('data-at', at); tr.setAttribute('data-kind', kind);
     var a = document.createElement('td'); a.textContent = at.replace('T', ' ').replace('Z', '');
@@ -261,11 +258,9 @@
     rs.sort(function(x, y){ return x.getAttribute('data-at') < y.getAttribute('data-at') ? 1 : -1; }).forEach(function(r){ t.appendChild(r); });
   }
   sort();
-  fetch('https://api.stk-evidence.com/v1/rules?history=1', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(h){
-    if (!h || !Array.isArray(h.versions) || !Array.isArray(h.reports)) return;
-    h.versions.forEach(function(v, i){ t.appendChild(row(v.published, 'rules', 'Rule ' + v.number + ' · ' + v.version.slice(0, 12) + (v.summary ? ': ' + v.summary + '.' : ': the first.'))); });
-    h.reports.slice(-100).forEach(function(x){ t.appendChild(row(x.reported, 'report', 'A company reported a finish that went wrong. Intent: ' + x.intent + '.')); });
-    (h.keys_made_invalid || []).forEach(function(k){ t.appendChild(row(k.invalid, 'mistake', 'The signing key of ' + k.day + ' (' + k.kid + ') was made invalid: no row of that day checks with STK\'s keys any more. ' + (k.note || ''))); });
+  fetch('https://api.stk-evidence.com/v1/keys', {cache: 'no-store'}).then(function(r){ if (!r.ok) throw r.status; return r.json(); }).then(function(h){
+    if (!h || !Array.isArray(h.keys)) return;
+    h.keys.filter(function(k){ return k.invalid; }).forEach(function(k){ t.appendChild(row(k.invalid, 'mistake', 'The signing key of ' + k.day + ' (' + k.kid + ') was made invalid: no receipt of that day checks with STK\'s keys any more. ' + (k.invalid_note || ''))); });
     sort();
   }, function(){});
 })();
@@ -274,20 +269,20 @@
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
-<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li></ul></div>
+<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/ask">When you would ask a person</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
-<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
+<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">Move it to AI.</p></div>
+<p class="last">We count what the world's AI finishes.</p></div>
 </div></footer>
 <script>
 (function(){
   var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
-  function line(){ bar.classList.toggle('scrolled', window.scrollY > 0); }
-  window.addEventListener('scroll', line, {passive: true}); line();
+  function line(){ bar.classList.toggle('scrolled', scrollY > 0); }
+  addEventListener('scroll', line, {passive: true}); line();
   function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
   btn.addEventListener('click', function(){ open(menu.hidden); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });

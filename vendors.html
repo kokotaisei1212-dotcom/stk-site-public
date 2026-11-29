@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>For AI vendors · STK</title>
-<meta name="description" content="When your product is the AI a company runs: where stk.py goes, whose key, what STK receives.">
+<meta name="description" content="When your product is the AI a company runs: where the count is sent from, whose key, what STK receives.">
 <link rel="canonical" href="https://stk-evidence.com/vendors">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/vendors">
 <meta property="og:title" content="For AI vendors · STK">
-<meta property="og:description" content="When your product is the AI a company runs: where stk.py goes, whose key, what STK receives.">
+<meta property="og:description" content="When your product is the AI a company runs: where the count is sent from, whose key, what STK receives.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="For AI vendors · STK">
-<meta name="twitter:description" content="When your product is the AI a company runs: where stk.py goes, whose key, what STK receives.">
+<meta name="twitter:description" content="When your product is the AI a company runs: where the count is sent from, whose key, what STK receives.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/stk-icon-512-dark.png" type="image/png" sizes="512x512">
@@ -26,52 +26,49 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/ledger">The ledger</a></li>
-<li><a href="/receive">What STK receives</a></li>
-<li><a href="/when">What happens when</a></li>
 <li><a href="/docs">Docs</a></li>
+<li><a href="/ledger">The ledger</a></li>
 <li><a href="/vendors" aria-current="page">For AI vendors</a></li>
 <li><a href="/price">Price</a></li>
-<li><a href="/limits">Known limits</a></li>
 <li><a href="/changelog">Changelog</a></li>
 </ul></nav></div>
 <main class="wrap">
 <div class="doc">
 <div class="eyebrow">Build</div>
 <h1>For AI vendors</h1>
-<p class="lead">When your product is the AI a company runs: STK goes where your product has finished an action.</p>
+<p class="lead">When your product is the AI a company runs: one call to STK, from where your product has finished an action.</p>
 
 <h2 id="where">Where it goes</h2>
 <ol>
-<li>Put <a href="/stk.py">stk.py</a> (or <a href="/stk.mjs">stk.mjs</a>) next to the code where your AI finishes an action.</li>
-<li>There, once the action is finished: <code>stk.count(unit, **fields)</code>, with the name of what the company counts and any fields of yours. STK counts it and signs a receipt; your AI goes on whatever the answer.</li>
+<li>In the code where your AI finishes an action, once the action is finished: one <code>POST /v1/count</code> (<a href="/docs#own-code">calling from your own code</a>), with the unit (the name of what the company counts), the seal of the row and the time your code recorded the action.</li>
+<li>STK counts it and signs a receipt. Keep the row, its 32 random bytes and the receipt together. Your AI goes on whatever the answer.</li>
 </ol>
-<p>Without an answer within 3 seconds, or on any error, <code>count()</code> returns <code>queued</code> and sends the seal again later (<a href="/docs#grant">the queue</a>). <a href="/docs">Docs</a> · <a href="/docs#setup">Setup guides</a></p>
+<p>An answer that is an error is not signed and not billed (<a href="/docs#errors">errors</a>). <a href="/docs">Docs</a></p>
 
 <h2 id="key">Whose key</h2>
 <p>Keys are taken with an email address, on the <a href="/#keys">first page</a> or with <code>POST /v1/keys</code>. Actions a live key sends are counted and billed to the account that key belongs to; a test key is never billed. One key used for several companies' actions bills one account for all of them. <a href="/price">Price</a></p>
 
 <h2 id="receives">What STK receives</h2>
-<p>In a count: the unit, the seal and the time the file recorded the action (for a seal from the file's queue, also the grant that held then and STK's signature of it), with your key in a header, and nothing else: the seal is SHA-256 of 32 random bytes followed by the row. The row (anything you gave <code>count()</code>) and the random bytes stay on your side, with the receipt STK signs. <a href="/receive">What STK receives</a></p>
+<p>In a count: the unit, the seal and the time your code recorded the action, with your key in a header, and nothing else: the seal is SHA-256 of 32 random bytes followed by the row. The row and the random bytes stay on your side, with the receipt STK signs. <a href="/docs#receive">What STK receives</a></p>
 </div>
 </main>
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
-<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li></ul></div>
+<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/ask">When you would ask a person</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
-<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
+<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">Move it to AI.</p></div>
+<p class="last">We count what the world's AI finishes.</p></div>
 </div></footer>
 <script>
 (function(){
   var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
-  function line(){ bar.classList.toggle('scrolled', window.scrollY > 0); }
-  window.addEventListener('scroll', line, {passive: true}); line();
+  function line(){ bar.classList.toggle('scrolled', scrollY > 0); }
+  addEventListener('scroll', line, {passive: true}); line();
   function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
   btn.addEventListener('click', function(){ open(menu.hidden); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });

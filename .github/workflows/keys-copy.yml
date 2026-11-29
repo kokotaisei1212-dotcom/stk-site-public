@@ -1,4 +1,4 @@
-# Every hour: STK's public keys, read from production (GET /v1/rules?keys=1, no key, no secret), added to keys.json.
+# Every hour: STK's public keys, read from production (GET /v1/keys, no key, no secret), added to keys.json.
 # Append-only: a key once in it stays; only a key made invalid gets its note. A push publishes it with the site, and
 # asks Software Heritage and the Internet Archive for a copy.
 name: keys-copy

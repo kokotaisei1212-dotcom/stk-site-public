@@ -26,20 +26,17 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/ledger">The ledger</a></li>
-<li><a href="/receive">What STK receives</a></li>
-<li><a href="/when">What happens when</a></li>
 <li><a href="/docs">Docs</a></li>
+<li><a href="/ledger">The ledger</a></li>
 <li><a href="/vendors">For AI vendors</a></li>
 <li><a href="/price">Price</a></li>
-<li><a href="/limits">Known limits</a></li>
 <li><a href="/changelog">Changelog</a></li>
 </ul></nav></div>
 <main class="wrap">
 <div class="doc">
 <div class="eyebrow">MSA</div>
 <h1>Master Services Agreement</h1>
-<p class="muted">Version of November 28, 2026</p>
+<p class="muted">Version of November 29, 2026. What STK receives in a count is the unit, the seal and recorded_ms; the files STK shipped are no longer part of the service.</p>
 
 <h2>1. Parties</h2>
 <p>STK, provided by Taisei Izawa (井澤大成), an individual in Toyama, Japan ("STK"), and the company that holds STK keys ("the Company"). Contact: <a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a>.</p>
@@ -51,10 +48,10 @@
 <p>What is counted is set only by what the Company's code sends to <code>POST /v1/count</code> (Terms of Service, section 5): STK counts each seal it is sent and compares nothing. For an account whose bank refused a debit for good, STK signs nothing (Terms of Service, section 7). On personal data, the DPA prevails. Otherwise, where they differ, this agreement prevails over the Terms of Service.</p>
 
 <h2>4. The service</h2>
-<p>As described in sections 3 and 5 of the Terms of Service: an API that, for each action the Company's code sends, counts it and signs a receipt; and the files stk.py, stk.mjs and stk_verify.py that run on the Company's side. STK receives: in a count, exactly <code>unit</code>, <code>seal</code> and <code>recorded_ms</code> (the time the library recorded the action), and, for an action sent from the library's queue, also <code>grant</code> and <code>grant_sig</code>; for keys, an email address, and a use if one is declared; only if the Company asks to be listed on Companies, its name (Terms of Service, section 8); with every call, the key in its header and the address of the connection, used for rate limits. STK does not receive the conversation, any name of the Company's customer, the content of the case, or any value; the row stays with the Company.</p>
+<p>As described in sections 3 and 5 of the Terms of Service: an API that, for each action the Company's code sends, counts it and signs a receipt. STK receives: in a count, exactly <code>unit</code>, <code>seal</code> and <code>recorded_ms</code> (the time the Company's code recorded the action); for keys, an email address, and a use if one is declared; only if the Company asks to be listed on Companies, its name (Terms of Service, section 8); with every call, the key in its header and the address of the connection, used for rate limits. STK does not receive the conversation, any name of the Company's customer, the content of the case, or any value; the row stays with the Company.</p>
 
 <h2>5. Fees and payment</h2>
-<p>As on the Price page and in section 7 of the Terms of Service: $0.30 per finished action. For each day (UTC), the day's counted actions of the live key, less those STK answered late. Each month (UTC) is debited on the 1st of the next from the US bank account registered with the live key (ACH), the only way STK is paid. No other fee, no minimum.</p>
+<p>As on the Price page and in section 7 of the Terms of Service: $0.30 per finished action. For each day (UTC), the day's counted actions of the live key. Each month (UTC) is debited on the 1st of the next from the US bank account registered with the live key (ACH), the only way STK is paid. No other fee, no minimum.</p>
 
 <h2>6. Term and ending</h2>
 <p>No minimum term and no notice period. The Company ends this agreement with one call to <code>POST /v1/stop</code> (the Terms, Leaving). STK may end it with a notice in the <a href="/changelog">Changelog</a>. Fees for closed months remain payable.</p>
@@ -68,7 +65,7 @@
 <h2>9. Warranty and liability</h2>
 <p>As in section 13 of the Terms of Service: the service is provided as described, without other warranties. To the extent the law allows, each party's liability is limited to the fees paid in the twelve months before the claim, and neither party is liable for indirect or consequential loss. Nothing limits liability for fraud, wilful misconduct, or breach of confidentiality or data obligations.</p>
 
-<h2>10. Compliance and audit</h2>
+<h2>10. Your legal duties and audit</h2>
 <p>Using STK does not mean the Company complies with any law; the Company remains responsible for its own legal duties. STK offers no audit or inspection right; what STK has and does not have is on the <a href="/vendor-review">Vendor review</a> page.</p>
 
 <h2>11. Changes</h2>
@@ -84,20 +81,20 @@
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
-<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li></ul></div>
+<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/ask">When you would ask a person</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
-<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
+<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">Move it to AI.</p></div>
+<p class="last">We count what the world's AI finishes.</p></div>
 </div></footer>
 <script>
 (function(){
   var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
-  function line(){ bar.classList.toggle('scrolled', window.scrollY > 0); }
-  window.addEventListener('scroll', line, {passive: true}); line();
+  function line(){ bar.classList.toggle('scrolled', scrollY > 0); }
+  addEventListener('scroll', line, {passive: true}); line();
   function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
   btn.addEventListener('click', function(){ open(menu.hidden); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });

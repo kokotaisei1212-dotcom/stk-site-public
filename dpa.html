@@ -26,20 +26,17 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/ledger">The ledger</a></li>
-<li><a href="/receive">What STK receives</a></li>
-<li><a href="/when">What happens when</a></li>
 <li><a href="/docs">Docs</a></li>
+<li><a href="/ledger">The ledger</a></li>
 <li><a href="/vendors">For AI vendors</a></li>
 <li><a href="/price">Price</a></li>
-<li><a href="/limits">Known limits</a></li>
 <li><a href="/changelog">Changelog</a></li>
 </ul></nav></div>
 <main class="wrap">
 <div class="doc" id="dpa">
 <div class="eyebrow">DPA</div>
 <h1>Data Processing Agreement</h1>
-<p class="muted">Version of November 28, 2026</p>
+<p class="muted">Version of November 29, 2026. What STK receives in a count is the unit, the seal and recorded_ms; the files STK shipped are no longer part of the service.</p>
 <p>This agreement is the same for every company and is not negotiated.</p>
 
 <h2>1. Parties and scope</h2>
@@ -53,7 +50,7 @@
   <tbody>
     <tr><td><strong>Purpose</strong></td><td>For each action your code sends, to count it and sign a receipt of its seal (SHA-256 of 32 random bytes and your row, both kept by you) with its unit and its times; and to count each day's actions (as defined in the Terms, section 5), for the bill.</td></tr>
     <tr><td><strong>Data subjects</strong></td><td>The customers who contact you, only through what your code puts in its rows; STK receives no row, only its seal, with the unit of each action; and the person whose email address your account uses.</td></tr>
-    <tr><td><strong>Personal data</strong></td><td>STK receives: in a count, exactly <code>unit</code>, <code>seal</code> and <code>recorded_ms</code> (the time the library recorded the action), and, for an action sent from the library's queue, also <code>grant</code> and <code>grant_sig</code>; for keys, an email address, and a use if one is declared; only if you ask to be listed on Companies, your company's name (Terms, section 8); with every call, the key in its header and the address of the connection, used for rate limits. A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: of the customers who contact you, none is asked for. Of you, STK keeps the email address of your account, which it uses to send the month's email and the notices in the Terms, and the hashes of your keys (<a href="/privacy">Privacy</a>).</td></tr>
+    <tr><td><strong>Personal data</strong></td><td>STK receives: in a count, exactly <code>unit</code>, <code>seal</code> and <code>recorded_ms</code> (the time your code recorded the action); for keys, an email address, and a use if one is declared; only if you ask to be listed on Companies, your company's name (Terms, section 8); with every call, the key in its header and the address of the connection, used for rate limits. A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: of the customers who contact you, none is asked for. Of you, STK keeps the email address of your account, which it uses to send the month's email and the notices in the Terms, and the hashes of your keys (<a href="/privacy">Privacy</a>).</td></tr>
     <tr><td><strong>Special categories</strong></td><td>Not intended. Do not put health or other special-category data, or a customer's name, in any field STK receives (a unit among them).</td></tr>
     <tr><td><strong>Duration</strong></td><td>Rows: none kept by STK. Each billed day's counts and each invoice: kept by Stripe as payment records. The account: deleted 7 years after its last day (UTC) on which its live key had a counted action; if it has none, 30 days after it was made. Counts with the test key do not count as use. Each report made before 2026-11-28: deleted 7 years after it was made.</td></tr>
   </tbody>
@@ -82,7 +79,7 @@
 <p>STK posts it in the <a href="/changelog">Changelog</a> without undue delay after becoming aware of a breach affecting your data, with what it knows and what it is doing.</p>
 
 <h2>9. End of processing</h2>
-<p>STK receives and keeps no row. STK keeps: your account (the address, in your Stripe customer's metadata, and the hashed keys); your bank account, held by Stripe; and each day's counts, as an invoice item with Stripe for each day that is billed something, holding that day's two counts (counted actions, and of them those answered late) and what was billed, signed by STK. Your account is deleted 7 years after its last day (UTC) on which its live key had a counted action; if it has none, 30 days after it was made. Counts with the test key do not count as use. With the invoices, Stripe keeps the invoice items as payment records, and STK does not delete them. Each report made before 2026-11-28 is deleted 7 years after it was made. Stripe's invoices name the account by its id, not by its address. <code>GET /v1/ledger</code> gives your days' counts at any time. Stripe keeps its payment records as the law requires.</p>
+<p>STK receives and keeps no row. STK keeps: your account (the address, in your Stripe customer's metadata, and the hashed keys); your bank account, held by Stripe; and each day's counts, as an invoice item with Stripe for each day that is billed something, holding that day's counted actions and what was billed, signed by STK. Your account is deleted 7 years after its last day (UTC) on which its live key had a counted action; if it has none, 30 days after it was made. Counts with the test key do not count as use. With the invoices, Stripe keeps the invoice items as payment records, and STK does not delete them. Each report made before 2026-11-28 is deleted 7 years after it was made. Stripe's invoices name the account by its id, not by its address. <code>GET /v1/ledger</code> gives your days' counts at any time. Stripe keeps its payment records as the law requires.</p>
 
 <h2>10. Information and audit</h2>
 <p>STK answers written questions about this processing. <code>GET /v1/ledger</code> shows your account's days' counts; STK holds no row.</p>
@@ -94,20 +91,20 @@
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
-<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li></ul></div>
+<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/ask">When you would ask a person</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
-<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
+<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">Move it to AI.</p></div>
+<p class="last">We count what the world's AI finishes.</p></div>
 </div></footer>
 <script>
 (function(){
   var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
-  function line(){ bar.classList.toggle('scrolled', window.scrollY > 0); }
-  window.addEventListener('scroll', line, {passive: true}); line();
+  function line(){ bar.classList.toggle('scrolled', scrollY > 0); }
+  addEventListener('scroll', line, {passive: true}); line();
   function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
   btn.addEventListener('click', function(){ open(menu.hidden); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });

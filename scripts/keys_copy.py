@@ -1,12 +1,12 @@
 """The site's copy of STK's public keys (keys.json), append-only: a key once in it stays, with the same public
-key; a key made invalid gets its note added. The record is in Stripe, read through /v1/rules?keys=1; this copy is the
+key; a key made invalid gets its note added. The record is in Stripe, read through /v1/keys (GET /v1/rules?keys=1 until 2026-11-29); this copy is the
 second place, so a key deleted or changed there still checks (the engine puts it back from here when it starts).
 python3 scripts/keys_copy.py   -> prints "changed" or "same"; exit 0. An API that does not answer changes nothing."""
 import json, pathlib, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEST = ROOT / "keys.json"
-API = "https://api.stk-evidence.com/v1/rules?keys=1"
+API = "https://api.stk-evidence.com/v1/keys"
 
 
 def merge(old: list[dict], new: list[dict]) -> list[dict]:

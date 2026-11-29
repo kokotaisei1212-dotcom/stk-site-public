@@ -1,23 +1,15 @@
 # STK
 
-> Every action your AI finishes is counted from outside, one by one.
-
-## How it works
-
-- For each action your AI finishes, your code sends STK the unit (the name of what your company counts, refund_decision), a seal and the time your code recorded it. STK counts it and signs a receipt. There is no limit, no range and no comparison: every seal sent is counted, once a day (UTC).
-- The seal is SHA-256 of 32 random bytes and your row; the row and the random bytes stay with your company.
-- Docs: https://stk-evidence.com/docs
+> We count what the world's AI finishes. One call per action. Counted outside the company that ran it. $0.30 per finished action.
 
 ## API
 
-- POST https://api.stk-evidence.com/v1/count. Header X-STK-Key. Body exactly: {"unit", "seal": <64 hex characters>, "recorded_ms"}, and for an action that waited in the library's queue also "grant" and "grant_sig"; any other field is refused with 422.
-- Answer: {"receipt": {"v": 4, "seal", "time_ms", "recorded_ms", "unit", "account", "which_key", "kid"}, "sig": Ed25519 of ["stk-count", the receipt's values], base64, "grant", "grant_sig"}.
+- POST https://api.stk-evidence.com/v1/count, header X-STK-Key, body exactly {"unit", "seal": <64 hex characters>, "recorded_ms"}; any other field: 422.
+- The seal is SHA-256 of 32 random bytes and your row; the row and the random bytes stay with your company.
+- 200: {"receipt": {"v": 4, "seal", "time_ms", "recorded_ms", "unit", "account", "which_key", "kid"}, "sig"}: Ed25519 of ["stk-count", the receipt's values], base64. Not signed: 402, 429 or 503, {"error", "message"}.
+- Public keys: GET https://api.stk-evidence.com/v1/keys.
+- Docs: https://stk-evidence.com/docs
 
 ## Price
 
 - $0.30 per finished action. A test key is never billed. https://stk-evidence.com/price
-
-## Past versions
-
-- Until 2026-11-28 STK answered POST /v1/ask by its rules (last: Rule 17, SHA-256 29ac953f826078fd15f332c706b846a447162d2f80aee3e10dc798ea97a6af1a). They are kept, signed, at GET https://api.stk-evidence.com/v1/rules?history=1 and https://stk-evidence.com/rules-full, so that the receipts signed under them can still be read. STK no longer answers by them.
-- POST and GET /v1/declarations and POST /v1/check (a value compared with a limit the company declared) were removed on 2026-11-28, before they were deployed; POST /v1/joined (a person joining, taken off the bill) was removed the same day. A receipt of POST /v1/check (v 3) is still checked by stk_verify.py for its seal and its signature.

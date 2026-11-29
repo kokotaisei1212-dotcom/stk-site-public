@@ -26,13 +26,10 @@
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 <div class="menu" id="menu" hidden><nav class="wrap" aria-label="Pages"><ul>
-<li><a href="/ledger">The ledger</a></li>
-<li><a href="/receive">What STK receives</a></li>
-<li><a href="/when">What happens when</a></li>
 <li><a href="/docs">Docs</a></li>
+<li><a href="/ledger">The ledger</a></li>
 <li><a href="/vendors">For AI vendors</a></li>
 <li><a href="/price" aria-current="page">Price</a></li>
-<li><a href="/limits">Known limits</a></li>
 <li><a href="/changelog">Changelog</a></li>
 </ul></nav></div>
 <main class="wrap">
@@ -51,21 +48,20 @@
 
 <h2 id="example">An example</h2>
 <div class="table"><table>
-<thead><tr><th>Day (UTC)</th><th>Counted</th><th>Answered late</th><th>Billed</th></tr></thead>
+<thead><tr><th>Day (UTC)</th><th>Counted</th><th>Billed</th></tr></thead>
 <tbody>
-<tr><td>3 March</td><td>4</td><td>0</td><td>4</td></tr>
-<tr><td>4 March</td><td>2</td><td>1</td><td>2 − 1 = 1</td></tr>
-<tr><td>5 March</td><td>3</td><td>0</td><td>3</td></tr>
+<tr><td>3 March</td><td>4</td><td>4</td></tr>
+<tr><td>4 March</td><td>2</td><td>2</td></tr>
+<tr><td>5 March</td><td>3</td><td>3</td></tr>
 </tbody>
 </table></div>
-<p>March so far: 4 + 1 + 3 = 8 actions, 8 × $0.30. An action STK answered late is counted and signed and not billed (<a href="#not-billed">below</a>).</p>
+<p>March so far: 4 + 2 + 3 = 9 actions, 9 × $0.30.</p>
 
 <h2 id="not-billed">Not billed</h2>
 <ul>
   <li>Anything with your test key.</li>
   <li>An action your code does not send to STK.</li>
   <li>A seal STK did not sign: a debit refused for good, no bank account registered, no published key, a test key's day limit.</li>
-  <li><strong>An answer of STK that came too late to be used is not billed.</strong> An answer STK itself took more than 3 seconds for (the time the files wait) is counted, signed and not billed, unless a grant of your account held: then the file had queued the seal under it, and the action is billed.</li>
   <li>On a day (UTC) STK's server started again (a deploy, or after it stopped): the actions of the smaller of the two counts, before and after the start. The day is billed as the larger of the two counts, never their sum. Each count is written to Stripe every 2 minutes; what was not written when the server stopped is not billed.</li>
   <li>A day whose signing key STK made invalid, for every company. Not yet on an invoice: taken off. Already on one: a credit note from Stripe (an open invoice owes less; a paid one is refunded, or credited to the next invoice when it cannot be).</li>
 </ul>
@@ -74,7 +70,7 @@
 <ol>
   <li>A debit counts as paid for signing from when it begins, before your bank answers.</li>
   <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, that month is not owed, and nothing stops.</li>
-  <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, the file answers <code>not_counted</code> to every action, and nothing is billed. The month's email says so. <code>GET /v1/health</code> with your key says so too.</li>
+  <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, answers every count with 402 (<a href="/docs#errors">Docs</a>), and nothing is billed. The month's email says so. <code>GET /v1/health</code> with your key says so too.</li>
   <li>To sign again: register a bank account (<code>POST /v1/keys/bank</code> with your live key, <a href="/docs#bank">Docs</a>). STK debits it at once and signs again from your next call. No one at STK does anything.</li>
   <li>What STK signed while a debit was under way is billed as any day. If it is never paid, STK loses it.</li>
 </ol>
@@ -101,10 +97,10 @@
   <li>The invoices and the debits are Stripe's. STK has no billing screen of its own.</li>
 </ul>
 
-<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals and of those answered late, signed by STK; <code>GET /v1/ledger</code> gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note the company sees. If a count is wrong, it is wrong in a place the company can see.</p>
+<p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals, signed by STK; <code>GET /v1/ledger</code> gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note the company sees. If a count is wrong, it is wrong in a place the company can see.</p>
 <p><strong>Why monthly.</strong> One debit a month, one email a month. There is no term and no notice period: leaving is one call (<a href="/ask#leave">how</a>).</p>
 
-<p id="rules-free"><strong>The price is for a receipt.</strong> What is priced is the receipt: STK's signature, as a third party, that one action of your company was counted, at a time. STK's rules of <code>POST /v1/ask</code>, removed on 2026-11-28, are kept as past versions at <a href="/rules-full">Past versions</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (<a href="/rules#licence">the licence</a>), and cost nothing; STK no longer answers by them.</p>
+<p id="priced"><strong>The price is for a receipt.</strong> What is priced is the receipt: STK's signature, as a third party, that one action of your company was counted, at a time.</p>
 
 <h2 id="holds">What STK holds</h2>
 <ul>
@@ -130,20 +126,20 @@
 <footer class="dark"><div class="wrap">
 <div class="top">
 <div class="brand"><a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK.</span></span><span class="nub"></span></a></div>
-<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li><li><a href="/rules-full">Past versions</a></li></ul></div>
-<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/receive">What STK receives</a></li><li><a href="/when">What happens when</a></li></ul></div>
+<div><h2>The record</h2><ul><li><a href="/changelog">Changelog</a></li><li><a href="/companies">Companies</a></li></ul></div>
+<div><h2>Check</h2><ul><li><a href="/ledger">The ledger</a></li><li><a href="/ask">When you would ask a person</a></li></ul></div>
 <div><h2>Build</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/vendors">For AI vendors</a></li></ul></div>
-<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/limits">Known limits</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
+<div><h2>Terms</h2><ul><li><a href="/price">Price</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li><li><a href="/msa">MSA</a></li></ul></div>
 <div><h2>Contact</h2><ul><li><a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></li><li><a href="https://www.linkedin.com/in/taisei-izawa-8140123b9">LinkedIn</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p>
-<p class="last">Move it to AI.</p></div>
+<p class="last">We count what the world's AI finishes.</p></div>
 </div></footer>
 <script>
 (function(){
   var bar = document.getElementById('bar'), menu = document.getElementById('menu'), btn = document.getElementById('burger');
-  function line(){ bar.classList.toggle('scrolled', window.scrollY > 0); }
-  window.addEventListener('scroll', line, {passive: true}); line();
+  function line(){ bar.classList.toggle('scrolled', scrollY > 0); }
+  addEventListener('scroll', line, {passive: true}); line();
   function open(v){ menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false'); document.documentElement.classList.toggle('locked', v); }
   btn.addEventListener('click', function(){ open(menu.hidden); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
