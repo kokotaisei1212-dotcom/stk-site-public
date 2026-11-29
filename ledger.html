@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.479fbfd.css">
+<link rel="stylesheet" href="/site.4b9273d.css">
 </head>
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
@@ -36,7 +36,7 @@
 <thead><tr><th>Field</th><th></th></tr></thead>
 <tbody>
 <tr><td><code>seal</code></td><td>SHA-256 of the 32 random bytes followed by your row: 64 hex.</td></tr>
-<tr><td><code>time_ms</code></td><td>When STK signed it, in milliseconds since 1970 (UTC). What STK attests, and the day it is counted for.</td></tr>
+<tr><td><code>time_ms</code></td><td>When STK signed it, in milliseconds since 1970 (UTC).</td></tr>
 <tr><td><code>recorded_ms</code></td><td>When your code recorded the action, in milliseconds since 1970 (UTC), as your code sent it: your own claim, not STK's, taken as written. STK does not check it against its clock.</td></tr>
 <tr><td><code>unit</code></td><td>The name of what your company counts, as your code sent it (<code>refund_decision</code>).</td></tr>
 <tr><td><code>account</code></td><td>Your account's id at STK.</td></tr>
@@ -67,13 +67,12 @@
 <ul>
 <li>That every action was sent. A company can choose not to call STK.</li>
 <li>That the row is a true record of the action, or that the action happened.</li>
-<li>That the action was one an AI should have finished. STK compares nothing and judges nothing.</li>
-<li>That the time is attested by anyone other than STK.</li>
+<li>That the action was one an AI should have finished. STK judges nothing.</li>
 <li>When the action happened, if the receipt's two times differ: only when STK signed.</li>
 <li>That STK's handling of its signing keys has been audited. It has not.</li>
 <li>That the company meets any of its legal duties. Each company remains responsible for its own.</li>
 </ul>
-<p>STK attests to the time STK signed. The time your code recorded the action is the company's own claim, taken as written. The receipt shows both.</p>
+<p>STK signed at this time. The time your code recorded the action is the company's own claim, taken as written. The receipt shows both.</p>
 
 <h2 id="receipt">A receipt and its signature only</h2>
 <p>With a receipt and its signature, <code>{"receipt": {...}, "sig": "..."}</code> as STK returned them, and no row and no random bytes, anyone can check whether STK signed it, with the snippet on Docs (<a href="/docs#check">checking a receipt</a>) and a copy of STK's public keys (<a href="/keys.json">/keys.json</a>). It tells one thing: that STK signed this seal, at this time, for this unit and this account. It cannot tell what else the row held.</p>

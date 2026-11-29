@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.479fbfd.css">
+<link rel="stylesheet" href="/site.4b9273d.css">
 </head>
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
@@ -35,19 +35,11 @@
 <ul class="no">
   <li><strong>$0 until you use it.</strong> Keys cost nothing; there is no minimum.</li>
   <li><strong>$0.30 for each finished action</strong>: each seal your key sends to <code>POST /v1/count</code> that STK counts and signs, whatever the unit or the action. The same seal again the same day is counted once a day (UTC).</li>
-  <li>Each month (UTC) is debited on the 1st of the next, from 01:00 UTC, from the US bank account you registered once when you took your key. You do nothing. You receive one email a month from STK (from 2026-12-11 12:00 UTC): the month's amount, once the month's debits have gone through or STK has stopped trying one. One other email only, if new keys are asked for your account by someone else (<a href="/docs#reissue">Docs</a>).</li>
+  <li>Each month (UTC) is debited on the 1st of the next, from 01:00 UTC, from the US bank account you registered once when you took your key. You do nothing. You receive one email a month from STK (from 2026-12-11 12:00 UTC): the month's amount, once the month's debits have gone through or STK has stopped trying one.</li>
 </ul>
 
 <h2 id="example">An example</h2>
-<div class="table"><table>
-<thead><tr><th>Day (UTC)</th><th>Counted</th><th>Billed</th></tr></thead>
-<tbody>
-<tr><td>3 March</td><td>4</td><td>4</td></tr>
-<tr><td>4 March</td><td>2</td><td>2</td></tr>
-<tr><td>5 March</td><td>3</td><td>3</td></tr>
-</tbody>
-</table></div>
-<p>March so far: 4 + 2 + 3 = 9 actions, 9 × $0.30.</p>
+<div class="table"><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="num">Billed</th></tr></thead><tbody><tr><td>2026-06</td><td class="num">18,402</td><td class="num">$5,520.60</td></tr><tr><td>2026-07</td><td class="num">31,655</td><td class="num">$9,496.50</td></tr><tr><td>2026-08</td><td class="num">54,018</td><td class="num">$16,205.40</td></tr><tr><td>2026-09</td><td class="num">92,774</td><td class="num">$27,832.20</td></tr><tr><td>2026-10</td><td class="num">151,338</td><td class="num">$45,401.40</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">348,187</td><td class="num">$104,456.10</td></tr></tfoot></table></div>
 
 <h2 id="not-billed">Not billed</h2>
 <ul>
@@ -61,17 +53,14 @@
 <ol>
   <li>A debit counts as paid for signing from when it begins, before your bank answers.</li>
   <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, that month is not owed, and nothing stops.</li>
-  <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, answers every count with 402 (<a href="/docs#errors">Docs</a>), and nothing is billed. The month's email says so. <code>GET /v1/health</code> with your key says so too.</li>
-  <li>To sign again: register a bank account (<code>POST /v1/keys/bank</code> with your key, <a href="/docs#bank">Docs</a>). STK debits it at once and signs again from your next call.</li>
+  <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, answers every count with 402 (<a href="/docs#errors">Docs</a>), and nothing is billed. The month's email says so.</li>
+  <li>To sign again: email contact@stk-evidence.com to register another bank account. STK debits it at once and signs again from your next call.</li>
   <li>What STK signed while a debit was under way is billed as any day. If it is never paid, STK loses it.</li>
 </ol>
 
 <h2 id="charges">What STK charges for</h2>
 <p>STK charges for one thing: a seal it counted and signed for a key. Nothing else: not a key itself.</p>
 <p>STK does not choose what a company sends it. Every seal counted is billed $0.30, whatever the unit: STK never learns the action.</p>
-
-<h2 id="uses">One price</h2>
-<p>One price for every key. A key may be taken with a <code>use</code> you declare (<a href="/docs#keys">Docs</a>): it is kept as information and changes no price.</p>
 
 <h2 id="pay">One way to pay</h2>
 <ul>
@@ -99,18 +88,6 @@
 
 <h2 id="currency">Currency and tax</h2>
 <p>US dollars. The month is $0.30 times its count of billed actions. STK adds no tax to it.</p>
-<section id="how-set" class="how-set">
-<h2 id="why-5">How this price was set</h2>
-<p>A record, kept as it was on 2026-11-24, of how the price was set until 2026-11-28; it changes nothing. Until 2026-11-24 a key's price was set by its use, each 35% of the published or derived cost of the same work by a person, rounded to the dollar; where no figure was found, $5 (each line below explains its figure). From 2026-11-24 to 2026-11-28 there was one price, $5. On 2026-11-28 STK's operator set it to $1, and then the same day, with the count of every finished action, to $0.30; neither is drawn from these figures. The figures:</p>
-<ul>
-<li>Prior authorization, coverage, claims, eligibility and appeals.: $20.24 (× 35% = $7.08). Derived: <a href="https://www.bls.gov/oes/current/oes291141.htm">BLS OEWS, May 2025: registered nurses&#x27; median annual wage, $97,550; BLS ECEC, December 2025: total compensation 1.4265 times wages; 6,875 decisions a year by one reviewer: 27.5 a day × 250 working days, the 27.5 a day being the claim of a vendor, Toney Healthcare, not a published study</a>. Derived: $97,550 × 1.4265 ÷ 6,875 = $20.24, the cost of the decision itself, from a reviewer&#x27;s wage and the decisions a reviewer makes in a year. The count of decisions is not verified: it rests on a vendor&#x27;s claim. The $40 of Sahni et al. (Health Affairs Scholar 1(5):qxad053, 2023) is the whole administrative cost of one claim, not the cost of the decision, and the 35% is not taken of it.</li>
-<li>Credit decisions, account opening, limits and collections.: no figure. No published figure: No published count of credit decisions or collection accounts a year by one person was found. BLS OEWS, May 2025: Credit Analysts (13-2041), 67,800 employed, median annual wage $80,970; Loan Officers (13-2072), 301,400, median $74,180; Bill and Account Collectors (43-3011), 166,900, median $46,040. Without a count of decisions a year no cost per decision can be derived.</li>
-<li>Disputes, fraud claims and transfer errors.: $9.08 (× 35% = $3.18). Published: Datos Insights, 2025</li>
-<li>Claims, policy decisions, liability and total loss.: no figure. No published figure: No published cost of one insurance claim or policy decision by a person was found. For reference only, not used per claim: BLS OEWS, May 2025, Claims Adjusters, Examiners and Investigators (13-1031), 356,100 employed, median annual wage $76,790, $36.92 an hour; 35% of an hour is $12.92, and of the loaded hour ($36.92 × 1.4265), $18.43.</li>
-<li>Any other contact with a customer: $13.50 (× 35% = $4.73). Published: <a href="https://www.gartner.com/en/documents/5164231">Gartner, February 2024: the median cost of one contact in an assisted channel</a></li>
-</ul>
-<p id="health-7">Each line shows 35% to the cent; the price of a use was that, rounded to the dollar.</p>
-</section>
 </div>
 </main>
 <footer class="dark"><div class="wrap">
