@@ -1,16 +1,12 @@
-# Once a day, from GitHub's servers (no Mac, no key, no secret): GET https://api.stk-evidence.com/v1/keys must answer
-# 200 with a key for today (GET /v1/health is taken off, CEO 2026-11-29), and https://stk-evidence.com/ must answer 200. Three tries, a minute apart, before it counts as
-# down. Down: this run fails, and GitHub emails the repository's owner (CEO 2026-11-26).
+# Four times a day, from GitHub's servers (no Mac, no key, no secret): POST https://api.stk-evidence.com/v1/count with no
+# key must answer 401 (the API answers; CEO 2026-11-29: the one call), and https://stk-evidence.com/ must answer 200.
+# Three tries, a minute apart, before it counts as down. Down: this run fails, and GitHub emails the repository's owner.
+# What the API itself must tell (the lock, no signing key, Stripe unread, unexpected stops) it emails the operator.
 name: health-daily
 on:
   schedule:
-    - cron: "7 0,6,12,18 * * *"    # asked: once a day. GitHub drops scheduled runs: keys-copy, set hourly, ran 26 times
-                                   # from 2026-11-17 to 11-26, up to 12 h apart. Four a day so that one lands each day.
+    - cron: "7 0,6,12,18 * * *"    # GitHub drops scheduled runs: four a day so that one lands each day
   workflow_dispatch:
-    inputs:
-      url:
-        description: "the keys URL to read (a wrong one shows the failure email)"
-        default: "https://api.stk-evidence.com/v1/keys"
 permissions: {}
 jobs:
   health:
@@ -18,17 +14,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: STK answers
-        env:
-          URL: ${{ inputs.url || 'https://api.stk-evidence.com/v1/keys' }}
         run: |
           for i in 1 2 3; do
-            body=$(curl -s -m 20 -w '\n%{http_code}' "$URL") || body=$(printf '\n000')
-            code=$(printf '%s' "$body" | tail -n1); json=$(printf '%s' "$body" | sed '$d')
+            code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+              -d '{"unit":"watch","seal":"0000000000000000000000000000000000000000000000000000000000000000","recorded_ms":0}' \
+              https://api.stk-evidence.com/v1/count || echo 000)
             site=$(curl -s -m 20 -o /dev/null -w '%{http_code}' https://stk-evidence.com/ || echo 000)
             echo "try $i at $(date -u +%FT%TZ): api $code; site $site"
-            if [ "$code" = 200 ] && printf '%s' "$json" | python3 -c 'import json,sys,time; t=time.strftime("%Y-%m-%d",time.gmtime()); sys.exit(0 if any(k.get("day")==t and not k.get("invalid") for k in json.load(sys.stdin)["keys"]) else 1)' && [ "$site" = 200 ]; then
-              echo "STK is up"; exit 0
-            fi
+            if [ "$code" = 401 ] && [ "$site" = 200 ]; then echo "STK is up"; exit 0; fi
             [ $i = 3 ] || sleep 60
           done
           echo "::error::STK is down: api $code; site $site"
