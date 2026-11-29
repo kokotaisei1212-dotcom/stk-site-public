@@ -5,7 +5,7 @@ python3 scripts/keys_copy.py   -> prints "changed" or "same"; exit 0. An API tha
 import json, pathlib, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEST = ROOT / "keys.json"
+DEST = ROOT / "public" / "keys.json"   # the served folder (2026-11-29)
 API = "https://api.stk-evidence.com/v1/keys"
 
 
