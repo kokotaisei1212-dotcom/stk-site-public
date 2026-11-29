@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>We count what the world&#x27;s AI finishes.</title>
-<meta name="description" content="One call per action. Counted outside the company that ran it.">
+<title>Use more AI.</title>
+<meta name="description" content="We count what it finishes. One call per action, counted outside the company that ran it.">
 <link rel="canonical" href="https://stk-evidence.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/">
-<meta property="og:title" content="We count what the world&#x27;s AI finishes.">
-<meta property="og:description" content="One call per action. Counted outside the company that ran it.">
+<meta property="og:title" content="Use more AI.">
+<meta property="og:description" content="We count what it finishes. One call per action, counted outside the company that ran it.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="We count what the world&#x27;s AI finishes.">
-<meta name="twitter:description" content="One call per action. Counted outside the company that ran it.">
+<meta name="twitter:title" content="Use more AI.">
+<meta name="twitter:description" content="We count what it finishes. One call per action, counted outside the company that ran it.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -26,19 +26,16 @@
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-11-29): one column of 880 px, everything on its left edge; four groups, 12 px inside a group,
-   72 px between groups (A the line, B the keys, C the call, D the numbers) */
+/* the first page (CEO 2026-11-29): one column of 880 px, everything on its left edge; three groups, 12 px inside a group,
+   72 px between groups (A the line, B the keys, C the numbers); the call is on Docs */
 main.wrap{max-width:none;padding-inline:0}
 .col{max-width:880px;margin:0 auto;padding:calc(var(--bar) + 72px) 24px 72px;text-align:left}
 .g{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:72px 0 0;min-width:0}
 .g:first-child{margin-top:0}
-.col h1{margin:0;font-size:clamp(28px, 7.4vw, 60px);font-weight:700;line-height:1.02;letter-spacing:-.02em}
-.col h1 span{white-space:nowrap}
+.col h1{margin:0;font-size:44px;font-weight:700;line-height:1.02;letter-spacing:-.02em;white-space:nowrap}
+@media (min-width:768px){.col h1{font-size:72px}}
 .col .lead{margin:0;font-size:20px;line-height:1.5}
 .panel{background:#f6f7f9;border:1px solid #e3e5e8;border-radius:10px;color:#000000}
-.calls{padding:0;overflow:hidden}
-.calls pre{margin:0;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre;min-width:0}
-.calls pre + pre{border-top:1px solid #e3e5e8}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
 .nums .n{display:block;font-size:44px;line-height:1.1;font-weight:400;font-variant-numeric:tabular-nums}
 .nums .l{display:block;margin-top:12px;font-size:12px;color:#7a7f87}
@@ -66,8 +63,8 @@ main.wrap{max-width:none;padding-inline:0}
 </style>
 <section class="col" aria-labelledby="first-line">
 <div class="g">
-<h1 id="first-line"><span>We count what</span><br><span>the world's AI finishes.</span></h1>
-<p class="lead">One call per action. $0.30 each.</p>
+<h1 id="first-line">Use more AI.</h1>
+<p class="lead">We count what it finishes. $0.30 an action.</p>
 </div>
 <div class="g">
 <div class="tool" id="keys" role="region" aria-label="Get an API key">
@@ -76,15 +73,6 @@ main.wrap{max-width:none;padding-inline:0}
 <div id="keysout" hidden></div>
 </div>
 <p class="terms"><a href="/terms">Terms</a></p>
-</div>
-<div class="g">
-<div class="calls panel" aria-label="One call">
-<pre class="code">SEAL=$({ openssl rand 32; printf 'your row'; } | shasum -a 256 | cut -c1-64)
-curl -s https://api.stk-evidence.com/v1/count \
-  -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" \
-  -d "{\"unit\": \"refund_decision\", \"seal\": \"$SEAL\", \"recorded_ms\": $(date +%s)000}"</pre>
-<pre class="code">{"receipt": {"v": 4, "seal": "c424ecb4caafcc017188dcc8f1396362bccfa928a9b6a9f822f9b09ec80e8aa9", "time_ms": 1795926544444, "recorded_ms": 1795926544000, "unit": "refund_decision", "account": "642a36da29004570", "which_key": "test", "kid": "20261129-fd18ead5"}, "sig": "DgDro7M/D4LtopjK5ODXI0xIj/IkBxu6hgc/En0APYuRZpg6c2lJ7VSQPUSqFr7RVeEVvlLYs1T/lk9SyV57Bw=="}</pre>
-</div>
 </div>
 <div class="g">
 <div class="nums panel" role="group" aria-label="Counted so far"><div><span class="n" id="n-companies">0</span><span class="l">companies</span></div><div><span class="n" id="n-actions">0</span><span class="l">actions counted</span></div></div>
