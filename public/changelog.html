@@ -17,12 +17,12 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.4b9273d.css">
+<link rel="stylesheet" href="/site.aca04d9.css">
 </head>
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/docs#get-keys">Keys</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><form class="navkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Keys</button></form></nav>
 </div></header>
 <main class="wrap">
 <style>
@@ -41,6 +41,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Our mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-11-29T13:23:16Z" data-kind="change"><td>2026-11-29 13:23:16</td><td><span class="k k-change">Change</span></td><td>Two calls: <code>POST /v1/count</code> and <code>POST /v1/keys</code>. A key is one press: Register your bank account (or Keys) goes to Stripe&rsquo;s page, which takes the email and the US bank account; back on STK&rsquo;s page the key is shown once. One kind of key; no field on any page.</td></tr>
 <tr data-at="2026-11-29T12:59:19Z" data-kind="change"><td>2026-11-29 12:59:19</td><td><span class="k k-change">Change</span></td><td>The Changelog in two: this page, the service that counts (from 2026-11-28); <a href="/changelog/before">the record before 2026-11-28</a>, every row kept as it was.</td></tr>
 <tr data-at="2026-11-29T12:48:22Z" data-kind="change"><td>2026-11-29 12:48:22</td><td><span class="k k-change">Change</span></td><td>STK&rsquo;s one email address is the operator&rsquo;s own, on every page (contact@stk-evidence.com is read by no one). The first page&rsquo;s line on how to get a key is taken off; Keys goes to <a href="/docs#get-keys">Docs</a>.</td></tr>
 <tr data-at="2026-11-29T12:04:30Z" data-kind="change"><td>2026-11-29 12:04:30</td><td><span class="k k-change">Change</span></td><td>One call: <code>POST /v1/count</code>. Taken off: <code>GET /v1/keys</code> and <code>GET /v1/ledger</code>. The public keys are at <a href="/keys.json">keys.json</a>, which STK&rsquo;s API writes into the site&rsquo;s public repository; the month&rsquo;s email gives each day&rsquo;s count and the total. Sentences that said more than STK does are made exact (Terms, Price, Docs, the ledger page, If STK disappears, Vendor review, DPA); the line on written security policies is taken off.</td></tr>
@@ -74,10 +75,10 @@
 <div class="head">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
 <p class="last">We count what the world's AI finishes.</p>
-<a class="get" href="/docs#get-keys">Get an API key</a>
+<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/docs#get-keys">Get an API key</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><form class="linkkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></li><li><a href="/changelog">Changelog</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>

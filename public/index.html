@@ -17,16 +17,16 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.4b9273d.css">
+<link rel="stylesheet" href="/site.aca04d9.css">
 </head>
 <body class="home">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/docs#get-keys">Keys</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><form class="navkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Keys</button></form></nav>
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-11-29), shaped as HIBP's: centred, at most 640 px; the line, its lead, the price, the ledger's example, the terms */
+/* the first page (CEO 2026-11-29), shaped as HIBP's: centred, at most 640 px; the line, its lead, the price, the ledger's example, the bank account button, the terms */
 main.wrap{max-width:none;padding-inline:0}
 .col{max-width:688px;margin:0 auto;padding:calc(var(--bar) + 96px) 24px 96px;text-align:center}
 .col h1{margin:0;font-size:44px;font-weight:700;line-height:1.02;letter-spacing:-.02em;white-space:nowrap}
@@ -43,6 +43,17 @@ main.wrap{max-width:none;padding-inline:0}
 .ledger .num{text-align:right}
 .ledger .ok{width:96px;text-align:right}
 .ledger tfoot td{font-weight:700;border-top:1px solid #111111}
+.tool{margin:48px 0 0;scroll-margin-top:var(--bar)}
+.tool button{height:56px;margin:0;padding:0 32px;border:0;border-radius:999px;background:#111111;color:#FFFFFF;font:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
+#ks:empty{display:none}
+#ks{margin:16px 0 0;font-size:16px;line-height:1.5}
+/* back from Stripe's page: the key alone, shown once (CEO 2026-11-29) */
+.step{text-align:center}
+.step h2{margin:0;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.step .kv{display:block;margin:32px 0 0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:nowrap}
+.step .copy{height:44px;margin:16px 0 0;padding:0 24px;font:inherit;font-size:15px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-radius:999px;cursor:pointer}
+.step .rate{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280}
+.col.alone > :not(.step){display:none}
 .terms{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280;text-align:center}
 .terms a{color:inherit;text-decoration:underline}
 </style>
@@ -51,18 +62,42 @@ main.wrap{max-width:none;padding-inline:0}
 <p class="lead">We count what it finishes.</p>
 <p class="price">$0.30 an action.</p>
 <a class="ledger" href="/ledger" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc">signed</span></th></tr></thead><tbody><tr><td>2026-06</td><td class="num">18,402</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">31,655</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">54,018</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">92,774</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">151,338</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">348,187</td><td class="ok"></td></tr></tfoot></table></a>
+<form class="tool" id="keys" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Register your bank account</button></form>
+<p id="ks" role="status"></p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
+<script>
+(function(){                                     // back from Stripe's page: its session, alone, gives the key once
+  var q = new URLSearchParams(location.search).get('bank'), col = document.querySelector('.col'), s = document.getElementById('ks');
+  if (!q || !/^cs_[A-Za-z0-9_]+$/.test(q)) return;
+  history.replaceState(null, '', '/');
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  fetch('https://api.stk-evidence.com/v1/keys', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({bank: q})})
+    .then(function(r){ return r.json().then(function(j){ return [r.status, j]; }); })
+    .then(function(a){
+      if (a[0] !== 200 || !a[1].key) { s.textContent = (a[1] && a[1].message) || 'STK cannot do this just now. Try again in a minute.'; return; }
+      var k = a[1].key, c = el('code', 'kv', k), b = el('button', 'copy', 'Copy'); b.type = 'button';
+      b.onclick = function(){
+        var done = function(){ b.textContent = 'Copied'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, function(){});
+        else { var sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); sel.removeAllRanges(); sel.addRange(rg); if (document.execCommand('copy')) done(); }
+      };
+      var st = el('div', 'step'); st.setAttribute('role', 'region');
+      [el('h2', '', 'Your API key.'), c, b, el('p', 'rate', 'Shown once. STK keeps only its hash.')].forEach(function(x){ st.append(x); });
+      col.append(st); col.classList.add('alone'); scrollTo(0, 0);
+    }, function(){ s.textContent = 'STK cannot be reached. Try again in a minute.'; });
+})();
+</script>
 </main>
 <footer class="dark"><div class="wrap">
 <div class="head">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
 <p class="last">We count what the world's AI finishes.</p>
-<a class="get" href="/docs#get-keys">Get an API key</a>
+<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/docs#get-keys">Get an API key</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><form class="linkkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></li><li><a href="/changelog">Changelog</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>

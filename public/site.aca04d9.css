@@ -26,6 +26,9 @@ code,pre,kbd{font-family:var(--mono);font-size:.9em}
 .bar .links{display:flex;gap:4px 20px;flex-wrap:wrap;justify-content:flex-end;font-size:15px}
 .bar .links a{color:var(--ink);text-decoration:none;padding-block:8px}
 .bar .links a:hover,.bar .links a[aria-current="page"]{text-decoration:underline}
+.bar .links form{display:inline;margin:0}
+.bar .links button{font:inherit;color:var(--ink);background:none;border:0;padding:8px 0;cursor:pointer}
+.bar .links button:hover{text-decoration:underline}
 
 /* the list behind the button: the whole screen, black, one page a line */
 
@@ -58,6 +61,11 @@ footer ul{list-style:none;margin:0;padding:0}
 footer li{margin:0;font-size:15px;line-height:2.2}
 footer li a{color:#c9ccd1;text-decoration:none}
 footer li a:hover{text-decoration:underline}
+footer li form{margin:0}
+footer li button{font:inherit;color:#c9ccd1;background:none;border:0;padding:0;cursor:pointer}
+footer li button:hover{text-decoration:underline}
+footer form.get{display:inline-block;margin:0}
+footer form.get button{display:inline-block;padding:16px 24px;border-radius:10px;background:#FFFFFF;color:#111111;border:0;font:inherit;font-size:16px;line-height:1;cursor:pointer}
 footer .end{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);color:#7a7f87;font-size:13px}
 footer .end p{margin:0}
 @media (min-width:768px){

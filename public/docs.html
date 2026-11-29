@@ -17,12 +17,12 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.4b9273d.css">
+<link rel="stylesheet" href="/site.aca04d9.css">
 </head>
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs" aria-current="page">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/docs#get-keys">Keys</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs" aria-current="page">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><form class="navkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Keys</button></form></nav>
 </div></header>
 <main class="wrap">
 <style>
@@ -40,7 +40,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <div class="eyebrow">Docs</div>
 <h1 id="top">One call per action</h1>
 <ol class="steps">
-  <li>Get your key: Email izatai12@icloud.com. You register a US bank account on Stripe's page, once, and your key is sent to you.</li>
+  <li>Get your key: Press <strong>Register your bank account</strong> (on the <a href="/">first page</a>, or Keys at the top): Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash.</li>
   <li>Where your AI has finished an action, your code makes one call: <a href="#count"><code>POST /v1/count</code></a>, with the name of what your company counts, the seal of your row and the time your code recorded it.</li>
   <li>Keep STK's answer beside your row: the receipt and its signature. Anyone can <a href="#check">check it</a> with STK's public keys.</li>
 </ol>
@@ -197,15 +197,18 @@ def lambda_handler(event, context):
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h2 id="reference">All of STK&rsquo;s API</h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. This call is all of STK's API.</p>
+<p>Base: <code>https://api.stk-evidence.com</code>. These two calls are all of STK's API.</p>
 <div class="table"><table>
 <tbody>
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed receipt.</td></tr>
+<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Your key, once, after Stripe&rsquo;s bank page. No key.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="get-keys">Get a key</h2>
-<p>Email izatai12@icloud.com. You register a US bank account on Stripe's page, once, and your key is sent to you.</p>
+<p>Press <strong>Register your bank account</strong> (on the <a href="/">first page</a>, or Keys at the top): Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash.</p>
+<h3 id="keys"><code>POST /v1/keys</code></h3>
+<p>No key. A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). Then <code>{"bank": "cs_…"}</code>, which the first page sends when Stripe sends you back: <code>{"key", "note"}</code>, once. A page gives one key; an email address that has an account already gets none (409). 3 bank pages an hour from one address.</p>
 <p id="lost">Lost your key? Email izatai12@icloud.com.</p>
 <p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe's page, debited by STK (ACH). There is nothing to choose and no other way, in any country. Each month (UTC) is debited on the 1st, from 01:00 UTC; a month above $999,999.99 in several debits, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. A debit counts as paid for signing from when it begins. Refused for want of money, or for any reason not below: debited again 3 days later, 3 tries in all, signing as usual throughout; the third refused, STK does not try again, that month is not owed, and nothing stops. Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): <code>POST /v1/count</code> answers 402, saying why, until another bank account is registered (by email, izatai12@icloud.com), which is debited at once. A key has no day or month limit on its counts. STK sends one email a month, the month's amount, once the month's debits have gone through or STK has stopped trying one (from 2026-12-11 12:00 UTC). Stripe sends none of its own, except the one email the US bank network requires when the authorization is given.</p>
 
@@ -217,10 +220,10 @@ def lambda_handler(event, context):
 <div class="head">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
 <p class="last">We count what the world's AI finishes.</p>
-<a class="get" href="/docs#get-keys">Get an API key</a>
+<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/docs#get-keys">Get an API key</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><form class="linkkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></li><li><a href="/changelog">Changelog</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>

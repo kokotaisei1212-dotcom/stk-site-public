@@ -17,12 +17,12 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.4b9273d.css">
+<link rel="stylesheet" href="/site.aca04d9.css">
 </head>
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><a href="/docs#get-keys">Keys</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><form class="navkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Keys</button></form></nav>
 </div></header>
 <main class="wrap">
 <div class="doc">
@@ -44,8 +44,8 @@
 <p>The API and the service are under these Terms.</p>
 
 <h2>4. Keys</h2>
-<p>A key is taken by email to izatai12@icloud.com: STK sends you a page of Stripe's where you register a US bank account, once: you sign in to your bank, and authorize STK to debit that account for what STK bills you under these Terms. There is no key before it; when it is registered, your key is sent to you. Nothing else is asked of you. STK keeps only the key's hash, never sees the account's full number, and keeps your address itself, in your Stripe customer's metadata, not as Stripe's customer email: Stripe sends you nothing of its own, except the one email the US bank network requires when you authorize the debits. STK sends you one email a month (from 2026-12-11 12:00 UTC). Keep your keys confidential; you are responsible for use under them.</p>
-<p>A new key, a lost key, or another bank account: email izatai12@icloud.com.</p>
+<p>A key is taken with <strong>Register your bank account</strong> (<code>POST /v1/keys</code>): on Stripe's page you give your email and register a US bank account, once: you sign in to your bank, and authorize STK to debit that account for what STK bills you under these Terms. There is no key before it; when it is registered, your key is shown to you once, and works at once. Nothing else is asked of you. STK keeps only the key's hash, never sees the account's full number, and keeps your address itself, in your Stripe customer's metadata, not as Stripe's customer email: Stripe sends you nothing of its own, except the one email the US bank network requires when you authorize the debits. STK sends you one email a month (from 2026-12-11 12:00 UTC). Keep your keys confidential; you are responsible for use under them.</p>
+<p>A lost key, a new key for the same address, or another bank account: email izatai12@icloud.com.</p>
 <p>Your row stays with you, in the shape you choose: any fields you give, with the unit. Of the row itself STK receives only its seal, 32 bytes from which nothing can be read back without the random bytes you keep. Beside the seal a count sends the unit and the time your code recorded the action (section 3); nothing else in the row reaches STK.</p>
 
 <h2>5. Counts</h2>
@@ -92,10 +92,10 @@
 <div class="head">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
 <p class="last">We count what the world's AI finishes.</p>
-<a class="get" href="/docs#get-keys">Get an API key</a>
+<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/docs#get-keys">Get an API key</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><form class="linkkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></li><li><a href="/changelog">Changelog</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
