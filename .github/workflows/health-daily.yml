@@ -1,5 +1,5 @@
-# Once a day, from GitHub's servers (no Mac, no key, no secret): GET https://api.stk-evidence.com/v1/health must answer
-# 200 {"ok": true}, and https://stk-evidence.com/ must answer 200. Three tries, a minute apart, before it counts as
+# Once a day, from GitHub's servers (no Mac, no key, no secret): GET https://api.stk-evidence.com/v1/keys must answer
+# 200 with a key for today (GET /v1/health is taken off, CEO 2026-11-29), and https://stk-evidence.com/ must answer 200. Three tries, a minute apart, before it counts as
 # down. Down: this run fails, and GitHub emails the repository's owner (CEO 2026-11-26).
 name: health-daily
 on:
@@ -9,8 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: "the health URL to read (a wrong one shows the failure email)"
-        default: "https://api.stk-evidence.com/v1/health"
+        description: "the keys URL to read (a wrong one shows the failure email)"
+        default: "https://api.stk-evidence.com/v1/keys"
 permissions: {}
 jobs:
   health:
@@ -19,17 +19,17 @@ jobs:
     steps:
       - name: STK answers
         env:
-          URL: ${{ inputs.url || 'https://api.stk-evidence.com/v1/health' }}
+          URL: ${{ inputs.url || 'https://api.stk-evidence.com/v1/keys' }}
         run: |
           for i in 1 2 3; do
             body=$(curl -s -m 20 -w '\n%{http_code}' "$URL") || body=$(printf '\n000')
             code=$(printf '%s' "$body" | tail -n1); json=$(printf '%s' "$body" | sed '$d')
             site=$(curl -s -m 20 -o /dev/null -w '%{http_code}' https://stk-evidence.com/ || echo 000)
-            echo "try $i at $(date -u +%FT%TZ): api $code $json; site $site"
-            if [ "$code" = 200 ] && printf '%s' "$json" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("ok") is True else 1)' && [ "$site" = 200 ]; then
+            echo "try $i at $(date -u +%FT%TZ): api $code; site $site"
+            if [ "$code" = 200 ] && printf '%s' "$json" | python3 -c 'import json,sys,time; t=time.strftime("%Y-%m-%d",time.gmtime()); sys.exit(0 if any(k.get("day")==t and not k.get("invalid") for k in json.load(sys.stdin)["keys"]) else 1)' && [ "$site" = 200 ]; then
               echo "STK is up"; exit 0
             fi
             [ $i = 3 ] || sleep 60
           done
-          echo "::error::STK is down: api $code $json; site $site"
+          echo "::error::STK is down: api $code; site $site"
           exit 1
