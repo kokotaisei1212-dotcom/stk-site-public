@@ -32,17 +32,18 @@ main.wrap{max-width:none;padding-inline:0}
 .col h1{margin:0;font-size:44px;font-weight:700;line-height:1.02;letter-spacing:-.02em;white-space:nowrap}
 @media (min-width:768px){.col h1{font-size:72px}}
 .col .lead{margin:16px 0 0;font-size:20px;line-height:1.5}
+.col .price{margin:8px 0 0;font-size:20px;line-height:1.5;font-weight:600}
 .tool{width:100%;margin:48px 0 0;padding:0;text-align:left;scroll-margin-top:var(--bar)}
 .tool #kf{display:flex;align-items:center;box-sizing:border-box;height:64px;max-width:640px;margin:0 auto;padding:6px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:999px}
 .tool #kf input{flex:1;min-width:0;height:100%;margin:0;padding:0 0 0 24px;border:0;background:none;outline:none;font:inherit;font-size:17px;color:#000000}
 .tool #kf button{flex:0 0 auto;height:52px;margin:0;padding:0 32px;border:0;border-radius:999px;background:#111111;color:#FFFFFF;font:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
 .tool #kf[hidden],.tool [hidden]{display:none}
-.ledger{display:block;max-width:640px;margin:48px auto 0;padding:24px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:16px;color:#000000;text-decoration:none;text-align:left}
+.ledger{display:block;max-width:640px;margin:72px auto 0;padding:24px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:16px;color:#000000;text-decoration:none;text-align:left}
 .ledger:hover{border-color:#111111}
 .ledger .ex{display:block;margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
 .ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
 .ledger th{padding:0 0 12px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:left}
-.ledger th code{font-family:inherit;text-transform:none;letter-spacing:0}
+.ledger th .lc{text-transform:none;letter-spacing:0}
 .ledger td{padding:12px 0;border-top:1px solid #e3e5e8}
 .ledger .num{text-align:right}
 .ledger .ok{width:96px;text-align:right}
@@ -65,8 +66,9 @@ main.wrap{max-width:none;padding-inline:0}
 </style>
 <section class="col" aria-labelledby="first-line">
 <h1 id="first-line">Use more AI.</h1>
-<p class="lead">We count what it finishes. $0.30 an action.</p>
-<a class="ledger" href="/ledger" aria-label="The ledger, an example"><span class="ex">Example</span><table><thead><tr><th>Month</th><th class="num">Counted</th><th class="ok"><code>verified</code></th></tr></thead><tbody><tr><td>2026-06</td><td class="num">18,402</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">31,655</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">54,018</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">92,774</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">151,338</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">348,187</td><td class="ok"></td></tr></tfoot></table></a>
+<p class="lead">We count what it finishes.</p>
+<p class="price">$0.30 an action.</p>
+<a class="ledger" href="/ledger" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc">signed</span></th></tr></thead><tbody><tr><td>2026-06</td><td class="num">18,402</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">31,655</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">54,018</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">92,774</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">151,338</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">348,187</td><td class="ok"></td></tr></tfoot></table></a>
 <div class="tool" id="keys" role="region" aria-label="Get an API key">
 <form id="kf"><input id="em" type="email" required autocomplete="email" placeholder="email" aria-label="email"><button type="submit">Get an API key</button></form>
 <p id="ks" role="status"></p>
