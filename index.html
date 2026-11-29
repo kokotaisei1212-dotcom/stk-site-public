@@ -26,18 +26,16 @@
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-11-29), shaped as HIBP's: centred, at most 640 px; the line, its lead, one round form, the terms */
+/* the first page (CEO 2026-11-29), shaped as HIBP's: centred, at most 640 px; the line, its lead, the price, the ledger's example, how to get a key, the terms */
 main.wrap{max-width:none;padding-inline:0}
 .col{max-width:688px;margin:0 auto;padding:calc(var(--bar) + 96px) 24px 96px;text-align:center}
 .col h1{margin:0;font-size:44px;font-weight:700;line-height:1.02;letter-spacing:-.02em;white-space:nowrap}
 @media (min-width:768px){.col h1{font-size:72px}}
 .col .lead{margin:16px 0 0;font-size:20px;line-height:1.5}
 .col .price{margin:8px 0 0;font-size:20px;line-height:1.5;font-weight:600}
-.tool{width:100%;margin:48px 0 0;padding:0;text-align:left;scroll-margin-top:var(--bar)}
-.tool #kf{display:flex;align-items:center;box-sizing:border-box;height:64px;max-width:640px;margin:0 auto;padding:6px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:999px}
-.tool #kf input{flex:1;min-width:0;height:100%;margin:0;padding:0 0 0 24px;border:0;background:none;outline:none;font:inherit;font-size:17px;color:#000000}
-.tool #kf button{flex:0 0 auto;height:52px;margin:0;padding:0 32px;border:0;border-radius:999px;background:#111111;color:#FFFFFF;font:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
-.tool #kf[hidden],.tool [hidden]{display:none}
+.tool{width:100%;margin:48px 0 0;padding:0;font-size:16px;line-height:1.5;text-align:center;white-space:nowrap;scroll-margin-top:var(--bar)}
+@media (min-width:768px){.tool{font-size:20px}}
+.tool a{color:inherit}
 .ledger{display:block;max-width:640px;margin:72px auto 0;padding:24px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:16px;color:#000000;text-decoration:none;text-align:left}
 .ledger:hover{border-color:#111111}
 .ledger .ex{display:block;margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
@@ -50,74 +48,16 @@ main.wrap{max-width:none;padding-inline:0}
 .ledger tfoot td{font-weight:700;border-top:1px solid #111111}
 .terms{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280;text-align:center}
 .terms a{color:inherit;text-decoration:underline}
-.tool p{margin:12px 0 0;font-size:16px;line-height:1.5}
-.tool #ks:empty{display:none}
-/* after the email (CEO 2026-11-29): the bank step alone; then the key alone, shown once */
-.step{text-align:center}
-.step h2{margin:0;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.step .one{margin:16px 0 0;font-size:17px;line-height:1.5}
-.step .go{height:56px;margin:32px 0 0;padding:0 32px;font:inherit;font-size:16px;color:#FFFFFF;background:#111111;border:0;border-radius:999px;cursor:pointer}
-.step .rate{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280}
-.step .kv{display:block;margin:32px 0 0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:nowrap}
-.step .copy{height:44px;margin:16px 0 0;padding:0 24px;font:inherit;font-size:15px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-radius:999px;cursor:pointer}
-.col.alone > :not(.step){display:none}
 </style>
 <section class="col" aria-labelledby="first-line">
 <h1 id="first-line">Use more AI.</h1>
 <p class="lead">We count what it finishes.</p>
 <p class="price">$0.30 an action.</p>
 <a class="ledger" href="/ledger" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc">signed</span></th></tr></thead><tbody><tr><td>2026-06</td><td class="num">18,402</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">31,655</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">54,018</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">92,774</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">151,338</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">348,187</td><td class="ok"></td></tr></tfoot></table></a>
-<div class="tool" id="keys" role="region" aria-label="Get an API key">
-<form id="kf"><input id="em" type="email" required autocomplete="email" placeholder="email" aria-label="email"><button type="submit">Get an API key</button></form>
-<p id="ks" role="status"></p>
-</div>
+<p class="tool" id="keys">Email <a href="mailto:contact@stk-evidence.com">contact@stk-evidence.com</a> for a key.</p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
-<script>
-(function(){
-  var col = document.querySelector('.col'), f = document.getElementById('kf'), s = document.getElementById('ks');
-  var API = 'https://api.stk-evidence.com/v1/keys', rate = '0.30';
-  function post(body){
-    return fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(function(r){ return r.json().then(function(j){ return [r.status, j]; }); });
-  }
-  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-  function alone(parts){                          // the screen holds this step only
-    var st = el('div', 'step'); st.setAttribute('role', 'region'); parts.forEach(function(p){ st.append(p); });
-    col.append(st); col.classList.add('alone'); scrollTo(0, 0); return st;
-  }
-  function bank(url){                             // the email taken: the bank account, and nothing else
-    var b = el('button', 'go', 'Register your bank account'); b.type = 'button';
-    b.onclick = function(){ location.assign(url); };
-    alone([el('h2', '', 'Register your bank account.'), el('p', 'one', 'US bank account, debited monthly. Nothing is debited now.'),
-           b, el('p', 'rate', '$' + rate + ' per finished action.')]);
-  }
-  function key(k){                                // the bank account registered: the key, once
-    var c = el('code', 'kv', k), b = el('button', 'copy', 'Copy'); b.type = 'button';
-    b.onclick = function(){
-      var done = function(){ b.textContent = 'Copied'; };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, function(){});
-      else { var sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); sel.removeAllRanges(); sel.addRange(rg); if (document.execCommand('copy')) done(); }
-    };
-    alone([el('h2', '', 'Your API key.'), c, b, el('p', 'rate', 'Shown once. STK keeps only its hash.')]);
-  }
-  var q = new URLSearchParams(location.search).get('bank');
-  if (q) {                                        // back from Stripe's page: its session, alone, gives the key once
-    history.replaceState(null, '', '/');
-    post({bank: q}).then(function(a){
-      if (a[0] === 200 && a[1].key) key(a[1].key);
-      else s.textContent = (a[1] && a[1].message) || 'STK cannot do this just now. Try again in a minute.';
-    }, function(){ s.textContent = 'STK cannot be reached. Try again in a minute.'; });
-  }
-  f.onsubmit = function(e){
-    e.preventDefault(); s.textContent = '';
-    post({email: document.getElementById('em').value}).then(function(a){
-      if (a[0] === 200 && a[1].bank_url) bank(a[1].bank_url);
-      else s.textContent = (a[1] && a[1].message) || 'STK cannot do this just now. Try again in a minute.';
-    }, function(){ s.textContent = 'STK cannot be reached. Try again in a minute.'; });
-  };
-})();
-</script>
 </main>
 <footer class="dark"><div class="wrap">
 <div class="head">
