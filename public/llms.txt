@@ -4,7 +4,9 @@ STK counts one finished AI action and signs it.
   X-STK-Key: <key>
   {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
 
-  Seal: sha256(<an id both sides of the transaction have>), 64 hex.
+  Seal: sha256(<a string only the two sides know> + <the id of that one action>), 64 hex, the string in STK_SALT.
+  Do not send this string to STK: STK is stronger not knowing it.
+  A seal points to one finished action, not to its container (a conversation or a job): two actions finished in one container, two ids.
   With a random seal, the receipts are only in one company's hands.
   With the same seal on both sides, the two sets of receipts side by side show any action only one side has.
 
