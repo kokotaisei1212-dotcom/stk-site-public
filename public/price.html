@@ -34,6 +34,7 @@
 <h2 id="how">How it is billed</h2>
 <ul class="no">
   <li><strong>$0 until you use it.</strong> Keys cost nothing; there is no minimum.</li>
+  <li>There is no test key. Every call that gets a receipt is billed, your tests among them. A call with no key, or a key that is not STK's, gets 401 and is not billed.</li>
   <li><strong>$0.30 for each finished action</strong>: each seal your key sends to <code>POST /v1/count</code> that STK counts and signs, whatever the unit or the action. The same seal again the same day is counted once a day (UTC).</li>
   <li>Each month (UTC) is debited on the 1st of the next, from 01:00 UTC, from the US bank account you registered once when you took your key. You do nothing. You receive one email a month from STK (from 2026-12-11 12:00 UTC): the month's amount, once the month's debits have gone through or STK has stopped trying one.</li>
 </ul>
@@ -52,7 +53,7 @@
 <h2 id="unpaid">If a debit is refused</h2>
 <ol>
   <li>A debit counts as paid for signing from when it begins, before your bank answers, except the one debit after two months in a row refused for want of money (below).</li>
-  <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, and that month is not owed.</li>
+  <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, and that month is not owed: STK never asks for it. Only an account stopped after two such months in a row pays the later one, once, to count again (below).</li>
   <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, answers every count with 402 (<a href="/docs#errors">Docs</a>), and nothing is billed. The month's email says so.</li>
   <li>Refused for want of money all 3 times, two months billed in a row: from then STK signs nothing for your account and answers every count with 402, until the later of the two months is debited once and goes through. STK does not debit that month again by itself. When you register another bank account (by email, izatai12@icloud.com), STK debits that month from it once. If it goes through, STK signs again from your next call after it reads that (it reads the debits every hour). If it is refused, STK goes on signing nothing. A debit begun is not enough, and a later month paid is not enough.</li>
   <li>To sign again after a refusal for good: email izatai12@icloud.com to register another bank account. STK debits it at once and signs again from your next call.</li>
@@ -69,6 +70,7 @@
   <li>You register it once, on Stripe's page: you sign in to your bank and authorize the debits.</li>
   <li>A month above $999,999.99 is debited in several parts, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. The month's email gives one amount.</li>
   <li>STK never receives your full account number: Stripe holds it.</li>
+  <li>The month's email is your bill: STK sends no other invoice. To question a day, email izatai12@icloud.com.</li>
 </ul>
 
 <h2 id="why-stripe">Why Stripe</h2>
@@ -84,7 +86,7 @@
 
 <h2 id="holds">What STK holds</h2>
 <ul>
-  <li>One right only: STK stops signing, if a debit is refused for good, or if the debits of two months in a row are refused for want of money. It is a condition in the <a href="/terms">Terms</a>. There is no other remedy and no interest.</li>
+  <li>Two only. STK stops signing, if a debit is refused for good, or if the debits of two months in a row are refused for want of money. And a debit your bank takes back on a dispute decided against STK is debited once more (<a href="/terms#fees">Terms</a>, section 6). These are conditions in the <a href="/terms">Terms</a>. There is no other remedy and no interest.</li>
 </ul>
 
 <h2 id="currency">Currency and tax</h2>
