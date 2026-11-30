@@ -22,7 +22,7 @@
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a><form class="navkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Keys</button></form></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a></nav>
 </div></header>
 <main class="wrap">
 <style>
@@ -41,6 +41,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Our mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-11-30T03:38:34Z" data-kind="change"><td>2026-11-30 03:38:34</td><td><span class="k k-change">Change</span></td><td>A key is taken with the API alone. The site has no key button any more: Get an API key and Keys are taken off. <code>POST /v1/count</code> with no key answers 401, and its message gives the way: <code>POST /v1/keys</code> with <code>{}</code> returns <code>bank_url</code>, Stripe&rsquo;s page. Register a US bank account there, and the key is shown once. The first page shows the call as 4 lines of curl with a Copy button; the answer is on <a href="/docs#returns">Docs</a>. <a href="/llms.txt">llms.txt</a> holds the whole call: the endpoint, the three fields, how the seal is made, what comes back, and where a 401 leads.</td></tr>
 <tr data-at="2026-11-30T03:26:04Z" data-kind="change"><td>2026-11-30 03:26:04</td><td><span class="k k-change">Change</span></td><td>The first page shows the call under the example: one <code>POST /v1/count</code> and its answer, a receipt and its signature. Under Get an API key, one line says it opens Stripe&rsquo;s page. Docs and the ledger: &ldquo;For each day, count the different seals you kept. That day is billed that number &times; $0.30, or less, never more.&rdquo; This replaces comparing the receipts with the bank statement, which does not match on a day STK restarted, a day whose key was made invalid, or a month in parts. The MSA no longer says it prevails over the Terms: it stays optional.</td></tr>
 <tr data-at="2026-11-30T03:09:29Z" data-kind="mistake"><td>2026-11-30 03:09:29</td><td><span class="k k-mistake">Our mistake</span></td><td>Read again as a customer reads it. Terms and Docs, on leaving, put the end of the authorization before the last debit; the last debit comes first. Docs said a month is debited &ldquo;on the 1st&rdquo;, not the 1st of the next month. Price said STK holds one right only; there are two: stopping signing, and debiting again what a bank took back on a dispute decided against STK. A month refused 3 times was called not owed with no word on the one case it is paid. The sample code said to send the same seal again after any error; that is right only with no answer, 500 or 503, and the same day (UTC). Also added: there is no test key, so tests are billed. A key of STK&rsquo;s has no rate limit. An account has one key. Your bank must take instant verification. The month&rsquo;s email is the bill. Privacy is dated November 30.</td></tr>
 <tr data-at="2026-11-30T02:46:26Z" data-kind="change"><td>2026-11-30 02:46:26</td><td><span class="k k-change">Change</span></td><td>Each public key is now also its own file, <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, named by the <code>kid</code> of a receipt. It holds the same entry as <a href="/keys.json">keys.json</a>, which stays as it is. The file never changes, except to say the key was made invalid. The check on <a href="/docs#check">Docs</a> now reads only the receipt&rsquo;s key, or a copy you keep (<code>STK_KEYS</code>). Deployed with the API, whose answers are unchanged: its build no longer installs anything from Debian&rsquo;s mirrors.</td></tr>
@@ -93,7 +94,7 @@
 <p class="last">We count what it finishes.</p>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><form class="linkkey" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>

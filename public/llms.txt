@@ -1,15 +1,57 @@
 # STK
 
-> We count what the world's AI finishes. One call per action. Counted outside the company that ran it. $0.30 per finished action.
+> More work, finished by AI. Counted and signed, month by month. $0.30 per finished action.
 
-## API
+STK counts each action a company's AI finishes, from outside the company, and returns a receipt signed by STK.
+It judges nothing and sees nothing but what is sent. Two calls are all of its API: POST /v1/count and POST /v1/keys.
 
-- POST https://api.stk-evidence.com/v1/count, header X-STK-Key, body exactly {"unit", "seal": <64 hex characters>, "recorded_ms"}; any other field: 422.
-- The seal is SHA-256 of 32 random bytes and your row; the row and the random bytes stay with your company.
-- 200: {"receipt": {"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}, "sig"}: Ed25519 of ["stk-count", the receipt's values], base64. Not signed: 402 or 503, {"error", "message"}.
-- Public keys: https://stk-evidence.com/keys.json.
+## Count an action: POST https://api.stk-evidence.com/v1/count
+
+- Call it once, right after your code has finished the action. Headers: X-STK-Key: <your key>; Content-Type: application/json.
+- Body: exactly these three fields, nothing else (any other field, or one missing: 422):
+  - unit: the name of what your company counts, e.g. "refund_decision": lowercase letters, digits, _ and ., at most 64, starting with a letter.
+  - seal: SHA-256 (64 lowercase hex characters) of 32 random bytes followed by your row, the record of the action in your own system. The row and the 32 bytes stay with you; STK never receives them.
+  - recorded_ms: an integer, when your code recorded the action, in ms since 1970 (UTC).
+- 200: exactly {"receipt": {"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}, "sig"}, the receipt's fields in this order. sig: Ed25519, base64, over the JSON ["stk-count", the receipt's values in that order] with no spaces. Keep the answer beside the row and its 32 bytes.
+- Billed: $0.30 for each seal counted; the same seal again the same day (UTC) is counted once. There is no test key: every 200 is billed.
+- Errors are {"error": <number>, "message": "<one sentence>"}:
+  - 401: no key, or not one of STK's keys. The message gives the way to a key: POST /v1/keys (below).
+  - 402: nothing is signed for the account (a debit refused, or no bank account registered); the message says which.
+  - 422: the body is not exactly the three fields. 413: a body over 16,384 bytes.
+  - 429: too many calls with a key that is not STK's. A key of STK's has no rate limit.
+  - 503 (Retry-After: 60) or 500, or no answer: send the same seal again later, the same day (UTC). Do not send it again after 401, 402, 413 or 422.
+- Your code does what it does whatever STK answers: STK being down or slow must never stop your AI.
+
+Python (from Docs; Node and AWS Lambda are there too):
+
+```python
+import hashlib, json, os, secrets, time, urllib.request
+
+def count(unit, row):
+    data = json.dumps(row, sort_keys=True).encode()              # the row, exactly as sealed
+    nonce = secrets.token_bytes(32)
+    body = {"unit": unit, "seal": hashlib.sha256(nonce + data).hexdigest(), "recorded_ms": int(time.time() * 1000)}
+    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", json.dumps(body).encode(),
+                                 {"X-STK-Key": os.environ["STK_KEY"], "Content-Type": "application/json"})
+    try:
+        answer = json.load(urllib.request.urlopen(req, timeout=5))
+    except Exception as e:                                       # no answer, 500 or 503: the same seal again later, the same day (UTC); 401, 402, 413, 422: not again
+        answer = {"not_answered": str(e), "body": body}
+    return {"row": data.decode(), "nonce": nonce.hex(), "answer": answer}   # keep this line in your own store
+```
+
+## Get a key: POST https://api.stk-evidence.com/v1/keys
+
+- curl https://api.stk-evidence.com/v1/keys --json '{}' answers {"bank_url": "https://checkout.stripe.com/..."}.
+- Open bank_url in a browser: Stripe's page takes an email and a US bank account (debited by ACH, the only way STK is paid; the bank must allow instant verification). Back on stk-evidence.com the key is shown once. One key an account.
+
+## Check a receipt
+
+- The receipt's public key: https://stk-evidence.com/keys/<kid>.json; all of them: https://stk-evidence.com/keys.json.
+- Check: the Ed25519 signature over ["stk-count", values] with that key; with the row and its 32 bytes, SHA-256 equals seal. Code: https://stk-evidence.com/docs#check
+
+## More
+
 - Docs: https://stk-evidence.com/docs
-
-## Price
-
-- $0.30 per finished action. https://stk-evidence.com/price
+- Price: $0.30 per finished action. https://stk-evidence.com/price
+- Terms: https://stk-evidence.com/terms
