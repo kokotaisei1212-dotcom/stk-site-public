@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.aca04d9.css">
+<link rel="stylesheet" href="/site.fc449ca.css">
 </head>
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
@@ -41,6 +41,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Our mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-11-30T14:10:00Z" data-kind="change"><td>2026-11-30 14:10:00</td><td><span class="k k-change">Change</span></td><td>The footer in three columns: Services, API (the address of <code>POST /v1/count</code>, <a href="/keys.json">keys.json</a>, <a href="/llms.txt">llms.txt</a>) and Information. The first page fits one screen.</td></tr>
 <tr data-at="2026-11-30T13:40:00Z" data-kind="change"><td>2026-11-30 13:40:00</td><td><span class="k k-change">Change</span></td><td>The first page: AI meter a third of the screen high, the page&rsquo;s words in the middle of the screen, the footer below it.</td></tr>
 <tr data-at="2026-11-30T12:45:00Z" data-kind="change"><td>2026-11-30 12:45:00</td><td><span class="k k-change">Change</span></td><td>The first page is AI meter, one sentence, a Get an API key button (also in its bar), the price and the terms; the example call is on <a href="/docs#count">Docs</a>. The button sends <code>POST /v1/keys</code> and opens Stripe&rsquo;s page; your key is shown back once, by the API, as before. <a href="/docs#seal">Docs</a> and <a href="/llms.txt">llms.txt</a> say how to make the seal&rsquo;s string: once, with <code>openssl rand -hex 32</code>.</td></tr>
 <tr data-at="2026-11-30T12:22:33Z" data-kind="change"><td>2026-11-30 12:22:33</td><td><span class="k k-change">Change</span></td><td>The seal: SHA-256 of a string only you and the other side know (<code>STK_SALT</code>, never sent to STK) and the id of the one action; a seal points to one finished action, not to its container (<a href="/docs#seal">Docs</a>, <a href="/llms.txt">llms.txt</a>, the first page&rsquo;s <code>curl</code>). <a href="/terms">Terms</a>, <a href="/privacy">Privacy</a> and the <a href="/dpa">DPA</a>: nothing can be read back from a seal without that string. The first page opens with AI meter.; its example ledger is taken off. The API&rsquo;s answers are unchanged.</td></tr>
@@ -109,6 +110,7 @@
 </div>
 <div class="top">
 <div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>API</h2><ul><li><a href="https://api.stk-evidence.com/v1/count">api.stk-evidence.com/v1/count</a></li><li><a href="/keys.json">keys.json</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
 <div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
