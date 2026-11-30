@@ -17,7 +17,7 @@ jobs:
         run: |
           for i in 1 2 3; do
             code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
-              -d '{"unit":"watch","seal":"0000000000000000000000000000000000000000000000000000000000000000","recorded_ms":0}' \
+              -d '{"seal":"0000000000000000000000000000000000000000000000000000000000000000"}' \
               https://api.stk-evidence.com/v1/count || echo 000)
             site=$(curl -s -m 20 -o /dev/null -w '%{http_code}' https://stk-evidence.com/ || echo 000)
             echo "try $i at $(date -u +%FT%TZ): api $code; site $site"
