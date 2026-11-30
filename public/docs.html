@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Docs · STK</title>
-<meta name="description" content="One line where your AI finishes an action: stk.count(). The calls of STK&#x27;s API, in full.">
+<meta name="description" content="One call where your AI finishes an action: POST /v1/count. The calls of STK&#x27;s API, in full.">
 <link rel="canonical" href="https://stk-evidence.com/docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/docs">
 <meta property="og:title" content="Docs · STK">
-<meta property="og:description" content="One line where your AI finishes an action: stk.count(). The calls of STK&#x27;s API, in full.">
+<meta property="og:description" content="One call where your AI finishes an action: POST /v1/count. The calls of STK&#x27;s API, in full.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Docs · STK">
-<meta name="twitter:description" content="One line where your AI finishes an action: stk.count(). The calls of STK&#x27;s API, in full.">
+<meta name="twitter:description" content="One call where your AI finishes an action: POST /v1/count. The calls of STK&#x27;s API, in full.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -41,21 +41,18 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <h1 id="top">One call per action</h1>
 <p>Counted outside the company that ran it.</p>
 <ol class="steps">
-  <li>Get your key, once (<a href="#get-keys">below</a>), and set it as <code>STK_KEY</code>.</li>
-  <li>Install: <code>pip install https://stk-evidence.com/stk-count.tar.gz</code>, or <code>npm install https://stk-evidence.com/stk-count.tgz</code>. One file, no dependency.</li>
-  <li>Where your AI has finished an action, one line:</li>
+  <li>Get your key, once (<a href="#get-keys">below</a>).</li>
+  <li>Where your AI has finished an action, one call: <a href="#count"><code>POST /v1/count</code></a>.</li>
 </ol>
-<pre class="code" id="one-line">import stk
-stk.count()</pre>
-<pre class="code" id="one-line-node">import stk from "stk-count";
-await stk.count();</pre>
 <p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
-<p><code>stk.count()</code> takes no argument and never stops your code: if STK does not answer, it sends the same seal again a few times, and STK counts it once. <a href="#count">What it sends</a>.</p>
 
 <h2 id="count"><code>POST /v1/count</code></h2>
-<p>What <code>stk.count()</code> does, for those who want to see it. Base: <code>https://api.stk-evidence.com</code>. Your key in the header <code>X-STK-Key</code>. The body is empty, <code>{}</code>, or <code>{"seal": "&lt;64 hex&gt;"}</code>, and nothing else (anything else: 422). With no seal, STK makes one. Send one to tie the count to your own record; sent again, it is not counted twice.</p>
-<pre class="code">curl -s https://api.stk-evidence.com/v1/count \
-  -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" -d '{}'</pre>
+<p>Base: <code>https://api.stk-evidence.com</code>. Your key in the header <code>X-STK-Key</code>. The body is <code>{"seal": "&lt;64 hex&gt;"}</code>, or empty, and nothing else (anything else: 422). With no seal, STK makes one. Send one to tie the count to your own record; sent again, it is not counted twice.</p>
+<pre class="code">curl https://api.stk-evidence.com/v1/count \
+  -H "X-STK-Key: $STK_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"seal":"'$(openssl rand -hex 32)'"}'</pre>
+<p>Your code does what it does whatever STK answers. With no answer, 500 or 503, send the same seal again later.</p>
 
 <h2 id="not-done">What STK does not do</h2>
 <p>STK does not watch your AI. We count what you send, when you send it, and sign it.</p>
@@ -105,11 +102,16 @@ print("STK's")</pre>
 </ul>
 
 <h2 id="lambda">From AWS Lambda (Amazon Connect)</h2>
-<p>In the flow, after the step where your bot has finished the action, add the AWS Lambda function block (Integrate), Execution mode <strong>Synchronous</strong>, pointing to a Lambda with <code>stk-count</code> in its package and <code>STK_KEY</code> in its environment variables. After it, the flow goes on as it does today, on every branch. Amazon Connect waits at most 8 seconds for a synchronous Lambda; set the Lambda&rsquo;s own timeout below it.</p>
-<pre class="code">import stk
+<p>In the flow, after the step where your bot has finished the action, add the AWS Lambda function block (Integrate), Execution mode <strong>Synchronous</strong>, pointing to a Lambda with <code>STK_KEY</code> in its environment variables. After it, the flow goes on as it does today, on every branch.</p>
+<pre class="code">import os, urllib.request
 
 def lambda_handler(event, context):
-    stk.count()
+    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", b"{}",
+                                 {"X-STK-Key": os.environ["STK_KEY"], "Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(req, timeout=5)
+    except Exception:
+        pass
     return {}</pre>
 
 <h2 id="limits">Known limits</h2>

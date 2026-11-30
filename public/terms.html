@@ -38,7 +38,7 @@
 <p>Taking an STK key means you accept these terms and the <a href="/dpa">Data Processing Agreement</a>. If you take a key for an organisation, you confirm you may bind it.</p>
 
 <h2>3. The service</h2>
-<p>An API at <code>api.stk-evidence.com</code>. When your AI has finished an action, your code calls STK once (<code>stk.count()</code>), and STK counts it and signs it (section 5). STK does not decide or judge anything: it counts what your code sends. Your records stay with you.</p>
+<p>An API at <code>api.stk-evidence.com</code>. When your AI has finished an action, your code calls STK once (<code>POST /v1/count</code>), and STK counts it and signs it (section 5). STK does not decide or judge anything: it counts what your code sends. Your records stay with you.</p>
 <p>What STK receives. In a count (<code>POST /v1/count</code>): a seal, or none (then STK makes one), and nothing else. A seal of yours is 64 hex characters you choose, such as SHA-256 of random bytes and your own record, from which nothing can be read back. For keys: an email address. With a call: its key in a header, if it has one, and the address of the connection, which STK uses for rate limits. A count with any other field is refused.</p>
 <p>What STK does not receive: the conversation, any name of your customer, the content of the case, or any value or amount. What STK keeps, and for how long: section 11.</p>
 <p>The API and the service are under these Terms.</p>

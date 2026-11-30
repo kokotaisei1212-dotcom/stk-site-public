@@ -1,32 +1,12 @@
-STK(1)
+STK counts one finished AI action and signs it.
 
-NAME
-    count — count one finished action, signed
+  POST https://api.stk-evidence.com/v1/count
+  X-STK-Key: <key>
+  {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
 
-KEY
-    X-STK-Key: <key>
-    No key: POST /v1/keys with {} returns a Stripe page.
-    Register a US bank account once. The key is shown once.
+  No key: POST /v1/keys {} returns a Stripe page.
+          Register a US bank account once. The key is shown once.
 
-EXAMPLE
-    curl https://api.stk-evidence.com/v1/count \
-      -H "X-STK-Key: $STK_KEY" \
-      -H "Content-Type: application/json" \
-      -d '{"seal":"'$(openssl rand -hex 32)'"}'
-
-OUTPUT
-    stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
-    Look at the first answer only: a line means counted; 401 means a wrong key.
-
-CHECK
-    Cut at the last dot. Left is signed, right is the signature.
-    Ed25519. Keys at https://stk-evidence.com/keys/<kid>.json
-
-ERRORS
-    401 no key   405 wrong method   413 too big   422 bad body
-
-PRICE
-    $0.30 an action. One debit a month.
-
-TERMS
-    https://stk-evidence.com/terms
+  $0.30 an action. One debit a month.
+  Check: cut at the last dot. Keys at /keys/<kid>.json
+  Terms: https://stk-evidence.com/terms
