@@ -44,17 +44,17 @@
 <h2 id="not-billed">Not billed</h2>
 <ul>
   <li>An action your code does not send to STK.</li>
-  <li>A seal STK did not sign: a debit refused for good, no bank account registered, no published key.</li>
+  <li>A seal STK did not sign: a debit refused for good, two months in a row refused for want of money, no bank account registered, no published key.</li>
   <li>On a day (UTC) STK's server started again (a deploy, or after it stopped): the actions of the smaller of the two counts, before and after the start. The day is billed as the larger of the two counts, never their sum. Each count is written to Stripe every 2 minutes; what was not written when the server stopped is not billed.</li>
   <li>A day whose signing key STK made invalid, for every company. Not yet on an invoice: taken off. Already on one: a credit note from Stripe (an open invoice owes less; a paid one is refunded, or credited to the next invoice when it cannot be).</li>
 </ul>
 
 <h2 id="unpaid">If a debit is refused</h2>
 <ol>
-  <li>A debit counts as paid for signing from when it begins, before your bank answers.</li>
+  <li>A debit counts as paid for signing from when it begins, before your bank answers, except the one debit after two months in a row refused for want of money (below).</li>
   <li>Refused for want of money, or for any reason not in the next line: STK debits it again 3 days later, at most 3 times in all. STK signs as usual throughout. The third refused: STK does not try again, and that month is not owed.</li>
   <li>Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): from then STK signs nothing for your account, answers every count with 402 (<a href="/docs#errors">Docs</a>), and nothing is billed. The month's email says so.</li>
-  <li>Refused for want of money all 3 times, two months billed in a row: from then STK signs nothing for your account and answers every count with 402, until the later of the two months is debited once and goes through. STK does not debit that month again by itself. When you register another bank account (by email, izatai12@icloud.com), STK debits that month from it once. If it goes through, STK signs again from your next call. If it is refused, STK goes on signing nothing. A debit begun is not enough, and a later month paid is not enough.</li>
+  <li>Refused for want of money all 3 times, two months billed in a row: from then STK signs nothing for your account and answers every count with 402, until the later of the two months is debited once and goes through. STK does not debit that month again by itself. When you register another bank account (by email, izatai12@icloud.com), STK debits that month from it once. If it goes through, STK signs again from your next call after it reads that (it reads the debits every hour). If it is refused, STK goes on signing nothing. A debit begun is not enough, and a later month paid is not enough.</li>
   <li>To sign again after a refusal for good: email izatai12@icloud.com to register another bank account. STK debits it at once and signs again from your next call.</li>
   <li>What STK signed while a debit was under way is billed as any day. If it is never paid, STK loses it.</li>
 </ol>
@@ -78,13 +78,13 @@
 </ul>
 
 <p><strong>Counting.</strong> Every billed day is its own entry on the month's invoice at Stripe, with that day's count of seals, signed by STK; the month's email gives each day's counts. STK holds no billing ledger of its own; once an invoice is issued, its lines are fixed, and a correction can only be a credit note.</p>
-<p><strong>Why monthly.</strong> One debit a month, one email a month. There is no term and no notice period: leaving is one email (<a href="/docs#stop">how</a>).</p>
+<p><strong>Why monthly.</strong> One bill a month, debited on the 1st, and one email a month. There is no term and no notice period: leaving is one email (<a href="/docs#stop">how</a>).</p>
 
 <p id="priced"><strong>The price is for a receipt.</strong> What is priced is the receipt: STK's signature, as a third party, that one action of your company was counted, at a time.</p>
 
 <h2 id="holds">What STK holds</h2>
 <ul>
-  <li>One right only: if a debit is refused for good, STK stops signing. It is a condition in the <a href="/terms">Terms</a>. There is no other remedy and no interest.</li>
+  <li>One right only: STK stops signing, if a debit is refused for good, or if the debits of two months in a row are refused for want of money. It is a condition in the <a href="/terms">Terms</a>. There is no other remedy and no interest.</li>
 </ul>
 
 <h2 id="currency">Currency and tax</h2>
