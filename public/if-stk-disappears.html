@@ -31,7 +31,7 @@
 <p class="lead">With a copy of the keys, every receipt you hold can be checked by anyone, with nothing of STK running.</p>
 
 <h2 id="receipts">Your receipts are signed</h2>
-<p>Each answer of <code>POST /v1/count</code> is a receipt and STK's Ed25519 signature of it. You keep both, beside your row and its 32 random bytes. STK keeps no copy of them.</p>
+<p>Each answer of <code>POST /v1/count</code> is a receipt, one line, with STK's Ed25519 signature at its end. You keep it beside your row and its 32 random bytes. STK keeps no copy of it.</p>
 
 <h2 id="keys">The public keys are published, and copied</h2>
 <ul>
@@ -40,8 +40,8 @@
 </ul>
 <p>Keep a copy of keys.json, or of each receipt's key file, with your receipts: then you need none of these. The check on Docs reads such a copy (<code>STK_KEYS</code>).</p>
 
-<h2 id="check">The check is thirty lines</h2>
-<p>Thirty lines of Python on <a href="/docs#check">Docs</a> check a receipt: the key of its <code>kid</code>, the signature, and, with your row and its 32 bytes, the seal. They need Python and the <code>cryptography</code> package, a copy of the keys, and nothing of STK. Copy them now; they are in the copies above too.</p>
+<h2 id="check">The check is a few lines</h2>
+<p>A few lines of Python, Node or a shell on <a href="/docs#check">Docs</a> check a receipt: cut it at its last dot, and check the signature with the key of its <code>kid</code>; with your row and its 32 bytes, the seal too. They need a copy of the keys and nothing of STK. Copy them now; they are in the copies above too.</p>
 
 <h2 id="money">What you paid is on your side</h2>
 <p>Each month's amount is debited from your bank account (ACH): each debit is on your bank statement, and STK sends one email a month with the amount. Your own rows and receipts are the count behind it.</p>

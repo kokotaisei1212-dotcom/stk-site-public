@@ -28,40 +28,37 @@
 <div class="doc">
 <div class="eyebrow">The ledger</div>
 <h1>The ledger</h1>
-<p class="lead">Each action your AI finished is one line your code keeps: your row, the 32 random bytes that sealed it, and STK's receipt with its signature. STK keeps no line of an action: only the day's counts.</p>
+<p class="lead">Each action your AI finished is one line your code keeps: your row, the 32 random bytes that sealed it, and STK's receipt, one line. STK keeps no line of an action: only the day's counts.</p>
 
 <h2 id="row">What a receipt holds</h2>
-<p>The receipt of <code>POST /v1/count</code>, in the order STK signs its values:</p>
+<p>The receipt of <code>POST /v1/count</code> is one line: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. Only what STK knows: it signs nothing it cannot check.</p>
 <div class="table"><table>
-<thead><tr><th>Field</th><th></th></tr></thead>
+<thead><tr><th>Value</th><th></th></tr></thead>
 <tbody>
 <tr><td><code>seal</code></td><td>SHA-256 of the 32 random bytes followed by your row: 64 hex.</td></tr>
 <tr><td><code>time_ms</code></td><td>When STK signed it, in milliseconds since 1970 (UTC).</td></tr>
-<tr><td><code>recorded_ms</code></td><td>When your code recorded the action, in milliseconds since 1970 (UTC), as your code sent it: your own claim, not STK's, taken as written. STK does not check it against its clock.</td></tr>
-<tr><td><code>unit</code></td><td>The name of what your company counts, as your code sent it (<code>refund_decision</code>).</td></tr>
 <tr><td><code>account</code></td><td>Your account's id at STK.</td></tr>
-<tr><td><code>kid</code></td><td>The key that signed it: one of the keys made for its day (UTC), two a day, 200 days ahead; a server that starts again signs with the same keys.</td></tr>
-<tr><td><code>keys</code></td><td>Where anyone checks it: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, the public key of its <code>kid</code>. Signed with the rest, so the receipt says where it is checked wherever it goes. A receipt from before 2026-11-30 has no <code>keys</code> and is signed over the six above.</td></tr>
+<tr><td><code>kid</code></td><td>The key that signed it: one of the keys made for its day (UTC), two a day, 200 days ahead; a server that starts again signs with the same keys. Its public key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>.</td></tr>
 </tbody>
 </table></div>
-<p>The signature, <code>sig</code>, is Ed25519 over <code>seal|time_ms|recorded_ms|unit|account|kid|keys</code>: the values above joined by <code>|</code>, as UTF-8, in base64. A receipt from before 2026-11-30 has no <code>keys</code>, and is over <code>["stk-count", its six values]</code> as JSON with no spaces.</p>
+<p>The signature, <code>sig</code>, is Ed25519 over the line before its last dot, as it is, in base64. No value holds a dot.</p>
 
 <h2 id="lines">The lines your code keeps</h2>
-<p>Your own code keeps, for each action STK counted and signed, three things together: the row (as the text that was sealed), the 32 random bytes that sealed it, and STK's <code>receipt</code> and <code>sig</code> as STK returned them. STK ships no file for this; how and where they are kept is your code's.</p>
+<p>Your own code keeps, for each action STK counted and signed, three things together: the row (as the text that was sealed), the 32 random bytes that sealed it, and STK's receipt, the line STK returned. STK ships no file for this; how and where they are kept is your code's.</p>
 
 <h2 id="check">How to check a row</h2>
 <p><strong>Your rows are only on your side. STK holds not one of them. If you lose one, that action can no longer be checked afterwards.</strong></p>
-<p>The Python snippet on Docs (<a href="/docs#check">checking a receipt</a>) checks each row alone, two things, no secret needed:</p>
+<p>The check on Docs (<a href="/docs#check">checking a receipt</a>) checks each row alone, two things, no secret needed:</p>
 <ol>
-<li><strong>The seal.</strong> SHA-256 of the random bytes and the row is the seal in the receipt. A row changed after it was sealed does not match.</li>
-<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code> (or <a href="/keys.json">keys.json</a>, all of them), checks STK's Ed25519 signature over the receipt's values in the order above.</li>
+<li><strong>The seal.</strong> SHA-256 of the random bytes and the row is the seal in the receipt, its second value. A row changed after it was sealed does not match.</li>
+<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code> (or <a href="/keys.json">keys.json</a>, all of them), checks STK's Ed25519 signature over the line before its last dot.</li>
 </ol>
 <p>A key signs for one day only; its private half stays in Stripe, encrypted, and STK signs with it only on its day. Its public key is published, and STK does not remove it.</p>
 
 <h2 id="proves">What a receipt proves, and what it does not</h2>
 <p><strong>Shows:</strong></p>
 <ul>
-<li>STK signed this seal, at this time, for this unit and this account, with this key, and counted it.</li>
+<li>STK signed this seal, at this time, for this account, with this key, and counted it.</li>
 <li>With the row and its random bytes, that the row has not changed since it was signed.</li>
 </ul>
 <p><strong>Does not prove:</strong></p>
@@ -69,32 +66,31 @@
 <li>That every action was sent. A company can choose not to call STK.</li>
 <li>That the row is a true record of the action, or that the action happened.</li>
 <li>That the action was one an AI should have finished. STK judges nothing.</li>
-<li>When the action happened. The receipt proves only when STK signed; <code>recorded_ms</code> is the company's own claim.</li>
+<li>When the action happened. The receipt proves only when STK signed.</li>
 <li>That STK's handling of its signing keys has been audited. It has not.</li>
 <li>That the company meets any of its legal duties. Each company remains responsible for its own.</li>
 </ul>
-<p>STK signed at this time. The time your code recorded the action is the company's own claim, taken as written. The receipt shows both.</p>
 
 <h2 id="receipt">A receipt and its signature only</h2>
-<p>With a receipt and its signature, <code>{"receipt": {...}, "sig": "..."}</code> as STK returned them, and no row and no random bytes, anyone can check whether STK signed it, with the snippet on Docs (<a href="/docs#check">checking a receipt</a>) and a copy of STK's public keys (<a href="/keys.json">/keys.json</a>). It tells one thing: that STK signed this seal, at this time, for this unit and this account. It cannot tell what else the row held.</p>
+<p>With the receipt alone, the line as STK returned it, and no row and no random bytes, anyone can check whether STK signed it, with the check on Docs (<a href="/docs#check">checking a receipt</a>) and a copy of STK's public keys (<a href="/keys.json">/keys.json</a>). It tells one thing: that STK signed this seal, at this time, for this account. It cannot tell what else the row held.</p>
 
 <h2 id="for-a-person">What a company can give a person, for the whole check</h2>
-<p>A company can give a person affected by an act of its AI these four things, in one line of JSON:</p>
+<p>A company can give a person affected by an act of its AI these three things, in one line of JSON:</p>
 <pre class="code">{"row": "&lt;the row, as the text that was sealed&gt;", "nonce": "&lt;the 32 random bytes, 64 hex&gt;",
- "receipt": {...}, "sig": "&lt;base64&gt;"}</pre>
-<p>With STK's public key of that day, from <a href="/keys.json">/keys.json</a>, the snippet on Docs (<a href="/docs#check">checking a receipt</a>) needs nothing else. A person given these can check, asking neither the company nor STK, that STK counted that row's action at that time (<a href="#proves">what a receipt proves, and what it does not</a>). How the company gives them is the company's choice; STK asks for nothing.</p>
+ "receipt": "stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;"}</pre>
+<p>With STK's public key of that day, from <a href="/keys.json">/keys.json</a>, the check on Docs (<a href="/docs#check">checking a receipt</a>) needs nothing else. A person given these can check, asking neither the company nor STK, that STK counted that row's action at that time (<a href="#proves">what a receipt proves, and what it does not</a>). How the company gives them is the company's choice; STK asks for nothing.</p>
 
 <h2 id="later">Seven years later</h2>
 <p>The same two checks, the same way. Keep a copy of <a href="/keys.json">/keys.json</a> with your rows.</p>
 
 <h2 id="gone">If STK is gone</h2>
-<p>With your rows, their random bytes, the receipts and a copy of <a href="/keys.json">/keys.json</a>, the snippet on Docs (<a href="/docs#check">checking a receipt</a>) checks each row with nothing of STK running.</p>
+<p>With your rows, their random bytes, the receipts and a copy of <a href="/keys.json">/keys.json</a>, the check on Docs (<a href="/docs#check">checking a receipt</a>) checks each row with nothing of STK running.</p>
 
 <h2 id="forged">Where a forgery fails</h2>
 <div class="table"><table>
 <tbody>
 <tr><td>A row changed after it was sealed (another field)</td><td>Check 1: the seal does not match.</td></tr>
-<tr><td>A receipt changed (another time, unit or account)</td><td>Check 2: the signature does not match.</td></tr>
+<tr><td>A receipt changed (another seal, time or account)</td><td>Check 2: the signature does not match.</td></tr>
 <tr><td>A receipt not made by STK</td><td>Check 2: no public key of STK's checks it.</td></tr>
 <tr><td>A day whose signing key STK made invalid</td><td>Check 2: that key is marked invalid.</td></tr>
 </tbody>
@@ -104,13 +100,13 @@
 <p>That line is not a receipt: leave it out of your count, and out of any reply to the invoice.</p>
 
 <h2 id="returned">Where a receipt comes from</h2>
-<p>A receipt is STK's answer to <a href="/docs#count"><code>POST /v1/count</code></a>: <code>receipt</code> and <code>sig</code>, and nothing else. Your code keeps it beside your row and its random bytes.</p>
+<p>A receipt is STK's answer to <a href="/docs#count"><code>POST /v1/count</code></a>: one line, and nothing else. Your code keeps it beside your row and its random bytes.</p>
 
 <h2 id="invoice">A receipt and an invoice</h2>
-<p>A receipt is one action: STK's signature that it counted one seal, at a time, for a unit of your account. It is kept by you, never by STK, and checks without STK. An invoice is a bill: Stripe's, for a month, debited from your bank account, of $0.30 for each seal STK counted for your key, with the exceptions on <a href="/price#not-billed">Price</a>. Each action in the invoice's count is a receipt STK signed.</p>
+<p>A receipt is one action: STK's signature that it counted one seal, at a time, for your account. It is kept by you, never by STK, and checks without STK. An invoice is a bill: Stripe's, for a month, debited from your bank account, of $0.30 for each seal STK counted for your key, with the exceptions on <a href="/price#not-billed">Price</a>. Each action in the invoice's count is a receipt STK signed.</p>
 
 <h2 id="keep">Where your rows are kept</h2>
-<p>Where your own code chooses: a file, a database, the system that holds the row. Keep each action's row, its 32 random bytes, and the receipt with its signature together, for as long as the action may need to be checked.</p>
+<p>Where your own code chooses: a file, a database, the system that holds the row. Keep each action's row, its 32 random bytes, and the receipt together, for as long as the action may need to be checked.</p>
 <p>STK never had it. <a href="/docs#limits">Known limits</a></p>
 
 <h2 id="days">What STK keeps</h2>

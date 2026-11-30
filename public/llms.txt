@@ -2,41 +2,39 @@
 
 > More work, finished by AI. Counted and signed, month by month. $0.30 per finished action.
 
-STK counts each action a company's AI finishes, from outside the company, and returns a receipt signed by STK.
-It judges nothing and sees nothing but what is sent. Two calls are all of its API: POST /v1/count and POST /v1/keys.
+STK counts each action a company's AI finishes, from outside the company, and answers one line signed by STK.
+It judges nothing and sees nothing but the seal it is sent. Two calls are all of its API: POST /v1/count and POST /v1/keys.
 
 ## Count an action: POST https://api.stk-evidence.com/v1/count
 
 - Call it once, right after your code has finished the action. Headers: X-STK-Key: <your key>; Content-Type: application/json.
-- Body: exactly these three fields, nothing else (any other field, or one missing: 422):
-  - unit: the name of what your company counts, e.g. "refund_decision": lowercase letters, digits, _ and ., at most 64, starting with a letter.
-  - seal: SHA-256 (64 lowercase hex characters) of 32 random bytes followed by your row, the record of the action in your own system. The row and the 32 bytes stay with you; STK never receives them.
-  - recorded_ms: an integer, when your code recorded the action, in ms since 1970 (UTC).
-- 200: exactly {"receipt": {"seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"}, "sig"}, the receipt's fields in this order. keys is where anyone checks it: https://stk-evidence.com/keys/<kid>.json. sig: Ed25519, base64, over the UTF-8 string seal|time_ms|recorded_ms|unit|account|kid|keys (the seven values joined by |; a receipt from before 2026-11-30 has no keys, and is over the JSON ["stk-count", its six values] with no spaces). Keep the answer beside the row and its 32 bytes.
-- Billed: $0.30 for each seal counted; the same seal again the same day (UTC) is counted once. Test key: X-STK-Key: stk_test_check_only answers a receipt (account test, kid test) to try the check on; nothing it signs is counted or billed.
+- Body: exactly {"seal": "<64 lowercase hex>"}, nothing else (anything else: 422). The seal: SHA-256 of 32 random bytes followed by your row, the record of the action in your own system. The row and the 32 bytes stay with you.
+- 200, text/plain, one line: stk1.<seal>.<time_ms>.<account>.<kid>.<sig>. time_ms: when STK signed (ms since 1970, UTC); account: yours at STK; kid: the key. sig: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. Keep the line beside the row and its 32 bytes.
+- Billed: $0.30 for each seal counted. The same seal again within 48 hours (that day or the next, UTC) is not counted again: the same line comes back.
+- Test key: X-STK-Key: stk_test_check_only answers a line of account test and kid test; nothing it signs is counted or billed.
 - Errors are {"error": <number>, "message": "<one sentence>"}:
   - 401: no key, or not one of STK's keys. The message gives the way to a key: POST /v1/keys (below).
   - 402: nothing is signed for the account (a debit refused, or no bank account registered); the message says which.
-  - 422: the body is not exactly the three fields. 413: a body over 16,384 bytes.
+  - 422: the body is not exactly the seal. 413: a body over 16,384 bytes.
   - 429: too many calls with a key that is not STK's. A key of STK's has no rate limit.
-  - 503 (Retry-After: 60) or 500, or no answer: send the same seal again later, the same day (UTC). Do not send it again after 401, 402, 413 or 422.
+  - 503 (Retry-After: 60) or 500, or no answer: send the same seal again later; within 48 hours it is counted once. Do not send it again after 401, 402, 413 or 422.
 - Your code does what it does whatever STK answers: STK being down or slow must never stop your AI.
 
 Python (from Docs; Node and AWS Lambda are there too):
 
 ```python
-import hashlib, json, os, secrets, time, urllib.request
+import hashlib, json, os, secrets, urllib.request
 
-def count(unit, row):
+def count(row):
     data = json.dumps(row, sort_keys=True).encode()              # the row, exactly as sealed
     nonce = secrets.token_bytes(32)
-    body = {"unit": unit, "seal": hashlib.sha256(nonce + data).hexdigest(), "recorded_ms": int(time.time() * 1000)}
-    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", json.dumps(body).encode(),
+    seal = hashlib.sha256(nonce + data).hexdigest()
+    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", json.dumps({"seal": seal}).encode(),
                                  {"X-STK-Key": os.environ["STK_KEY"], "Content-Type": "application/json"})
     try:
-        answer = json.load(urllib.request.urlopen(req, timeout=5))
-    except Exception as e:                                       # no answer, 500 or 503: the same seal again later, the same day (UTC); 401, 402, 413, 422: not again
-        answer = {"not_answered": str(e), "body": body}
+        answer = urllib.request.urlopen(req, timeout=5).read().decode().strip()   # the receipt: one line
+    except Exception as e:                                       # no answer, 500 or 503: the same seal again later (48 hours: counted once)
+        answer = "not answered: " + str(e)
     return {"row": data.decode(), "nonce": nonce.hex(), "answer": answer}   # keep this line in your own store
 ```
 
@@ -47,8 +45,11 @@ def count(unit, row):
 
 ## Check a receipt
 
-- A receipt is a count of STK's only if its kid is in https://stk-evidence.com/keys.json and that key's invalid is null. Otherwise it is not, even when its signature checks: the test key (kid test) signs, and a receipt names its own keys. The key alone: https://stk-evidence.com/keys/<kid>.json.
-- Check: the Ed25519 signature over seal|time_ms|recorded_ms|unit|account|kid|keys with that key; with the row and its 32 bytes, SHA-256 equals seal. Code: https://stk-evidence.com/docs#check
+- Cut the line at its last dot; check the Ed25519 signature over what is before it with the public key of its kid (the last value before the signature): https://stk-evidence.com/keys/<kid>.json.
+- real: the signature checks and its kid is in https://stk-evidence.com/keys.json (and that key's invalid is null): an action STK counted.
+- test: the signature checks and its kid is test (key: https://stk-evidence.com/keys/test.json): the form is STK's, but it is not a counted action.
+- fake: anything else.
+- Code in Python, Node and a shell: https://stk-evidence.com/docs#check. With the row and its 32 bytes, SHA-256 of the bytes followed by the row is the seal, the line's second value.
 
 ## More
 

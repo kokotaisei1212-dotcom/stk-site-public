@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Docs · STK</title>
-<meta name="description" content="One call for each action your AI finishes: POST /v1/count, with the unit, a seal and the time; STK signs a receipt for each. The calls of STK&#x27;s API, in full.">
+<meta name="description" content="One call for each action your AI finishes: POST /v1/count, with its seal; STK answers one signed line for each. The calls of STK&#x27;s API, in full.">
 <link rel="canonical" href="https://stk-evidence.com/docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/docs">
 <meta property="og:title" content="Docs · STK">
-<meta property="og:description" content="One call for each action your AI finishes: POST /v1/count, with the unit, a seal and the time; STK signs a receipt for each. The calls of STK&#x27;s API, in full.">
+<meta property="og:description" content="One call for each action your AI finishes: POST /v1/count, with its seal; STK answers one signed line for each. The calls of STK&#x27;s API, in full.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Docs · STK">
-<meta name="twitter:description" content="One call for each action your AI finishes: POST /v1/count, with the unit, a seal and the time; STK signs a receipt for each. The calls of STK&#x27;s API, in full.">
+<meta name="twitter:description" content="One call for each action your AI finishes: POST /v1/count, with its seal; STK answers one signed line for each. The calls of STK&#x27;s API, in full.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -42,15 +42,15 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <p>Counted outside the company that ran it.</p>
 <ol class="steps">
   <li>Get your key: <code>POST /v1/keys</code> with <code>{}</code> (<a href="#get-keys">below</a>) returns <code>bank_url</code>, Stripe's page. It takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash. A count with no key answers 401 with the same way.</li>
-  <li>Where your AI has finished an action, your code makes one call: <a href="#count"><code>POST /v1/count</code></a>, with the name of what your company counts, the seal of your row and the time your code recorded it.</li>
-  <li>Keep STK's answer beside your row: the receipt and its signature. Anyone can <a href="#check">check it</a> with STK's public keys.</li>
+  <li>Where your AI has finished an action, your code makes one call: <a href="#count"><code>POST /v1/count</code></a>, with the seal of your row.</li>
+  <li>Keep STK's answer beside your row: one line, the receipt. Anyone can <a href="#check">check it</a> with STK's public keys.</li>
 </ol>
 
 <h2 id="count"><code>POST /v1/count</code></h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. Your key in the header <code>X-STK-Key</code>. The body is exactly three fields, and nothing else (anything else: 422):</p>
+<p>Base: <code>https://api.stk-evidence.com</code>. Your key in the header <code>X-STK-Key</code>. The body is exactly one field, the seal, and nothing else (anything else: 422):</p>
 <pre class="code">curl -s https://api.stk-evidence.com/v1/count \
   -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" \
-  -d '{"unit": "refund_decision", "seal": "&lt;64 hex characters&gt;", "recorded_ms": 1795926544000}'</pre>
+  -d '{"seal": "&lt;64 hex characters&gt;"}'</pre>
 
 <h2 id="not-done">What STK does not do</h2>
 <p>STK does not watch your AI. We count what you send, when you send it, and sign it.</p>
@@ -62,31 +62,19 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 
 <h2 id="receive">What STK receives</h2>
 <ul>
-<li><code>unit</code>: the name of what your company counts; lowercase letters, digits, <code>_</code> and <code>.</code>, at most 64, starting with a letter.</li>
-<li><code>seal</code>: SHA-256 of 32 random bytes followed by your row, the record of the action in your own system. The 32 bytes and the row stay with you; STK never receives them.</li>
-<li><code>recorded_ms</code>: when your code recorded the action, ms since 1970 UTC: your own claim, taken as written.</li>
+<li><code>seal</code>: SHA-256 of 32 random bytes followed by your row, the record of the action in your own system, in hex. The 32 bytes and the row stay with you; STK never receives them.</li>
 <li>Your key, in the header.</li>
 </ul>
-<p>Nothing of the conversation, the customer, the row or the 32 bytes. The seals of the day are held in memory, to count each once.</p>
+<p>Nothing else: nothing of the conversation, the customer, the row or the 32 bytes, and no name or time of yours. STK signs nothing it cannot check. The seals of today and yesterday (UTC) are held in memory, to count each once.</p>
 
 <h2 id="returns">What STK returns</h2>
-<p>200, exactly two fields: the receipt and its signature.</p>
-<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"}</code>, in this order. <code>keys</code> is where anyone checks it: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, signed with the rest (a receipt from before 2026-11-30 has no <code>keys</code>, and is signed over the six). <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, in <a href="/keys.json">https://stk-evidence.com/keys.json</a>. <code>sig</code>: Ed25519, base64, over <code>seal|time_ms|recorded_ms|unit|account|kid|keys</code>: the seven values joined by <code>|</code>, as UTF-8 (a receipt from before 2026-11-30: over <code>["stk-count", its six values]</code> as JSON with no spaces).</p>
+<p>200, one line, <code>text/plain</code>: the receipt.</p>
+<pre class="code">stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
+<p><code>seal</code>: yours, as sent. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again within 48 hours (today or yesterday, UTC) gets the same line back and is not counted again.</p>
 <p>A 200, whole:</p>
-<pre class="code" id="answer">{
-  "receipt": {
-    "seal": "9fbc32725c73128962069231b7c7aab0e69de6eb0fc4131fe2adf31b5a5706e7",
-    "time_ms": 1796011953568,
-    "recorded_ms": 1796011950000,
-    "unit": "task_finished",
-    "account": "test",
-    "kid": "test",
-    "keys": "https://stk-evidence.com/keys/test.json"
-  },
-  "sig": "Hvy8kz09Nla5+SzkZ3FGidP7gaMHa6+xyIeB4b3Ncha4SK4VlrBfRCEKMspok4ztvXoF28gTO6tjsMVL0d5uCg=="
-}</pre>
+<pre class="code" id="answer">stk1.9fbc32725c73128962069231b7c7aab0e69de6eb0fc4131fe2adf31b5a5706e7.1796015301419.test.test.hdMe9+DZmv7MR4OvE9Ot16YyeHhvLYQSZIU+B7XXTUnR6uB9tE4f2cbugHO8B5D9yBzLr6zRdWfkDumfoiQ8Dg==</pre>
 <p>Billed: each seal counted for your key, $0.30 (<a href="/price">Price</a>). A call with no key or a wrong key gets 401 and is not billed.</p>
-<p id="test-key">Test key: <code>X-STK-Key: stk_test_check_only</code>. With it, <code>POST /v1/count</code> answers a receipt of account <code>test</code> and kid <code>test</code>, to try the check on, with no bank account. Nothing it signs is counted, billed or kept.</p>
+<p id="test-key">Test key: <code>X-STK-Key: stk_test_check_only</code>. With it, <code>POST /v1/count</code> answers a line of account <code>test</code> and kid <code>test</code>, with no bank account. Nothing it signs is counted, billed or kept. The check says <code>test</code> for the lines it signs.</p>
 
 <h2 id="errors">Errors</h2>
 <p>Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else. Nothing in an error is counted or billed.</p>
@@ -95,107 +83,97 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <tr><td>402</td><td><code>POST /v1/count</code>: STK signs nothing for your account. Your bank refused a debit for good, or refused the debits of two months in a row for want of money, or no bank account is registered. The message says which; how to sign again: <a href="/price#unpaid">If a debit is refused</a>.</td></tr>
 <tr><td>429</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or, for <code>POST /v1/keys</code>, more than 3 bank pages an hour from one address, or 300 from all addresses together.</td></tr>
 <tr><td>409</td><td><code>POST /v1/keys</code>: that bank page is not done, or gave its key already, or its email address has an account already.</td></tr>
-<tr><td>503</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or as many seals today, of all accounts, as STK can count exactly (129,138,682). Send the same seal again later.</td></tr>
+<tr><td>503</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or as many seals today, of all accounts, as STK can count exactly (46,930,325). Send the same seal again later.</td></tr>
 <tr><td>401</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped.</td></tr>
 <tr><td>422</td><td>A field missing, not of its form, or a field the call does not take.</td></tr>
 <tr><td>413</td><td>A body over 16,384 bytes.</td></tr>
-<tr><td>check</td><td><code>not STK's: its kid is not in keys.json</code>, or <code>not a count of STK's: its key is invalid</code> (the test key's): not a count, even when the signature checks.</td></tr>
+<tr><td>check</td><td><code>real</code>, <code>test</code> or <code>fake</code> (<a href="#check">below</a>): only <code>real</code> is an action STK counted.</td></tr>
 <tr><td>500</td><td>A fault in STK. Send the same seal again later.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="check">Check a receipt</h2>
-<p>Thirty lines of Python (<code>pip install cryptography</code>). Save STK's answer as it came, <code>{"receipt", "sig"}</code>; with your row, exactly as sealed, and its 32 bytes in hex, it checks the seal too. It reads the public keys from <a href="/keys.json">https://stk-evidence.com/keys.json</a>, or your copy of it (<code>STK_KEYS</code>): every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them. Each is also on its own at <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>.</p>
-<pre class="code"># Check a receipt of STK (POST /v1/count): python3 check.py receipt.json [row.json nonce_hex]
-# receipt.json: the answer as STK gave it, {"receipt", "sig"}. STK_KEYS: your copy of keys.json; exits 1 unless STK's
-import base64, hashlib, json, os, sys, urllib.request
+<p>Cut the line at its last dot: what is before it is what was signed, what is after it the signature. In Python (<code>pip install cryptography</code>), Node or a shell. Each reads the public keys from <a href="/keys.json">https://stk-evidence.com/keys.json</a>, or your copy of it (<code>STK_KEYS</code>): every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them. Each is also on its own at <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>.</p>
+<pre class="code"># Check a receipt of STK: python3 check.py receipt.txt (pip install cryptography). STK_KEYS: your copy of keys.json
+import base64, json, os, sys, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys")
-def signed(r: dict) -&gt; bytes:   # the seven values joined by "|"; a receipt from before 2026-11-30: six, as JSON
-    if list(r) == list(FIELDS):
-        return "|".join(str(r[f]) for f in FIELDS).encode()
-    return json.dumps(["stk-count"] + [r[f] for f in FIELDS[:6]], ensure_ascii=False, separators=(",", ":")).encode()
-def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | None = None) -&gt; str:
-    r, k = answer["receipt"], keys.get(answer["receipt"].get("kid"))   # only a kid in keys.json is STK's
-    if list(r) not in (list(FIELDS), list(FIELDS[:6])):
-        return "not a receipt of POST /v1/count"
-    if k is None:
-        return "not STK's: its kid is not in keys.json"
-    try:
-        Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(answer["sig"]), signed(r))
-    except Exception:
-        return "not STK's: the signature does not match the receipt"
-    if row is not None and hashlib.sha256(nonce + row).hexdigest() != r["seal"]:
-        return "STK's, but not of this row: the seal does not match"
-    return "STK's" if not k["invalid"] else "not a count of STK's: its key is invalid: " + (k["invalid_note"] or "")
-
-if __name__ == "__main__":
-    answer = json.load(open(sys.argv[1]))
-    src = os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys.json"
-    keys = {k["kid"]: k for k in json.load(open(src) if os.path.exists(src) else urllib.request.urlopen(src))["keys"]}
-    row = open(sys.argv[2], "rb").read() if len(sys.argv) &gt; 3 else None
-    out = check(answer, keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None)
-    print(out); sys.exit(out != "STK's")</pre>
-<pre class="code" id="check-node">// Check a receipt of STK (Node 18 or later): node check.mjs receipt.json. STK_KEYS: your copy of keys.json
+get = lambda u: json.load(open(u) if os.path.exists(u) else urllib.request.urlopen(u))
+line = open(sys.argv[1]).read().strip(); body, sig = line.rsplit(".", 1); kid = body.split(".")[-1]   # cut at the last dot
+keys = {k["kid"]: k for k in get(os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys.json")["keys"]}
+k = keys.get(kid) or (get("https://stk-evidence.com/keys/test.json") if kid == "test" else None)
+try:
+    assert body.startswith("stk1.") and body.count(".") == 4
+    Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(sig), body.encode())
+except Exception:
+    sys.exit(print("fake: not signed by STK") or 1)
+if kid == "test":
+    sys.exit(print("test: the form is STK's, but this is not a counted action") or 0)
+if k["invalid"]:
+    sys.exit(print("fake: its key was made invalid: " + (k["invalid_note"] or "")) or 1)
+print("real: STK counted this action")</pre>
+<pre class="code" id="check-node">// Check a receipt of STK (Node 18 or later): node check.mjs receipt.txt. STK_KEYS: your copy of keys.json
 import { readFileSync } from "node:fs";
 import { createPublicKey, verify } from "node:crypto";
-const FIELDS = ["seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"];
-const answer = JSON.parse(readFileSync(process.argv[2], "utf8")), r = answer.receipt;
-const d = process.env.STK_KEYS ? JSON.parse(readFileSync(process.env.STK_KEYS, "utf8")) : await (await fetch("https://stk-evidence.com/keys.json")).json();
-const k = d.keys.find(x =&gt; x.kid === r.kid);                                  // only a kid in keys.json is STK's
-const signed = Object.keys(r).join() === FIELDS.join() ? FIELDS.map(f =&gt; String(r[f])).join("|")
-  : JSON.stringify(["stk-count", ...FIELDS.slice(0, 6).map(f =&gt; r[f])]);   // a receipt from before 2026-11-30: six, as JSON
-const pub = k &amp;&amp; createPublicKey({ key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(k.public_key, "base64")]), format: "der", type: "spki" });
-const ok = pub &amp;&amp; verify(null, Buffer.from(signed, "utf8"), pub, Buffer.from(answer.sig, "base64"));
-const out = !k ? "not STK's: its kid is not in keys.json" : !ok ? "not STK's: the signature does not match the receipt"
-  : k.invalid ? "not a count of STK's: its key is invalid: " + k.invalid_note : "STK's";
-console.log(out); process.exitCode = out === "STK's" ? 0 : 1;</pre>
-<pre class="code" id="check-shell"># Shell (bash, curl, openssl 3 or later): the receipt's seven values as STK sent them, and its sig. STK_SITE: your copy (file://)
-U=${STK_SITE:-https://stk-evidence.com}
-curl -sf "$U/keys.json" | grep -q "\"kid\": \"$KID\"" || { echo "not STK's: its kid is not in keys.json"; exit 1; }
-curl -sf "$U/keys/$KID.json" &gt; key.json &amp;&amp; grep -q '"invalid": null' key.json || { echo "not a count of STK's: its key is invalid"; exit 1; }
-printf '%s|%s|%s|%s|%s|%s|%s' "$SEAL" "$TIME_MS" "$RECORDED_MS" "$UNIT" "$ACCOUNT" "$KID" "$KEYS" &gt; signed.txt
+const get = async u =&gt; u.startsWith("https://") ? (await fetch(u)).json() : JSON.parse(readFileSync(u, "utf8"));
+const line = readFileSync(process.argv[2], "utf8").trim(), cut = line.lastIndexOf("."), body = line.slice(0, cut), kid = body.split(".").pop();   // cut at the last dot
+const k = (await get(process.env.STK_KEYS || "https://stk-evidence.com/keys.json")).keys.find(x =&gt; x.kid === kid) || (kid === "test" ? await get("https://stk-evidence.com/keys/test.json") : null);
+let ok = false;
+try { ok = /^stk1(\.[^.]+){5}$/.test(line) &amp;&amp; verify(null, Buffer.from(body), createPublicKey({ key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(k.public_key, "base64")]), format: "der", type: "spki" }), Buffer.from(line.slice(cut + 1), "base64")); } catch {}
+const out = !ok ? "fake: not signed by STK" : kid === "test" ? "test: the form is STK's, but this is not a counted action"
+  : k.invalid ? "fake: its key was made invalid: " + k.invalid_note : "real: STK counted this action";
+console.log(out); process.exitCode = out.startsWith("fake") ? 1 : 0;</pre>
+<pre class="code" id="check-shell"># Shell (bash, curl, openssl 3 or later): bash check.sh receipt.txt. STK_SITE: your copy of the site's keys (file://...)
+L=$(cat "$@"); B=${L%.*}; KID=${B##*.}; U=${STK_SITE:-https://stk-evidence.com}   # cut at the last dot
+[[ $L =~ ^stk1(\.[^.]+){5}$ ]] &amp;&amp; curl -sf "$U/keys/$KID.json" &gt; key.json || { echo "fake: not signed by STK"; exit 1; }
 { printf '\060\052\060\005\006\003\053\145\160\003\041\000'; sed -n 's/.*"public_key": "\(.*\)".*/\1/p' key.json | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
-printf %s "$SIG" | base64 -d &gt; sig.bin
-openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in signed.txt -sigfile sig.bin   # Signature Verified Successfully</pre>
-<p>Each prints <code>STK's</code>, or why not. What is signed is the receipt's seven values joined by <code>|</code>, in order: <code>seal|time_ms|recorded_ms|unit|account|kid|keys</code>, as UTF-8. A key made invalid is said so: <code>invalid_note</code> says why.</p>
+printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
+openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 || { echo "fake: not signed by STK"; exit 1; }
+[ "$KID" = test ] &amp;&amp; { echo "test: the form is STK's, but this is not a counted action"; exit 0; }
+curl -sf "$U/keys.json" | grep -q "\"kid\": \"$KID\"" &amp;&amp; grep -q '"invalid": null' key.json || { echo "fake: its kid is not in keys.json, or its key was made invalid"; exit 1; }
+echo "real: STK counted this action"</pre>
+<ul id="outcomes">
+<li><code>real</code> (exit 0): the signature checks and its kid is in keys.json: an action STK counted.</li>
+<li><code>test</code> (exit 0): the signature checks and its kid is <code>test</code>: the form is STK's, but it is not a counted action.</li>
+<li><code>fake</code> (exit 1): anything else: not a receipt of STK's.</li>
+</ul>
+<p>With your row and its 32 bytes, SHA-256 of the bytes followed by the row, in hex, is the line's second value, the seal.</p>
 <ul id="keys-fields">
 <li><code>day</code>: the day (UTC) the key signs for.</li>
 <li><code>algorithm</code>: always <code>Ed25519</code>.</li>
 <li><code>root</code>, <code>root_sig</code>: which of STK's root keys certified the key, and its signature; null, or absent, on every key until STK publishes its root keys.</li>
 <li>A key signs only receipts whose <code>time_ms</code> falls on its <code>day</code> (UTC), never outside it.</li>
-<li>A seal sent again after 00:00 UTC is signed with a key of the new day, and counted and billed again on that day.</li>
+<li>A seal sent again within 48 hours (today or yesterday, UTC), across 00:00 UTC too, is not counted again: STK answers its first line, as it was.</li>
 </ul>
 
 <h2 id="own-code">From your own code</h2>
 <p>Where your code has finished the action (the function that issues the refund, books the appointment or closes the case), right after it. Set <code>STK_KEY</code> in the environment; never write a key into the code. Your code does what it does today whatever STK answers. Keep each line (the row, its 32 bytes, STK's answer) in your own store: STK has no copy.</p>
-<pre class="code">import hashlib, json, os, secrets, time, urllib.request
+<pre class="code">import hashlib, json, os, secrets, urllib.request
 
-def count(unit, row):
+def count(row):
     data = json.dumps(row, sort_keys=True).encode()              # the row, exactly as sealed
     nonce = secrets.token_bytes(32)
-    body = {"unit": unit, "seal": hashlib.sha256(nonce + data).hexdigest(), "recorded_ms": int(time.time() * 1000)}
-    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", json.dumps(body).encode(),
+    seal = hashlib.sha256(nonce + data).hexdigest()
+    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", json.dumps({"seal": seal}).encode(),
                                  {"X-STK-Key": os.environ["STK_KEY"], "Content-Type": "application/json"})
     try:
-        answer = json.load(urllib.request.urlopen(req, timeout=5))
-    except Exception as e:                                       # no answer, 500 or 503: the same seal again later, the same day (UTC); 401, 402, 413, 422: not again
-        answer = {"not_answered": str(e), "body": body}
+        answer = urllib.request.urlopen(req, timeout=5).read().decode().strip()   # the receipt: one line
+    except Exception as e:                                       # no answer, 500 or 503: the same seal again later (48 hours: counted once)
+        answer = "not answered: " + str(e)
     return {"row": data.decode(), "nonce": nonce.hex(), "answer": answer}   # keep this line in your own store</pre>
 <p>Node (18 or later):</p>
 <pre class="code">import { createHash, randomBytes } from "node:crypto";
 
-export async function count(unit, row) {
+export async function count(row) {
   const data = Buffer.from(JSON.stringify(row));                  // the row, exactly as sealed
   const nonce = randomBytes(32);
-  const body = { unit, seal: createHash("sha256").update(Buffer.concat([nonce, data])).digest("hex"), recorded_ms: Date.now() };
+  const seal = createHash("sha256").update(Buffer.concat([nonce, data])).digest("hex");
   let answer;
   try {
     const r = await fetch("https://api.stk-evidence.com/v1/count", { method: "POST", signal: AbortSignal.timeout(5000),
-      headers: { "X-STK-Key": process.env.STK_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    answer = await r.json();
+      headers: { "X-STK-Key": process.env.STK_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ seal }) });
+    answer = (await r.text()).trim();                               // the receipt: one line (an error: its JSON)
   } catch (e) {
-    answer = { not_answered: String(e), body };                       // no answer: the same seal again later, the same day (UTC)
+    answer = "not answered: " + String(e);                          // no answer: the same seal again later (48 hours: counted once)
   }
   return { row: data.toString(), nonce: nonce.toString("hex"), answer };   // keep this line in your own store
 }</pre>
@@ -206,9 +184,9 @@ export async function count(unit, row) {
 
 def lambda_handler(event, context):
     cid = event["Details"]["ContactData"]["ContactId"]
-    line = count("refund_decision", {"contact_id": cid})       # the contact id stays in your row
+    line = count({"contact_id": cid})                         # the contact id stays in your row
     keep(line)                                                # yours: S3, DynamoDB or another store
-    return {"counted": "receipt" in line["answer"]}</pre>
+    return {"counted": line["answer"].startswith("stk1.")}</pre>
 
 <h2 id="limits">Known limits</h2>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
@@ -238,7 +216,7 @@ def lambda_handler(event, context):
 <p><strong>Who pays.</strong> STK.</p>
 
 <h3 id="how-much">How much STK signs</h3>
-<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 129,138,682 in a day; past that, STK signs no new seal that day (503). They are kept in the API's memory only: when the API restarts they are lost, and a seal signed before the restart and sent again the same day is counted again in the count after the restart; the day is billed the larger of the two counts, not their sum, so it is not billed twice.</p>
+<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, STK signs no new seal that day (503). They are kept in the API's memory only: when the API restarts they are lost, and a seal signed before the restart and sent again the same day is counted again in the count after the restart; the day is billed the larger of the two counts, not their sum, so it is not billed twice.</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h2 id="reference">All of STK&rsquo;s API</h2>

@@ -73,7 +73,7 @@ main.wrap{max-width:none;padding-inline:0}
 <div class="ledger call" aria-label="POST /v1/count"><span class="ex">POST /v1/count</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">curl https://api.stk-evidence.com/v1/count \
   -H "X-STK-Key: $STK_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"unit":"task_finished","recorded_ms":0,"seal":"'$(openssl rand -hex 32)'"}'</pre></div>
+  -d '{"seal":"'$(openssl rand -hex 32)'"}'</pre></div>
 <p class="signs">The seal is your own mark for the action. STK never sees what is behind it.</p>
 <p id="ks" role="status"></p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>

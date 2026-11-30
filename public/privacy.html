@@ -40,7 +40,7 @@
 
 
 <h2>3. What STK receives about your customers</h2>
-<p>For these STK acts as your processor under the <a href="/dpa">DPA</a>. In a count (<code>POST /v1/count</code>), STK receives exactly <code>unit</code>, <code>seal</code> (SHA-256 of 32 random bytes and your row, from which nothing can be read back without the random bytes you keep) and <code>recorded_ms</code> (the time your code recorded the action). A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: the row stays with you, and of the row only its seal is sent. STK keeps no row and never receives one (<a href="/ledger">The ledger</a>); it keeps each day's counts (section 6).</p>
+<p>For these STK acts as your processor under the <a href="/dpa">DPA</a>. In a count (<code>POST /v1/count</code>), STK receives exactly <code>seal</code> (SHA-256 of 32 random bytes and your row, from which nothing can be read back without the random bytes you keep). A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: the row stays with you, and of the row only its seal is sent. STK keeps no row and never receives one (<a href="/ledger">The ledger</a>); it keeps each day's counts (section 6).</p>
 
 <h2>4. This website</h2>
 <p>The site is served by Render (a static site, from 2026-11-22), which receives your IP address. It sets no tracking cookies, runs no analytics and loads nothing from anyone else.</p>

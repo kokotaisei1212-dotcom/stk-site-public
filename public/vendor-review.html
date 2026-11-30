@@ -31,9 +31,9 @@
 <p class="lead">What procurement, information security and legal look for first, on one page. Each answer is what STK's code and its other pages say. Where STK has nothing, the answer says so.</p>
 
 <h2 id="receives">What STK receives</h2>
-<p><strong>STK never sees the conversation. With each action STK receives its unit, a 32-byte seal of the company's row and the time it was recorded.</strong></p>
+<p><strong>STK never sees the conversation. With each action STK receives one thing: a 32-byte seal of the company's row.</strong></p>
 <ul>
-<li>In a count (<code>POST /v1/count</code>): exactly <code>unit</code>, <code>seal</code> (a 32-byte SHA-256, sent as 64 hex characters) and <code>recorded_ms</code> (the time the company's code recorded the action, as the company states it), and nothing else (<a href="/docs#receive">What STK receives</a>).</li>
+<li>In a count (<code>POST /v1/count</code>): exactly <code>seal</code> (a 32-byte SHA-256, sent as 64 hex characters), and nothing else (<a href="/docs#receive">What STK receives</a>).</li>
 <li>For keys (<code>POST /v1/keys</code>, on Stripe's page): an email address.</li>
 <li>The company's key in a header, and the address of the connection, which STK uses for rate limits.</li>
 <li>A count with any other field is refused.</li>
@@ -41,11 +41,11 @@
 <li>STK has no database. Its records (the account, each billed day's counts, signed by STK, invoices, public keys) are kept in Stripe. STK does not start if a day's record it wrote there has been changed since.</li>
 </ul>
 <pre class="code" aria-label="Data flow">The company's code                         STK (api.stk-evidence.com)
-  row (unit, anything)
+  row (anything)
   + 32 random bytes
   seal = SHA-256(bytes + row)
-  --- unit, seal, its time ----------------------->  counts it, signs it;
-  <--- receipt ------------------------------------   keeps no row
+  --- seal ---------------------------------------->  counts it, signs it;
+  <--- receipt: one line -------------------------   keeps no row
   keeps: row, bytes, receipt                                 |
                                                        counts of the day
                                                              v
@@ -62,7 +62,7 @@
 <p>Every HTTPS request also carries the address it comes from and its headers. STK uses the address for rate limits only, holds it in memory only, and writes it nowhere (<a href="/privacy">Privacy</a>).</p>
 
 <h2 id="data">Data protection</h2>
-<p>Of the row, STK receives a hash made from it and 32 random bytes that only the company holds. STK does not have the random bytes, so it has no means to recover the row from the hash. Beside the hash STK receives the unit and the time the company sends. Whether any of that is personal data in a given jurisdiction is for the company's legal team to decide. This is not legal advice.</p>
+<p>Of the row, STK receives a hash made from it and 32 random bytes that only the company holds. STK does not have the random bytes, so it has no means to recover the row from the hash. STK receives nothing beside the hash. Whether any of that is personal data in a given jurisdiction is for the company's legal team to decide. This is not legal advice.</p>
 <p>For a company whose process needs a data processing agreement, STK has one standard <a href="/dpa">DPA</a>. It is the same for every company and is not negotiated. It covers what STK does hold: the account's email address, the keys' hashes and each day's counts.</p>
 
 <h2 id="questionnaire">Security questionnaire, answered</h2>
@@ -71,8 +71,8 @@
 <tr><td>Penetration test</td><td>None by an outside firm.</td></tr>
 <tr><td>SIG, CAIQ</td><td>Not filled in. The questions they ask first are answered in this table.</td></tr>
 <tr><td>Insurance</td><td>None covering the service.</td></tr>
-<tr><td>Where is data stored?</td><td>STK's records: Stripe. The API runs on Render in Virginia, United States and keeps the day's seal set in memory only. <a href="/subprocessors">Subprocessors</a></td></tr>
-<tr><td>How long is it kept?</td><td>A seal: not written down; the day's set in memory is let go 10 minutes after the day ends (UTC). The account's email address and keys' hashes: until the account is deleted, 7 years after its last day (UTC) on which its key had a counted action; if it has none, 30 days after it was made. Billing records: kept by Stripe as payment records.</td></tr>
+<tr><td>Where is data stored?</td><td>STK's records: Stripe. The API runs on Render in Virginia, United States and keeps the seals of today and yesterday (UTC) in memory only. <a href="/subprocessors">Subprocessors</a></td></tr>
+<tr><td>How long is it kept?</td><td>A seal: not written down; held in memory until the day after its day ends (UTC), 48 hours at most, so that it is counted once. The account's email address and keys' hashes: until the account is deleted, 7 years after its last day (UTC) on which its key had a counted action; if it has none, 30 days after it was made. Billing records: kept by Stripe as payment records.</td></tr>
 <tr><td>Encryption in transit</td><td>HTTPS only, port 443. Every answer carries Strict-Transport-Security.</td></tr>
 <tr><td>Encryption at rest</td><td>STK's records are held by Stripe under Stripe's terms. STK encrypts one thing itself before writing it there: the private halves of its signing keys (AES-256-GCM, with a key that is only in Render's environment). The rest it does not encrypt itself.</td></tr>
 <tr><td>Access management</td><td>One person operates STK and is the only one with access to Render, Stripe, GitHub and the domain. Secrets are kept as owner-only files and in Render's environment. Whether multi-factor authentication is turned on for each of these accounts has not been checked for this page, so it is not stated here.</td></tr>
