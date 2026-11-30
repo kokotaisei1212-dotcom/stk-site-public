@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>More work, finished by AI.</title>
-<meta name="description" content="Counted and signed, month by month. $0.30 an action.">
+<title>AI meter</title>
+<meta name="description" content="Count what your AI finishes. Signed outside your company. $0.30 an action.">
 <link rel="canonical" href="https://stk-evidence.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/">
-<meta property="og:title" content="More work, finished by AI.">
-<meta property="og:description" content="Counted and signed, month by month. $0.30 an action.">
+<meta property="og:title" content="AI meter">
+<meta property="og:description" content="Count what your AI finishes. Signed outside your company. $0.30 an action.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="More work, finished by AI.">
-<meta name="twitter:description" content="Counted and signed, month by month. $0.30 an action.">
+<meta name="twitter:title" content="AI meter">
+<meta name="twitter:description" content="Count what your AI finishes. Signed outside your company. $0.30 an action.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,81 +22,32 @@
 <body class="home">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
+<nav class="links" aria-label="Pages"><form class="bar-get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></nav>
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-11-29), shaped as HIBP's: centred, at most 640 px; the line, its lead, the price, the ledger's example, the call, the terms */
+/* the first page (CEO 2026-11-30): AI meter, as large as HIBP's; one sentence; the button; the price; the terms. Nothing but letters and the button */
 main.wrap{max-width:none;padding-inline:0}
-.col{max-width:688px;margin:0 auto;padding:calc(var(--bar) + 96px) 24px 96px;text-align:center}
-.col .meter{margin:0 0 16px;font-size:20px;line-height:1.5;font-weight:600}
-.col h1{margin:0;font-size:min(56px,calc((100vw - 48px) / 11.6));font-weight:700;line-height:1.02;letter-spacing:-.02em;white-space:nowrap}
-.col .lead{margin:16px 0 0;font-size:20px;line-height:1.5}
-@media (max-width:767px){.col .lead{font-size:17px}}
-.col .price{margin:8px 0 0;font-size:20px;line-height:1.5;font-weight:600}
-.ledger{display:block;max-width:640px;margin:72px auto 0;padding:16px 20px;background:#FFFFFF;border:1px solid #d6d9de;border-radius:16px;color:#000000;text-decoration:none;text-align:left}
-.ledger th a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.signs{margin:12px 0 0;font-size:14px;line-height:1.5;color:#6b7280;text-align:center}
-.signs a{color:inherit;text-decoration:underline}
-.ledger .ex{display:block;margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280}
-.ledger table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35}
-.ledger th{padding:0 0 6px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:left}
-.ledger th .lc{text-transform:none;letter-spacing:0}
-.ledger td{padding:3px 0;border-top:1px solid #e3e5e8;white-space:nowrap}
-.ledger tr.tot td{font-weight:700}
-.ledger tr.cut td{border-top:2px solid #111111}
-.ledger .num{text-align:right}
-.ledger .ok{width:96px;text-align:right}
-.ledger tfoot td{font-weight:700}
-/* the key (CEO 2026-11-30): the form posts to the API, which answers with Stripe's page (303) */
-.get{margin:32px 0 0}
-.get button{height:48px;padding:0 28px;font:inherit;font-size:16px;font-weight:600;color:#FFFFFF;background:#000000;border:1px solid #000000;border-radius:999px;cursor:pointer}
-.get-note{margin:12px 0 0;font-size:14px;line-height:1.5;color:#6b7280}
-/* what STK knows and does not (CEO 2026-11-30): two columns of the same width */
-.knows table{table-layout:fixed;width:100%}
-.knows col{width:50%}
-.knows th,.knows td{white-space:normal;padding-right:12px;vertical-align:top}
-/* the call, under the example (CEO 2026-11-30): one box as the ledger's, the call and STK's answer; wide lines scroll inside it only */
-.call{position:relative;margin-top:24px;overflow:hidden}
-.call pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#000000}
-@media (max-width:767px){.call pre{font-size:12px}}
-.call .cp{position:absolute;top:12px;right:14px;height:28px;padding:0 12px;font:inherit;font-size:13px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-radius:999px;cursor:pointer}
-/* back from Stripe's page: the key alone, shown once (CEO 2026-11-29) */
-.step{text-align:center}
-.step h2{margin:0;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.step .kv{display:block;margin:32px 0 0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:nowrap}
-.step .copy{height:44px;margin:16px 0 0;padding:0 24px;font:inherit;font-size:15px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-radius:999px;cursor:pointer}
-.step .rate{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280}
-.col.alone > :not(.step){display:none}
+.col{max-width:1100px;margin:0 auto;padding:calc(var(--bar) + 96px) 24px 120px;text-align:center}
+.col h1{margin:0;font-size:min(168px,19vw);font-weight:800;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.col .lead{margin:40px 0 0;font-size:24px;line-height:1.45}
+@media (max-width:767px){.col .lead{font-size:18px}}
+.get{margin:48px 0 0}
+.get button{height:60px;padding:0 40px;font:inherit;font-size:19px;font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:999px;cursor:pointer}
+.col .price{margin:28px 0 0;font-size:20px;line-height:1.5;font-weight:600}
 .terms{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280;text-align:center}
 .terms a{color:inherit;text-decoration:underline}
+.bar .links .bar-get button{height:36px;padding:0 16px;font-size:14px;font-weight:600;color:#FFFFFF;background:#000000;border-radius:999px}
+.bar .links .bar-get button:hover{text-decoration:none}
 </style>
 <section class="col" aria-labelledby="first-line">
-<p class="meter">AI meter.</p>
-<h1 id="first-line">More work, finished by AI.</h1>
-<p class="lead">Counted and signed, month by month.</p>
-<p class="price">$0.30 an action.</p>
+<h1 id="first-line">AI meter</h1>
+<p class="lead">Count what your AI finishes.<br>Signed outside your company.</p>
 <form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
-<p class="get-note">Opens Stripe&rsquo;s page. Your key is shown back here, once.</p>
-<div class="ledger knows"><table><colgroup><col><col></colgroup><thead><tr><th>What STK knows</th><th>What STK does not know</th></tr></thead><tbody><tr><td>a mark arrived</td><td>what the mark stands for</td></tr><tr><td>the time it arrived</td><td>whether your AI did the work</td></tr><tr><td>which account sent it</td><td>what the work was worth</td></tr><tr><td>how many, each day</td><td>what any of them were</td></tr></tbody></table></div>
-<div class="ledger call" aria-label="POST /v1/count"><span class="ex">POST /v1/count</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">ID=conv-88421-1
-curl https://api.stk-evidence.com/v1/count \
-  -H "X-STK-Key: $STK_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"seal":"'$(printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1)'"}'</pre></div>
+<p class="price">$0.30 an action.</p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
-<script>
-(function(){                                     // the call, copied as it is
-  var b = document.getElementById('cp'), c = document.getElementById('cmd');
-  b.onclick = function(){
-    var done = function(){ b.textContent = 'Copied'; };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.textContent).then(done, function(){});
-    else { var sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); sel.removeAllRanges(); sel.addRange(rg); if (document.execCommand('copy')) done(); }
-  };
-})();
-</script>
 </main>
 <footer class="dark"><div class="wrap">
 <div class="head">
