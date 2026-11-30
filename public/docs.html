@@ -42,17 +42,16 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <p>Counted outside the company that ran it.</p>
 <ol class="steps">
   <li>Get your key, once (<a href="#get-keys">below</a>).</li>
-  <li>Where your AI has finished an action, one call: <a href="#count"><code>POST /v1/count</code></a>.</li>
+  <li>Where your AI has finished an action, one call: <a href="#count"><code>POST /v1/count</code></a>. Your AI writes it in its own language from the form below.</li>
 </ol>
 <p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
 
 <h2 id="count"><code>POST /v1/count</code></h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. Your key in the header <code>X-STK-Key</code>. The body is <code>{"seal": "&lt;64 hex&gt;"}</code>, or empty, and nothing else (anything else: 422). With no seal, STK makes one. Send one to tie the count to your own record; sent again, it is not counted twice.</p>
-<pre class="code">curl https://api.stk-evidence.com/v1/count \
-  -H "X-STK-Key: $STK_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"seal":"'$(openssl rand -hex 32)'"}'</pre>
-<p>Your code does what it does whatever STK answers. With no answer, 500 or 503, send the same seal again later.</p>
+<pre class="code">POST https://api.stk-evidence.com/v1/count
+X-STK-Key: &lt;key&gt;
+{}
+→  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
+<p>The body is <code>{}</code>, or <code>{"seal":"&lt;64 hex&gt;"}</code> to tie the count to your own record; the same seal again within 48 hours is not counted twice.</p>
 
 <h2 id="not-done">What STK does not do</h2>
 <p>STK does not watch your AI. We count what you send, when you send it, and sign it.</p>
@@ -82,37 +81,17 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 </table></div>
 
 <h2 id="check">Check a receipt</h2>
-<p>Cut the line at its last dot: what is before it is what was signed, what is after it the signature. It is STK&rsquo;s if the signature checks with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a>, and that key is not invalid; otherwise it is not.</p>
-<pre class="code"># Check a receipt of STK: python3 check.py receipt.txt (pip install cryptography). STK_KEYS: your copy of keys.json
-import base64, json, os, sys, urllib.request
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-line = open(sys.argv[1]).read().strip(); body, sig = line.rsplit(".", 1); kid = body.split(".")[-1]   # cut at the last dot
-src = os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys.json"
-k = {k["kid"]: k for k in json.load(open(src) if os.path.exists(src) else urllib.request.urlopen(src))["keys"]}.get(kid)
-try:
-    assert body.startswith("stk1.") and body.count(".") == 4 and not k["invalid"]
-    Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(sig), body.encode())
-except Exception:
-    sys.exit(print("not STK's") or 1)
-print("STK's")</pre>
+<p>Cut the line at its last dot and check the Ed25519 signature over the left part with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a> (not invalid).</p>
+<pre class="code" id="check-shell">L=$(cat receipt.txt); B=${L%.*}; KID=${B##*.}
+curl -sf "https://stk-evidence.com/keys.json" | grep -q "\"kid\": \"$KID\"" &amp;&amp; curl -sf "https://stk-evidence.com/keys/$KID.json" &gt; key.json || { echo "not STK's"; exit 1; }
+{ printf '\060\052\060\005\006\003\053\145\160\003\041\000'; sed -n 's/.*"public_key": "\(.*\)".*/\1/p' key.json | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
+printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
+grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "STK's" || { echo "not STK's"; exit 1; }</pre>
 <ul id="keys-fields">
 <li><code>day</code>: the day (UTC) the key signs for. A key signs only receipts whose <code>time_ms</code> falls on its day.</li>
 <li><code>algorithm</code>: always <code>Ed25519</code>.</li>
 <li><code>root</code>, <code>root_sig</code>: which of STK's root keys certified the key, and its signature; null, or absent, on every key until STK publishes its root keys.</li>
 </ul>
-
-<h2 id="lambda">From AWS Lambda (Amazon Connect)</h2>
-<p>In the flow, after the step where your bot has finished the action, add the AWS Lambda function block (Integrate), Execution mode <strong>Synchronous</strong>, pointing to a Lambda with <code>STK_KEY</code> in its environment variables. After it, the flow goes on as it does today, on every branch.</p>
-<pre class="code">import os, urllib.request
-
-def lambda_handler(event, context):
-    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", b"{}",
-                                 {"X-STK-Key": os.environ["STK_KEY"], "Content-Type": "application/json"})
-    try:
-        urllib.request.urlopen(req, timeout=5)
-    except Exception:
-        pass
-    return {}</pre>
 
 <h2 id="limits">Known limits</h2>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
@@ -150,18 +129,15 @@ def lambda_handler(event, context):
 <div class="table"><table>
 <tbody>
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed line back.</td></tr>
-<tr><td><a href="#man"><code>GET /v1/count</code></a></td><td>The manual, <code>text/plain</code>: what it takes to use STK. The same text as <a href="/llms.txt">llms.txt</a>.</td></tr>
 <tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s bank page. No key.</td></tr>
 <tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
 </tbody>
 </table></div>
 
-<h3 id="man"><code>GET /v1/count</code></h3>
-<p><code>curl https://api.stk-evidence.com/v1/count</code>: the manual, <code>text/plain</code>.</p>
-
 <h2 id="get-keys">Get a key</h2>
-<pre class="code">curl https://api.stk-evidence.com/v1/keys -H "Content-Type: application/json" -d '{}'
-{"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…"}</pre>
+<pre class="code">POST https://api.stk-evidence.com/v1/keys
+{}
+→  {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…", "next": "Open bank_url and register a US bank account; your key is shown once."}</pre>
 <p>Open <code>bank_url</code>: Stripe's page takes your email and your US bank account, once. Stripe sends you back to <code>https://api.stk-evidence.com/v1/keys?bank=…</code>, which shows your key once, as text. It works at once; STK keeps only its hash.</p>
 <h3 id="keys-back"><code>GET /v1/keys</code></h3>
 <p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, and that it is shown once. Again: 409.</p>
