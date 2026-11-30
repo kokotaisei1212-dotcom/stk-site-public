@@ -26,10 +26,10 @@
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-11-30): AI meter, as large as HIBP's; one sentence; the button; the price; the terms. Nothing but letters and the button */
+/* the first page (CEO 2026-11-30): AI meter, a third of the screen; one sentence; the button; the price; the terms; the block in the middle of the screen, the footer below it. Nothing but letters and the button */
 main.wrap{max-width:none;padding-inline:0}
-.col{max-width:1100px;margin:0 auto;padding:calc(var(--bar) + 96px) 24px 120px;text-align:center}
-.col h1{margin:0;font-size:min(168px,19vw);font-weight:800;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
+.col{box-sizing:border-box;min-height:100vh;min-height:100svh;max-width:none;margin:0;padding:calc(var(--bar) + 48px) 24px 48px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.col h1{margin:0;font-size:min(33vh,22vw);font-weight:800;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
 .col .lead{margin:40px 0 0;font-size:24px;line-height:1.45}
 @media (max-width:767px){.col .lead{font-size:18px}}
 .get{margin:48px 0 0}
