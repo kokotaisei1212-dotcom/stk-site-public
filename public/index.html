@@ -52,8 +52,6 @@ main.wrap{max-width:none;padding-inline:0}
 .call pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#000000}
 @media (max-width:767px){.call pre{font-size:12px}}
 .call .cp{position:absolute;top:12px;right:14px;height:28px;padding:0 12px;font:inherit;font-size:13px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-radius:999px;cursor:pointer}
-#ks:empty{display:none}
-#ks{margin:16px 0 0;font-size:16px;line-height:1.5}
 /* back from Stripe's page: the key alone, shown once (CEO 2026-11-29) */
 .step{text-align:center}
 .step h2{margin:0;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
@@ -74,7 +72,6 @@ main.wrap{max-width:none;padding-inline:0}
 
 import stk
 stk.count()</pre></div>
-<p id="ks" role="status"></p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
@@ -86,26 +83,6 @@ stk.count()</pre></div>
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(c.textContent).then(done, function(){});
     else { var sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); sel.removeAllRanges(); sel.addRange(rg); if (document.execCommand('copy')) done(); }
   };
-})();
-(function(){                                     // back from Stripe's page: its session, alone, gives the key once
-  var q = new URLSearchParams(location.search).get('bank'), col = document.querySelector('.col'), s = document.getElementById('ks');
-  if (!q || !/^cs_[A-Za-z0-9_]+$/.test(q)) return;
-  history.replaceState(null, '', '/');
-  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-  fetch('https://api.stk-evidence.com/v1/keys', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({bank: q})})
-    .then(function(r){ return r.json().then(function(j){ return [r.status, j]; }); })
-    .then(function(a){
-      if (a[0] !== 200 || !a[1].key) { s.textContent = (a[1] && a[1].message) || 'STK cannot do this just now. Try again in a minute.'; return; }
-      var k = a[1].key, c = el('code', 'kv', k), b = el('button', 'copy', 'Copy'); b.type = 'button';
-      b.onclick = function(){
-        var done = function(){ b.textContent = 'Copied'; };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(k).then(done, function(){});
-        else { var sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(c); sel.removeAllRanges(); sel.addRange(rg); if (document.execCommand('copy')) done(); }
-      };
-      var st = el('div', 'step'); st.setAttribute('role', 'region');
-      [el('h2', '', 'Your API key.'), c, b, el('p', 'rate', 'Shown once. STK keeps only its hash.')].forEach(function(x){ st.append(x); });
-      col.append(st); col.classList.add('alone'); scrollTo(0, 0);
-    }, function(){ s.textContent = 'STK cannot be reached. Try again in a minute.'; });
 })();
 </script>
 </main>

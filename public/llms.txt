@@ -1,33 +1,31 @@
-# STK
+STK(1)
 
-> More work, finished by AI. Counted and signed, month by month. $0.30 per finished action.
+NAME
+    count — count one finished action, signed
 
-STK counts each action a company's AI finishes, from outside the company. It judges nothing.
+KEY
+    X-STK-Key: <key>
+    No key: POST /v1/keys with {} returns a Stripe page.
+    Register a US bank account once. The key is shown once.
 
-## Count an action: one line
+EXAMPLE
+    curl https://api.stk-evidence.com/v1/count \
+      -H "X-STK-Key: $STK_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{"seal":"'$(openssl rand -hex 32)'"}'
 
-- pip install https://stk-evidence.com/stk-count.tar.gz (or: npm install https://stk-evidence.com/stk-count.tgz). One file, no dependency.
-- Set STK_KEY in the environment. Where your AI has finished an action: `import stk; stk.count()` (Node: `import stk from "stk-count"; await stk.count();`).
-- stk.count() takes no argument and never raises. If STK does not answer, it sends the same seal again a few times; STK counts a seal once in 48 hours (not across a restart of STK).
-- The evidence is the month's invoice, from Stripe: each day's count and STK's signature on each line. Nothing is kept on your side.
-- Billed: $0.30 for each action counted. A call with no key or a wrong key gets 401 and is not billed.
+OUTPUT
+    stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
 
-## What stk.count() sends: POST https://api.stk-evidence.com/v1/count
+CHECK
+    Cut at the last dot. Left is signed, right is the signature.
+    Ed25519. Keys at https://stk-evidence.com/keys/<kid>.json
 
-- Header X-STK-Key: <your key>; body empty, {}, or {"seal": "<64 lowercase hex>"}, nothing else (422). With no seal, STK makes one.
-- 200, text/plain, one line: stk1.<seal>.<time_ms>.<account>.<kid>.<sig>; sig is Ed25519, base64, over the line before its last dot. The same seal again within 48 hours: the same line, not counted again.
-- Errors are {"error", "message"}: 401 no key (the message gives the way to one); 402 nothing signed for the account (a debit refused, or no bank account); 422 a body not of that form; 413 over 16,384 bytes; 429 too many calls with a key not STK's; 503 or 500: the same seal again later.
+ERRORS
+    401 no key   405 wrong method   413 too big   422 bad body
 
-## Get a key: POST https://api.stk-evidence.com/v1/keys
+PRICE
+    $0.30 an action. One debit a month.
 
-- curl https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}' answers {"bank_url": "https://checkout.stripe.com/..."}.
-- Open bank_url: Stripe's page takes an email and a US bank account (ACH, the only way STK is paid; instant verification). The key is shown once, on stk-evidence.com. One key an account.
-
-## Check a line
-
-- Cut it at its last dot. It is STK's if the signature checks over what is before it with the public key of its kid in https://stk-evidence.com/keys.json (each also at https://stk-evidence.com/keys/<kid>.json), and that key is not invalid. Otherwise it is not. Code: https://stk-evidence.com/docs#check
-
-## More
-
-- Docs: https://stk-evidence.com/docs
-- Terms: https://stk-evidence.com/terms
+TERMS
+    https://stk-evidence.com/terms

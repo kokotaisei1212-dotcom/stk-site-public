@@ -144,20 +144,27 @@ def lambda_handler(event, context):
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h2 id="reference">All of STK&rsquo;s API</h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. These two calls are all of STK's API.</p>
+<p>Base: <code>https://api.stk-evidence.com</code>. These are all of STK's API.</p>
 <div class="table"><table>
 <tbody>
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed line back.</td></tr>
-<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Your key, once, after Stripe&rsquo;s bank page. No key.</td></tr>
+<tr><td><a href="#man"><code>GET /v1/count</code></a></td><td>The manual, <code>text/plain</code>: what it takes to use STK. The same text as <a href="/llms.txt">llms.txt</a>.</td></tr>
+<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s bank page. No key.</td></tr>
+<tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
 </tbody>
 </table></div>
+
+<h3 id="man"><code>GET /v1/count</code></h3>
+<p><code>curl https://api.stk-evidence.com/v1/count</code>: the manual, <code>text/plain</code>.</p>
 
 <h2 id="get-keys">Get a key</h2>
 <pre class="code">curl https://api.stk-evidence.com/v1/keys -H "Content-Type: application/json" -d '{}'
 {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…"}</pre>
-<p>Open <code>bank_url</code>: Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash. The site has no other way to a key.</p>
+<p>Open <code>bank_url</code>: Stripe's page takes your email and your US bank account, once. Stripe sends you back to <code>https://api.stk-evidence.com/v1/keys?bank=…</code>, which shows your key once, as text. It works at once; STK keeps only its hash.</p>
+<h3 id="keys-back"><code>GET /v1/keys</code></h3>
+<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, and that it is shown once. Again: 409.</p>
 <h3 id="keys"><code>POST /v1/keys</code></h3>
-<p>No key. A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). Then <code>{"bank": "cs_…"}</code>, which the first page sends when Stripe sends you back: <code>{"key", "note"}</code>, once. A page gives one key; an email address that has an account already gets none (409). 3 bank pages an hour from one address.</p>
+<p>No key. A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). Also <code>{"bank": "cs_…"}</code>: <code>{"key", "note"}</code>, once, as <code>GET /v1/keys</code> gives it. A page gives one key; an email address that has an account already gets none (409). 3 bank pages an hour from one address.</p>
 <p id="lost">Lost your key? Email izatai12@icloud.com. An account has one key: a new one replaces it, and the one before stops. Your bank must let you sign in to it on Stripe's page (instant verification); there is no other way to register a bank account.</p>
 <p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe's page, debited by STK (ACH). There is nothing to choose and no other way, in any country. Each month (UTC) is debited on the 1st of the next month, from 01:00 UTC; a month above $999,999.99 in several debits, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. A debit counts as paid for signing from when it begins, except the one debit after two months in a row refused for want of money. Refused for want of money, or for any reason not below: debited again 3 days later, 3 tries in all, signing as usual throughout; the third refused, STK does not try again, and that month is not owed (STK never asks for it, except as below). All 3 refused for want of money in two months billed in a row: <code>POST /v1/count</code> answers 402 until the later month is debited once, from another bank account registered (by email), and goes through; it signs from the next call after STK reads that (every hour). Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): <code>POST /v1/count</code> answers 402, saying why, until another bank account is registered (by email, izatai12@icloud.com), which is debited at once. A key has no day or month limit on its counts. When a debit goes through, Stripe sends a receipt to your address. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
 
