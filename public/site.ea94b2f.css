@@ -50,13 +50,12 @@ code,pre,kbd{font-family:var(--mono);font-size:.9em}
 .doc td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc td:last-child,.doc th:last-child{padding-right:0}
 
-/* the footer (CEO 2026-11-30): the mark and the line; three columns of equal width (Services, API, Information); twice the space */
+/* the footer (CEO 2026-11-30): the mark and the line; two columns of equal width; twice the space */
 footer{padding:128px 0 96px;border-top:0}
 footer .head{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 footer .head .last{margin:0;font-size:28px;line-height:1.3;color:var(--ink)}
 footer .get{display:inline-block;padding:16px 24px;border-radius:10px;background:#FFFFFF;color:#111111;text-decoration:none;font-size:16px;line-height:1}
-footer .top{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 24px;margin-top:128px}
-@media (max-width:599px){footer .top{grid-template-columns:1fr}}   /* a phone: the three columns one under another (CEO 2026-11-30) */
+footer .top{display:grid;grid-template-columns:1fr 1fr;gap:48px 24px;margin-top:128px}
 footer h2{margin:0 0 8px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#7a7f87}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin:0;font-size:15px;line-height:2.2}
