@@ -91,7 +91,8 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <ul id="keys-fields">
 <li><code>day</code>: the day (UTC) the key signs for. A key signs only receipts whose <code>time_ms</code> falls on its day.</li>
 <li><code>algorithm</code>: always <code>Ed25519</code>.</li>
-<li><code>root</code>, <code>root_sig</code>: which of STK's root keys certified the key, and its signature; null, or absent, on every key until STK publishes its root keys.</li>
+<li><code>root</code>, <code>root_sig</code>: null. No root key certifies STK's keys.</li>
+<li><code>verify</code>: how to check a receipt with this key.</li>
 </ul>
 
 <h2 id="limits">Known limits</h2>
