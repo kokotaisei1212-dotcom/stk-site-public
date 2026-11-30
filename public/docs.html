@@ -137,10 +137,10 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <h2 id="get-keys">Get a key</h2>
 <pre class="code">POST https://api.stk-evidence.com/v1/keys
 {}
-→  {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…", "next": "Open bank_url and register a US bank account; your key is shown once."}</pre>
+→  {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…", "next": "Open bank_url and register a US bank account; Stripe then sends you to a page that shows your key, once."}</pre>
 <p>Open <code>bank_url</code>: Stripe's page takes your email and your US bank account, once. Stripe sends you back to <code>https://api.stk-evidence.com/v1/keys?bank=…</code>, which shows your key once, as text. It works at once; STK keeps only its hash.</p>
 <h3 id="keys-back"><code>GET /v1/keys</code></h3>
-<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, and that it is shown once. Again: 409.</p>
+<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, that it is shown once, and the next call. Again: 409.</p>
 <h3 id="keys"><code>POST /v1/keys</code></h3>
 <p>No key. A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). Also <code>{"bank": "cs_…"}</code>: <code>{"key", "note"}</code>, once, as <code>GET /v1/keys</code> gives it. A page gives one key; an email address that has an account already gets none (409). 3 bank pages an hour from one address.</p>
 <p id="lost">Lost your key? Email izatai12@icloud.com. An account has one key: a new one replaces it, and the one before stops. Your bank must let you sign in to it on Stripe's page (instant verification); there is no other way to register a bank account.</p>
