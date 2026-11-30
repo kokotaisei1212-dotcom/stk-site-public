@@ -47,7 +47,7 @@ def count(unit, row):
 
 ## Check a receipt
 
-- The receipt's public key: https://stk-evidence.com/keys/<kid>.json; all of them: https://stk-evidence.com/keys.json.
+- A receipt is a count of STK's only if its kid is in https://stk-evidence.com/keys.json and that key's invalid is null. Otherwise it is not, even when its signature checks: the test key (kid test) signs, and a receipt names its own keys. The key alone: https://stk-evidence.com/keys/<kid>.json.
 - Check: the Ed25519 signature over seal|time_ms|recorded_ms|unit|account|kid|keys with that key; with the row and its 32 bytes, SHA-256 equals seal. Code: https://stk-evidence.com/docs#check
 
 ## More

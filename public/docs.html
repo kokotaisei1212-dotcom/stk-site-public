@@ -99,14 +99,15 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <tr><td>401</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped.</td></tr>
 <tr><td>422</td><td>A field missing, not of its form, or a field the call does not take.</td></tr>
 <tr><td>413</td><td>A body over 16,384 bytes.</td></tr>
+<tr><td>check</td><td><code>not STK's: its kid is not in keys.json</code>, or <code>not a count of STK's: its key is invalid</code> (the test key's): not a count, even when the signature checks.</td></tr>
 <tr><td>500</td><td>A fault in STK. Send the same seal again later.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="check">Check a receipt</h2>
-<p>Thirty lines of Python (<code>pip install cryptography</code>). Save STK's answer as it came, <code>{"receipt", "sig"}</code>; with your row, exactly as sealed, and its 32 bytes in hex, it checks the seal too. It reads the receipt's one public key from <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, or from a copy you keep (<code>STK_KEYS</code>): that file, or <a href="/keys.json">https://stk-evidence.com/keys.json</a>, every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them. A key's own file never changes, except to say the key was made invalid.</p>
+<p>Thirty lines of Python (<code>pip install cryptography</code>). Save STK's answer as it came, <code>{"receipt", "sig"}</code>; with your row, exactly as sealed, and its 32 bytes in hex, it checks the seal too. It reads the public keys from <a href="/keys.json">https://stk-evidence.com/keys.json</a>, or your copy of it (<code>STK_KEYS</code>): every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them. Each is also on its own at <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>.</p>
 <pre class="code"># Check a receipt of STK (POST /v1/count): python3 check.py receipt.json [row.json nonce_hex]
-# receipt.json: the answer as STK gave it, {"receipt", "sig"}. STK_KEYS: a copy you keep (keys.json, or the kid's file)
+# receipt.json: the answer as STK gave it, {"receipt", "sig"}. STK_KEYS: your copy of keys.json; exits 1 unless STK's
 import base64, hashlib, json, os, sys, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys")
@@ -115,42 +116,46 @@ def signed(r: dict) -&gt; bytes:   # the seven values joined by "|"; a receipt f
         return "|".join(str(r[f]) for f in FIELDS).encode()
     return json.dumps(["stk-count"] + [r[f] for f in FIELDS[:6]], ensure_ascii=False, separators=(",", ":")).encode()
 def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | None = None) -&gt; str:
-    r, k = answer["receipt"], keys.get(answer["receipt"].get("kid"))
+    r, k = answer["receipt"], keys.get(answer["receipt"].get("kid"))   # only a kid in keys.json is STK's
     if list(r) not in (list(FIELDS), list(FIELDS[:6])):
         return "not a receipt of POST /v1/count"
     if k is None:
-        return "not STK's: its key is not one of STK's"
+        return "not STK's: its kid is not in keys.json"
     try:
         Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(answer["sig"]), signed(r))
     except Exception:
         return "not STK's: the signature does not match the receipt"
     if row is not None and hashlib.sha256(nonce + row).hexdigest() != r["seal"]:
         return "STK's, but not of this row: the seal does not match"
-    return "STK's" if not k["invalid"] else "signed by STK, but its key is marked: " + (k["invalid_note"] or "")
+    return "STK's" if not k["invalid"] else "not a count of STK's: its key is invalid: " + (k["invalid_note"] or "")
 
 if __name__ == "__main__":
     answer = json.load(open(sys.argv[1]))
-    src = os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys/%s.json" % answer["receipt"]["kid"]
-    d = json.load(open(src) if os.path.exists(src) else urllib.request.urlopen(src))
-    keys = {k["kid"]: k for k in d.get("keys", [d])}   # keys.json, or one key's own file
+    src = os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys.json"
+    keys = {k["kid"]: k for k in json.load(open(src) if os.path.exists(src) else urllib.request.urlopen(src))["keys"]}
     row = open(sys.argv[2], "rb").read() if len(sys.argv) &gt; 3 else None
-    print(check(answer, keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None))</pre>
-<pre class="code" id="check-node">// Check a receipt of STK (Node 18 or later): node check.mjs receipt.json. STK_KEYS: a copy you keep, as above
+    out = check(answer, keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None)
+    print(out); sys.exit(out != "STK's")</pre>
+<pre class="code" id="check-node">// Check a receipt of STK (Node 18 or later): node check.mjs receipt.json. STK_KEYS: your copy of keys.json
 import { readFileSync } from "node:fs";
 import { createPublicKey, verify } from "node:crypto";
 const FIELDS = ["seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"];
 const answer = JSON.parse(readFileSync(process.argv[2], "utf8")), r = answer.receipt;
-const d = process.env.STK_KEYS ? JSON.parse(readFileSync(process.env.STK_KEYS, "utf8")) : await (await fetch(`https://stk-evidence.com/keys/${r.kid}.json`)).json();
-const k = (d.keys || [d]).find(x =&gt; x.kid === r.kid);
+const d = process.env.STK_KEYS ? JSON.parse(readFileSync(process.env.STK_KEYS, "utf8")) : await (await fetch("https://stk-evidence.com/keys.json")).json();
+const k = d.keys.find(x =&gt; x.kid === r.kid);                                  // only a kid in keys.json is STK's
 const signed = Object.keys(r).join() === FIELDS.join() ? FIELDS.map(f =&gt; String(r[f])).join("|")
   : JSON.stringify(["stk-count", ...FIELDS.slice(0, 6).map(f =&gt; r[f])]);   // a receipt from before 2026-11-30: six, as JSON
 const pub = k &amp;&amp; createPublicKey({ key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(k.public_key, "base64")]), format: "der", type: "spki" });
 const ok = pub &amp;&amp; verify(null, Buffer.from(signed, "utf8"), pub, Buffer.from(answer.sig, "base64"));
-console.log(!k ? "not STK's: its key is not one of STK's" : !ok ? "not STK's: the signature does not match the receipt"
-  : k.invalid ? "signed by STK, but its key is marked: " + k.invalid_note : "STK's");</pre>
-<pre class="code" id="check-shell"># Shell (bash, openssl 3 or later): the receipt's seven values as STK sent them, its sig, and the public_key of its kid
+const out = !k ? "not STK's: its kid is not in keys.json" : !ok ? "not STK's: the signature does not match the receipt"
+  : k.invalid ? "not a count of STK's: its key is invalid: " + k.invalid_note : "STK's";
+console.log(out); process.exitCode = out === "STK's" ? 0 : 1;</pre>
+<pre class="code" id="check-shell"># Shell (bash, curl, openssl 3 or later): the receipt's seven values as STK sent them, and its sig. STK_SITE: your copy (file://)
+U=${STK_SITE:-https://stk-evidence.com}
+curl -sf "$U/keys.json" | grep -q "\"kid\": \"$KID\"" || { echo "not STK's: its kid is not in keys.json"; exit 1; }
+curl -sf "$U/keys/$KID.json" &gt; key.json &amp;&amp; grep -q '"invalid": null' key.json || { echo "not a count of STK's: its key is invalid"; exit 1; }
 printf '%s|%s|%s|%s|%s|%s|%s' "$SEAL" "$TIME_MS" "$RECORDED_MS" "$UNIT" "$ACCOUNT" "$KID" "$KEYS" &gt; signed.txt
-{ printf '\060\052\060\005\006\003\053\145\160\003\041\000'; printf %s "$PUBLIC_KEY" | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
+{ printf '\060\052\060\005\006\003\053\145\160\003\041\000'; sed -n 's/.*"public_key": "\(.*\)".*/\1/p' key.json | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
 printf %s "$SIG" | base64 -d &gt; sig.bin
 openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in signed.txt -sigfile sig.bin   # Signature Verified Successfully</pre>
 <p>Each prints <code>STK's</code>, or why not. What is signed is the receipt's seven values joined by <code>|</code>, in order: <code>seal|time_ms|recorded_ms|unit|account|kid|keys</code>, as UTF-8. A key made invalid is said so: <code>invalid_note</code> says why.</p>
