@@ -6,5 +6,6 @@
  "kid": "20270413-d56a2b32",
  "public_key": "KhEq+pDwYVq9V+G9UaTP06wXyO3AOnvBpoUMN68tU3s=",
  "root": null,
- "root_sig": null
+ "root_sig": null,
+ "verify": "cut at the last dot; Ed25519 over the left part, with public_key"
 }

@@ -68,10 +68,11 @@ main.wrap{max-width:none;padding-inline:0}
 <p class="price">$0.30 an action.</p>
 <div class="ledger" role="group" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc"><a href="/docs#not-done">signed by STK</a></span></th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1,200</td><td class="ok"></td></tr><tr><td>2026-02</td><td class="num">4,800</td><td class="ok"></td></tr><tr><td>2026-03</td><td class="num">2,100</td><td class="ok"></td></tr><tr><td>2026-04</td><td class="num">7,400</td><td class="ok"></td></tr><tr><td>2026-05</td><td class="num">6,300</td><td class="ok"></td></tr><tr class="tot"><td>Total</td><td class="num">&#8212;</td><td class="ok"></td></tr><tr class="cut"><td>2026-06</td><td class="num">8,400</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">13,900</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">19,600</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">25,800</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">32,400</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">100,100</td><td class="ok"></td></tr></tfoot></table></div>
 <p class="signs">&#10003; means STK signed what you sent. <a href="/docs#not-done">STK does not watch your AI</a>.</p>
-<div class="ledger call" aria-label="POST /v1/count"><span class="ex">POST /v1/count</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">POST https://api.stk-evidence.com/v1/count
-X-STK-Key: &lt;key&gt;
-{}
-→  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre></div>
+<div class="ledger call" aria-label="POST /v1/count"><span class="ex">POST /v1/count</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">ID=conv-88421
+curl https://api.stk-evidence.com/v1/count \
+  -H "X-STK-Key: $STK_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"seal":"'$(printf %s "$ID" | openssl dgst -sha256 -r | cut -d' ' -f1)'"}'</pre></div>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>

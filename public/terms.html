@@ -39,14 +39,14 @@
 
 <h2>3. The service</h2>
 <p>An API at <code>api.stk-evidence.com</code>. When your AI has finished an action, your code calls STK once (<code>POST /v1/count</code>), and STK counts it and signs it (section 5). STK does not decide or judge anything: it counts what your code sends. Your records stay with you.</p>
-<p>What STK receives. In a count (<code>POST /v1/count</code>): a seal, or none (then STK makes one), and nothing else. A seal of yours is 64 hex characters you choose, such as SHA-256 of random bytes and your own record, from which nothing can be read back. For keys: an email address. With a call: its key in a header, if it has one, and the address of the connection, which STK uses for rate limits. A count with any other field is refused.</p>
+<p>What STK receives. In a count (<code>POST /v1/count</code>): a seal, or none (then STK makes one), and nothing else. A seal of yours is 64 hex characters: SHA-256 of an id both sides of the transaction have. STK does not look inside it. For keys: an email address. With a call: its key in a header, if it has one, and the address of the connection, which STK uses for rate limits. A count with any other field is refused.</p>
 <p>What STK does not receive: the conversation, any name of your customer, the content of the case, or any value or amount. What STK keeps, and for how long: section 11.</p>
 <p>The API and the service are under these Terms.</p>
 
 <h2>4. Keys</h2>
 <p>A key is taken with <code>POST /v1/keys</code>, which returns a page of Stripe's: on it you give your email and register a US bank account, once: you sign in to your bank, and authorize STK to debit that account for what STK bills you under these Terms. There is no key before it; when it is registered, your key is shown to you once, and works at once. Nothing else is asked of you. STK keeps only the key's hash, never sees the account's full number, and keeps your address itself, in your Stripe customer's metadata, not as Stripe's customer email: Stripe sends you the one email the US bank network requires when you authorize the debits. When a debit goes through, Stripe sends you its receipt. STK sends you no email. Keep your keys confidential; you are responsible for use under them.</p>
 <p>A lost key, a new key for the same address, or another bank account: email izatai12@icloud.com.</p>
-<p>Your row stays with you, in the shape you choose. Of the row STK receives only its seal, 32 bytes from which nothing can be read back without the random bytes you keep (section 3); nothing else of the row reaches STK.</p>
+<p>Your row stays with you, in the shape you choose. Of the row STK receives only its seal (section 3), and does not look inside it; nothing else of the row reaches STK.</p>
 
 <h2>5. Counts</h2>
 <p>A count (<code>POST /v1/count</code>) gives a seal. STK signs nothing it cannot check: its receipt is one line, the seal, the time STK signed it, your account and the key, signed. Every seal STK signs is counted once in 48 hours: the same seal again the same day or the next day (UTC) is not counted again, and gets its first receipt back. A receipt STK signed for your key is a "counted action" (section 6).</p>

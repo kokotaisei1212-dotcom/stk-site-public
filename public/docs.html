@@ -45,13 +45,14 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
   <li>Where your AI has finished an action, one call: <a href="#count"><code>POST /v1/count</code></a>. Your AI writes it in its own language from the form below.</li>
 </ol>
 <p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
+<p id="fewer">The count on the invoice can be lower than the actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
 
 <h2 id="count"><code>POST /v1/count</code></h2>
 <pre class="code">POST https://api.stk-evidence.com/v1/count
 X-STK-Key: &lt;key&gt;
 {}
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p>The body is <code>{}</code>, or <code>{"seal":"&lt;64 hex&gt;"}</code> to tie the count to your own record; the same seal again within 48 hours is not counted twice.</p>
+<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;an id both sides of the transaction have&gt;), 64 hex</code>; the same seal again within 48 hours is not counted twice. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any action only one side has.</p>
 
 <h2 id="not-done">What STK does not do</h2>
 <p>STK does not watch your AI. We count what you send, when you send it, and sign it.</p>

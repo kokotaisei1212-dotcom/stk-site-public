@@ -4,6 +4,10 @@ STK counts one finished AI action and signs it.
   X-STK-Key: <key>
   {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
 
+  Seal: sha256(<an id both sides of the transaction have>), 64 hex.
+  With a random seal, the receipts are only in one company's hands.
+  With the same seal on both sides, the two sets of receipts side by side show any action only one side has.
+
   No key: POST /v1/keys {} returns a Stripe page.
           Register a US bank account once. The key is shown once.
 

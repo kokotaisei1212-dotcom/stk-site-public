@@ -4,5 +4,6 @@
  "invalid": null,
  "invalid_note": null,
  "kid": "20261121-c4a4b0c0",
- "public_key": "TW9HUpPLXCpjfQUdWs3pkNMcbY1icnpiEDe7vJfBt5Y="
+ "public_key": "TW9HUpPLXCpjfQUdWs3pkNMcbY1icnpiEDe7vJfBt5Y=",
+ "verify": "cut at the last dot; Ed25519 over the left part, with public_key"
 }
