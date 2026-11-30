@@ -52,7 +52,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 X-STK-Key: &lt;key&gt;
 {}
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK: STK is stronger not knowing it. A seal points to one finished action, not to its container (a conversation or a job): two actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any action only one side has.</p>
+<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK: STK is stronger not knowing it. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished action, not to its container (a conversation or a job): two actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any action only one side has.</p>
 
 <h2 id="not-done">What STK does not do</h2>
 <p>STK does not watch your AI. We count what you send, when you send it, and sign it.</p>

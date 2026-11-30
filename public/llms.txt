@@ -6,6 +6,7 @@ STK counts one finished AI action and signs it.
 
   Seal: sha256(<a string only the two sides know> + <the id of that one action>), 64 hex, the string in STK_SALT.
   Do not send this string to STK: STK is stronger not knowing it.
+  Make it once, with: openssl rand -hex 32. Keep it. Do not send it to STK.
   A seal points to one finished action, not to its container (a conversation or a job): two actions finished in one container, two ids.
   With a random seal, the receipts are only in one company's hands.
   With the same seal on both sides, the two sets of receipts side by side show any action only one side has.

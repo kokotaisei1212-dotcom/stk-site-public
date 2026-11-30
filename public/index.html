@@ -48,6 +48,14 @@ main.wrap{max-width:none;padding-inline:0}
 .ledger .num{text-align:right}
 .ledger .ok{width:96px;text-align:right}
 .ledger tfoot td{font-weight:700}
+/* the key (CEO 2026-11-30): the form posts to the API, which answers with Stripe's page (303) */
+.get{margin:32px 0 0}
+.get button{height:48px;padding:0 28px;font:inherit;font-size:16px;font-weight:600;color:#FFFFFF;background:#000000;border:1px solid #000000;border-radius:999px;cursor:pointer}
+.get-note{margin:12px 0 0;font-size:14px;line-height:1.5;color:#6b7280}
+/* what STK knows and does not (CEO 2026-11-30): two columns of the same width */
+.knows table{table-layout:fixed;width:100%}
+.knows col{width:50%}
+.knows th,.knows td{white-space:normal;padding-right:12px;vertical-align:top}
 /* the call, under the example (CEO 2026-11-30): one box as the ledger's, the call and STK's answer; wide lines scroll inside it only */
 .call{position:relative;margin-top:24px;overflow:hidden}
 .call pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#000000}
@@ -68,6 +76,9 @@ main.wrap{max-width:none;padding-inline:0}
 <h1 id="first-line">More work, finished by AI.</h1>
 <p class="lead">Counted and signed, month by month.</p>
 <p class="price">$0.30 an action.</p>
+<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
+<p class="get-note">Opens Stripe&rsquo;s page. Your key is shown back here, once.</p>
+<div class="ledger knows"><table><colgroup><col><col></colgroup><thead><tr><th>What STK knows</th><th>What STK does not know</th></tr></thead><tbody><tr><td>a mark arrived</td><td>what the mark stands for</td></tr><tr><td>the time it arrived</td><td>whether your AI did the work</td></tr><tr><td>which account sent it</td><td>what the work was worth</td></tr><tr><td>how many, each day</td><td>what any of them were</td></tr></tbody></table></div>
 <div class="ledger call" aria-label="POST /v1/count"><span class="ex">POST /v1/count</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">ID=conv-88421-1
 curl https://api.stk-evidence.com/v1/count \
   -H "X-STK-Key: $STK_KEY" \
