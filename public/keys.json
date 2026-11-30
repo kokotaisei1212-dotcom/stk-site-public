@@ -5087,6 +5087,26 @@
    "invalid_note": null,
    "root": null,
    "root_sig": null
+  },
+  {
+   "kid": "20270617-40cc242c",
+   "day": "2027-06-17",
+   "public_key": "E03D033WLeUzDlNSYjDCCmSBB/j79eOs4mEJ73n4kvI=",
+   "algorithm": "Ed25519",
+   "invalid": null,
+   "invalid_note": null,
+   "root": null,
+   "root_sig": null
+  },
+  {
+   "kid": "20270617-ad680b05",
+   "day": "2027-06-17",
+   "public_key": "8PJR5V8ZefHHYBx04Yb/hwRQOJt6wYWiuAdCFOq4d0o=",
+   "algorithm": "Ed25519",
+   "invalid": null,
+   "invalid_note": null,
+   "root": null,
+   "root_sig": null
   }
  ]
 }
