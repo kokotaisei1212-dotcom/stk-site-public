@@ -2,57 +2,32 @@
 
 > More work, finished by AI. Counted and signed, month by month. $0.30 per finished action.
 
-STK counts each action a company's AI finishes, from outside the company, and answers one line signed by STK.
-It judges nothing and sees nothing but the seal it is sent. Two calls are all of its API: POST /v1/count and POST /v1/keys.
+STK counts each action a company's AI finishes, from outside the company. It judges nothing.
 
-## Count an action: POST https://api.stk-evidence.com/v1/count
+## Count an action: one line
 
-- Call it once, right after your code has finished the action. Headers: X-STK-Key: <your key>; Content-Type: application/json.
-- Body: exactly {"seal": "<64 lowercase hex>"}, nothing else (anything else: 422). The seal: SHA-256 of 32 random bytes followed by your row, the record of the action in your own system. The row and the 32 bytes stay with you.
-- 200, text/plain, one line: stk1.<seal>.<time_ms>.<account>.<kid>.<sig>. time_ms: when STK signed (ms since 1970, UTC); account: yours at STK; kid: the key. sig: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. Keep the line beside the row and its 32 bytes.
-- Billed: $0.30 for each seal counted. The same seal again within 48 hours (that day or the next, UTC) is not counted again: the same line comes back.
-- Test key: X-STK-Key: stk_test_check_only answers a line of account test and kid test; nothing it signs is counted or billed.
-- Errors are {"error": <number>, "message": "<one sentence>"}:
-  - 401: no key, or not one of STK's keys. The message gives the way to a key: POST /v1/keys (below).
-  - 402: nothing is signed for the account (a debit refused, or no bank account registered); the message says which.
-  - 422: the body is not exactly the seal. 413: a body over 16,384 bytes.
-  - 429: too many calls with a key that is not STK's. A key of STK's has no rate limit.
-  - 503 (Retry-After: 60) or 500, or no answer: send the same seal again later; within 48 hours it is counted once. Do not send it again after 401, 402, 413 or 422.
-- Your code does what it does whatever STK answers: STK being down or slow must never stop your AI.
+- pip install https://stk-evidence.com/stk-count.tar.gz (or: npm install https://stk-evidence.com/stk-count.tgz). One file, no dependency.
+- Set STK_KEY in the environment. Where your AI has finished an action: `import stk; stk.count()` (Node: `import stk from "stk-count"; await stk.count();`).
+- stk.count() takes no argument and never raises. If STK does not answer, it sends the same seal again a few times; STK counts a seal once in 48 hours (not across a restart of STK).
+- The evidence is the month's invoice, from Stripe: each day's count and STK's signature on each line. Nothing is kept on your side.
+- Billed: $0.30 for each action counted. A call with no key or a wrong key gets 401 and is not billed.
 
-Python (from Docs; Node and AWS Lambda are there too):
+## What stk.count() sends: POST https://api.stk-evidence.com/v1/count
 
-```python
-import hashlib, json, os, secrets, urllib.request
-
-def count(row):
-    data = json.dumps(row, sort_keys=True).encode()              # the row, exactly as sealed
-    nonce = secrets.token_bytes(32)
-    seal = hashlib.sha256(nonce + data).hexdigest()
-    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", json.dumps({"seal": seal}).encode(),
-                                 {"X-STK-Key": os.environ["STK_KEY"], "Content-Type": "application/json"})
-    try:
-        answer = urllib.request.urlopen(req, timeout=5).read().decode().strip()   # the receipt: one line
-    except Exception as e:                                       # no answer, 500 or 503: the same seal again later (48 hours: counted once)
-        answer = "not answered: " + str(e)
-    return {"row": data.decode(), "nonce": nonce.hex(), "answer": answer}   # keep this line in your own store
-```
+- Header X-STK-Key: <your key>; body empty, {}, or {"seal": "<64 lowercase hex>"}, nothing else (422). With no seal, STK makes one.
+- 200, text/plain, one line: stk1.<seal>.<time_ms>.<account>.<kid>.<sig>; sig is Ed25519, base64, over the line before its last dot. The same seal again within 48 hours: the same line, not counted again.
+- Errors are {"error", "message"}: 401 no key (the message gives the way to one); 402 nothing signed for the account (a debit refused, or no bank account); 422 a body not of that form; 413 over 16,384 bytes; 429 too many calls with a key not STK's; 503 or 500: the same seal again later.
 
 ## Get a key: POST https://api.stk-evidence.com/v1/keys
 
 - curl https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}' answers {"bank_url": "https://checkout.stripe.com/..."}.
-- Open bank_url in a browser: Stripe's page takes an email and a US bank account (debited by ACH, the only way STK is paid; the bank must allow instant verification). Back on stk-evidence.com the key is shown once. One key an account.
+- Open bank_url: Stripe's page takes an email and a US bank account (ACH, the only way STK is paid; instant verification). The key is shown once, on stk-evidence.com. One key an account.
 
-## Check a receipt
+## Check a line
 
-- Cut the line at its last dot; check the Ed25519 signature over what is before it with the public key of its kid (the last value before the signature): https://stk-evidence.com/keys/<kid>.json.
-- real: the signature checks and its kid is in https://stk-evidence.com/keys.json (and that key's invalid is null): an action STK counted.
-- test: the signature checks and its kid is test (key: https://stk-evidence.com/keys/test.json): the form is STK's, but it is not a counted action.
-- fake: anything else.
-- Code in Python, Node and a shell: https://stk-evidence.com/docs#check. With the row and its 32 bytes, SHA-256 of the bytes followed by the row is the seal, the line's second value.
+- Cut it at its last dot. It is STK's if the signature checks over what is before it with the public key of its kid in https://stk-evidence.com/keys.json (each also at https://stk-evidence.com/keys/<kid>.json), and that key is not invalid. Otherwise it is not. Code: https://stk-evidence.com/docs#check
 
 ## More
 
 - Docs: https://stk-evidence.com/docs
-- Price: $0.30 per finished action. https://stk-evidence.com/price
 - Terms: https://stk-evidence.com/terms

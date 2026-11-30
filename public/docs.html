@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Docs · STK</title>
-<meta name="description" content="One call for each action your AI finishes: POST /v1/count, with its seal; STK answers one signed line for each. The calls of STK&#x27;s API, in full.">
+<meta name="description" content="One line where your AI finishes an action: stk.count(). The calls of STK&#x27;s API, in full.">
 <link rel="canonical" href="https://stk-evidence.com/docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/docs">
 <meta property="og:title" content="Docs · STK">
-<meta property="og:description" content="One call for each action your AI finishes: POST /v1/count, with its seal; STK answers one signed line for each. The calls of STK&#x27;s API, in full.">
+<meta property="og:description" content="One line where your AI finishes an action: stk.count(). The calls of STK&#x27;s API, in full.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Docs · STK">
-<meta name="twitter:description" content="One call for each action your AI finishes: POST /v1/count, with its seal; STK answers one signed line for each. The calls of STK&#x27;s API, in full.">
+<meta name="twitter:description" content="One line where your AI finishes an action: stk.count(). The calls of STK&#x27;s API, in full.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,7 +22,7 @@
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs" aria-current="page">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs" aria-current="page">Docs</a></nav>
 </div></header>
 <main class="wrap">
 <style>
@@ -41,152 +41,76 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <h1 id="top">One call per action</h1>
 <p>Counted outside the company that ran it.</p>
 <ol class="steps">
-  <li>Get your key: <code>POST /v1/keys</code> with <code>{}</code> (<a href="#get-keys">below</a>) returns <code>bank_url</code>, Stripe's page. It takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash. A count with no key answers 401 with the same way.</li>
-  <li>Where your AI has finished an action, your code makes one call: <a href="#count"><code>POST /v1/count</code></a>, with the seal of your row.</li>
-  <li>Keep STK's answer beside your row: one line, the receipt. Anyone can <a href="#check">check it</a> with STK's public keys.</li>
+  <li>Get your key, once (<a href="#get-keys">below</a>), and set it as <code>STK_KEY</code>.</li>
+  <li>Install: <code>pip install https://stk-evidence.com/stk-count.tar.gz</code>, or <code>npm install https://stk-evidence.com/stk-count.tgz</code>. One file, no dependency.</li>
+  <li>Where your AI has finished an action, one line:</li>
 </ol>
+<pre class="code" id="one-line">import stk
+stk.count()</pre>
+<pre class="code" id="one-line-node">import stk from "stk-count";
+await stk.count();</pre>
+<p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
+<p><code>stk.count()</code> takes no argument and never stops your code: if STK does not answer, it sends the same seal again a few times, and STK counts it once. <a href="#count">What it sends</a>.</p>
 
 <h2 id="count"><code>POST /v1/count</code></h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. Your key in the header <code>X-STK-Key</code>. The body is exactly one field, the seal, and nothing else (anything else: 422):</p>
+<p>What <code>stk.count()</code> does, for those who want to see it. Base: <code>https://api.stk-evidence.com</code>. Your key in the header <code>X-STK-Key</code>. The body is empty, <code>{}</code>, or <code>{"seal": "&lt;64 hex&gt;"}</code>, and nothing else (anything else: 422). With no seal, STK makes one. Send one to tie the count to your own record; sent again, it is not counted twice.</p>
 <pre class="code">curl -s https://api.stk-evidence.com/v1/count \
-  -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" \
-  -d '{"seal": "&lt;64 hex characters&gt;"}'</pre>
+  -H "X-STK-Key: $STK_KEY" -H "Content-Type: application/json" -d '{}'</pre>
 
 <h2 id="not-done">What STK does not do</h2>
 <p>STK does not watch your AI. We count what you send, when you send it, and sign it.</p>
 <p>We cannot know about actions you do not send. A count you never make does not exist, and it will not show up on your bill.</p>
 <p>Inside a vendor's product, what is counted is what the vendor reported.</p>
 
-<h2 id="compare">Check us against your own count</h2>
-<p>For each day, count the different seals you kept. That day is billed that number × $0.30, or less, never more.</p>
-
 <h2 id="receive">What STK receives</h2>
-<ul>
-<li><code>seal</code>: SHA-256 of 32 random bytes followed by your row, the record of the action in your own system, in hex. The 32 bytes and the row stay with you; STK never receives them.</li>
-<li>Your key, in the header.</li>
-</ul>
-<p>Nothing else: nothing of the conversation, the customer, the row or the 32 bytes, and no name or time of yours. STK signs nothing it cannot check. The seals of today and yesterday (UTC) are held in memory, to count each once.</p>
+<p>Your key, and a seal: yours, or one STK makes. Nothing of the conversation, the customer or your records. The same seal is not counted again for 48 hours. But if STK restarts, it does not remember them.</p>
 
 <h2 id="returns">What STK returns</h2>
-<p>200, one line, <code>text/plain</code>: the receipt.</p>
-<pre class="code">stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p><code>seal</code>: yours, as sent. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again within 48 hours (today or yesterday, UTC) gets the same line back and is not counted again.</p>
-<p>A 200, whole:</p>
-<pre class="code" id="answer">stk1.9fbc32725c73128962069231b7c7aab0e69de6eb0fc4131fe2adf31b5a5706e7.1796015301419.test.test.hdMe9+DZmv7MR4OvE9Ot16YyeHhvLYQSZIU+B7XXTUnR6uB9tE4f2cbugHO8B5D9yBzLr6zRdWfkDumfoiQ8Dg==</pre>
-<p>Billed: each seal counted for your key, $0.30 (<a href="/price">Price</a>). A call with no key or a wrong key gets 401 and is not billed.</p>
-<p id="test-key">Test key: <code>X-STK-Key: stk_test_check_only</code>. With it, <code>POST /v1/count</code> answers a line of account <code>test</code> and kid <code>test</code>, with no bank account. Nothing it signs is counted, billed or kept. The check says <code>test</code> for the lines it signs.</p>
+<p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again within 48 hours (today or yesterday, UTC) gets the same line back and is not counted again.</p>
+<p>Billed: each seal counted for your key, $0.30. A call with no key or a wrong key gets 401 and is not billed.</p>
 
 <h2 id="errors">Errors</h2>
 <p>Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else. Nothing in an error is counted or billed.</p>
 <div class="table"><table>
 <tbody>
-<tr><td>402</td><td><code>POST /v1/count</code>: STK signs nothing for your account. Your bank refused a debit for good, or refused the debits of two months in a row for want of money, or no bank account is registered. The message says which; how to sign again: <a href="/price#unpaid">If a debit is refused</a>.</td></tr>
+<tr><td>402</td><td><code>POST /v1/count</code>: STK signs nothing for your account. Your bank refused a debit for good, or refused the debits of two months in a row for want of money, or no bank account is registered. The message says which; how to sign again: <a href="/terms#pay">Terms</a>.</td></tr>
 <tr><td>429</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or, for <code>POST /v1/keys</code>, more than 3 bank pages an hour from one address, or 300 from all addresses together.</td></tr>
 <tr><td>409</td><td><code>POST /v1/keys</code>: that bank page is not done, or gave its key already, or its email address has an account already.</td></tr>
 <tr><td>503</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or as many seals today, of all accounts, as STK can count exactly (46,930,325). Send the same seal again later.</td></tr>
-<tr><td>401</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped.</td></tr>
-<tr><td>422</td><td>A field missing, not of its form, or a field the call does not take.</td></tr>
+<tr><td>401</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped. The message gives the way to a key.</td></tr>
+<tr><td>422</td><td>A field the call does not take, or a seal not of its form.</td></tr>
 <tr><td>413</td><td>A body over 16,384 bytes.</td></tr>
-<tr><td>check</td><td><code>real</code>, <code>test</code> or <code>fake</code> (<a href="#check">below</a>): only <code>real</code> is an action STK counted.</td></tr>
 <tr><td>500</td><td>A fault in STK. Send the same seal again later.</td></tr>
 </tbody>
 </table></div>
 
 <h2 id="check">Check a receipt</h2>
-<p>Cut the line at its last dot: what is before it is what was signed, what is after it the signature. In Python (<code>pip install cryptography</code>), Node or a shell. Each reads the public keys from <a href="/keys.json">https://stk-evidence.com/keys.json</a>, or your copy of it (<code>STK_KEYS</code>): every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them. Each is also on its own at <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>.</p>
+<p>Cut the line at its last dot: what is before it is what was signed, what is after it the signature. It is STK&rsquo;s if the signature checks with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a>, and that key is not invalid; otherwise it is not.</p>
 <pre class="code"># Check a receipt of STK: python3 check.py receipt.txt (pip install cryptography). STK_KEYS: your copy of keys.json
 import base64, json, os, sys, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-get = lambda u: json.load(open(u) if os.path.exists(u) else urllib.request.urlopen(u))
 line = open(sys.argv[1]).read().strip(); body, sig = line.rsplit(".", 1); kid = body.split(".")[-1]   # cut at the last dot
-keys = {k["kid"]: k for k in get(os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys.json")["keys"]}
-k = keys.get(kid) or (get("https://stk-evidence.com/keys/test.json") if kid == "test" else None)
+src = os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys.json"
+k = {k["kid"]: k for k in json.load(open(src) if os.path.exists(src) else urllib.request.urlopen(src))["keys"]}.get(kid)
 try:
-    assert body.startswith("stk1.") and body.count(".") == 4
+    assert body.startswith("stk1.") and body.count(".") == 4 and not k["invalid"]
     Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(sig), body.encode())
 except Exception:
-    sys.exit(print("fake: not signed by STK") or 1)
-if kid == "test":
-    sys.exit(print("test: the form is STK's, but this is not a counted action") or 0)
-if k["invalid"]:
-    sys.exit(print("fake: its key was made invalid: " + (k["invalid_note"] or "")) or 1)
-print("real: STK counted this action")</pre>
-<pre class="code" id="check-node">// Check a receipt of STK (Node 18 or later): node check.mjs receipt.txt. STK_KEYS: your copy of keys.json
-import { readFileSync } from "node:fs";
-import { createPublicKey, verify } from "node:crypto";
-const get = async u =&gt; u.startsWith("https://") ? (await fetch(u)).json() : JSON.parse(readFileSync(u, "utf8"));
-const line = readFileSync(process.argv[2], "utf8").trim(), cut = line.lastIndexOf("."), body = line.slice(0, cut), kid = body.split(".").pop();   // cut at the last dot
-const k = (await get(process.env.STK_KEYS || "https://stk-evidence.com/keys.json")).keys.find(x =&gt; x.kid === kid) || (kid === "test" ? await get("https://stk-evidence.com/keys/test.json") : null);
-let ok = false;
-try { ok = /^stk1(\.[^.]+){5}$/.test(line) &amp;&amp; verify(null, Buffer.from(body), createPublicKey({ key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(k.public_key, "base64")]), format: "der", type: "spki" }), Buffer.from(line.slice(cut + 1), "base64")); } catch {}
-const out = !ok ? "fake: not signed by STK" : kid === "test" ? "test: the form is STK's, but this is not a counted action"
-  : k.invalid ? "fake: its key was made invalid: " + k.invalid_note : "real: STK counted this action";
-console.log(out); process.exitCode = out.startsWith("fake") ? 1 : 0;</pre>
-<pre class="code" id="check-shell"># Shell (bash, curl, openssl 3 or later): bash check.sh receipt.txt. STK_SITE: your copy of the site's keys (file://...)
-L=$(cat "$@"); B=${L%.*}; KID=${B##*.}; U=${STK_SITE:-https://stk-evidence.com}   # cut at the last dot
-[[ $L =~ ^stk1(\.[^.]+){5}$ ]] &amp;&amp; curl -sf "$U/keys/$KID.json" &gt; key.json || { echo "fake: not signed by STK"; exit 1; }
-{ printf '\060\052\060\005\006\003\053\145\160\003\041\000'; sed -n 's/.*"public_key": "\(.*\)".*/\1/p' key.json | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
-printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
-openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 || { echo "fake: not signed by STK"; exit 1; }
-[ "$KID" = test ] &amp;&amp; { echo "test: the form is STK's, but this is not a counted action"; exit 0; }
-curl -sf "$U/keys.json" | grep -q "\"kid\": \"$KID\"" &amp;&amp; grep -q '"invalid": null' key.json || { echo "fake: its kid is not in keys.json, or its key was made invalid"; exit 1; }
-echo "real: STK counted this action"</pre>
-<ul id="outcomes">
-<li><code>real</code> (exit 0): the signature checks and its kid is in keys.json: an action STK counted.</li>
-<li><code>test</code> (exit 0): the signature checks and its kid is <code>test</code>: the form is STK's, but it is not a counted action.</li>
-<li><code>fake</code> (exit 1): anything else: not a receipt of STK's.</li>
-</ul>
-<p>With your row and its 32 bytes, SHA-256 of the bytes followed by the row, in hex, is the line's second value, the seal.</p>
+    sys.exit(print("not STK's") or 1)
+print("STK's")</pre>
 <ul id="keys-fields">
-<li><code>day</code>: the day (UTC) the key signs for.</li>
+<li><code>day</code>: the day (UTC) the key signs for. A key signs only receipts whose <code>time_ms</code> falls on its day.</li>
 <li><code>algorithm</code>: always <code>Ed25519</code>.</li>
 <li><code>root</code>, <code>root_sig</code>: which of STK's root keys certified the key, and its signature; null, or absent, on every key until STK publishes its root keys.</li>
-<li>A key signs only receipts whose <code>time_ms</code> falls on its <code>day</code> (UTC), never outside it.</li>
-<li>A seal sent again within 48 hours (today or yesterday, UTC), across 00:00 UTC too, is not counted again: STK answers its first line, as it was.</li>
 </ul>
 
-<h2 id="own-code">From your own code</h2>
-<p>Where your code has finished the action (the function that issues the refund, books the appointment or closes the case), right after it. Set <code>STK_KEY</code> in the environment; never write a key into the code. Your code does what it does today whatever STK answers. Keep each line (the row, its 32 bytes, STK's answer) in your own store: STK has no copy.</p>
-<pre class="code">import hashlib, json, os, secrets, urllib.request
-
-def count(row):
-    data = json.dumps(row, sort_keys=True).encode()              # the row, exactly as sealed
-    nonce = secrets.token_bytes(32)
-    seal = hashlib.sha256(nonce + data).hexdigest()
-    req = urllib.request.Request("https://api.stk-evidence.com/v1/count", json.dumps({"seal": seal}).encode(),
-                                 {"X-STK-Key": os.environ["STK_KEY"], "Content-Type": "application/json"})
-    try:
-        answer = urllib.request.urlopen(req, timeout=5).read().decode().strip()   # the receipt: one line
-    except Exception as e:                                       # no answer, 500 or 503: the same seal again later (48 hours: counted once)
-        answer = "not answered: " + str(e)
-    return {"row": data.decode(), "nonce": nonce.hex(), "answer": answer}   # keep this line in your own store</pre>
-<p>Node (18 or later):</p>
-<pre class="code">import { createHash, randomBytes } from "node:crypto";
-
-export async function count(row) {
-  const data = Buffer.from(JSON.stringify(row));                  // the row, exactly as sealed
-  const nonce = randomBytes(32);
-  const seal = createHash("sha256").update(Buffer.concat([nonce, data])).digest("hex");
-  let answer;
-  try {
-    const r = await fetch("https://api.stk-evidence.com/v1/count", { method: "POST", signal: AbortSignal.timeout(5000),
-      headers: { "X-STK-Key": process.env.STK_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ seal }) });
-    answer = (await r.text()).trim();                               // the receipt: one line (an error: its JSON)
-  } catch (e) {
-    answer = "not answered: " + String(e);                          // no answer: the same seal again later (48 hours: counted once)
-  }
-  return { row: data.toString(), nonce: nonce.toString("hex"), answer };   // keep this line in your own store
-}</pre>
-
 <h2 id="lambda">From AWS Lambda (Amazon Connect)</h2>
-<p>In the flow, after the step where your bot has finished the action, add the AWS Lambda function block (Integrate), Execution mode <strong>Synchronous</strong>, pointing to a Lambda with the <code>count</code> function above in its package and <code>STK_KEY</code> in its environment variables. After it, the flow goes on as it does today, on every branch: what the Lambda returns does not change what the contact gets. Amazon Connect waits at most 8 seconds for a synchronous Lambda; the call above waits at most 5.</p>
-<pre class="code">from stk_count import count     # the function above, in your Lambda's package
+<p>In the flow, after the step where your bot has finished the action, add the AWS Lambda function block (Integrate), Execution mode <strong>Synchronous</strong>, pointing to a Lambda with <code>stk-count</code> in its package and <code>STK_KEY</code> in its environment variables. After it, the flow goes on as it does today, on every branch. Amazon Connect waits at most 8 seconds for a synchronous Lambda; set the Lambda&rsquo;s own timeout below it.</p>
+<pre class="code">import stk
 
 def lambda_handler(event, context):
-    cid = event["Details"]["ContactData"]["ContactId"]
-    line = count({"contact_id": cid})                         # the contact id stays in your row
-    keep(line)                                                # yours: S3, DynamoDB or another store
-    return {"counted": line["answer"].startswith("stk1.")}</pre>
+    stk.count()
+    return {}</pre>
 
 <h2 id="limits">Known limits</h2>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
@@ -195,11 +119,11 @@ def lambda_handler(event, context):
 <p><strong>What you can do.</strong> Register a US bank account once (<a href="#get-keys">how</a>).</p>
 
 <h3 id="debit-refused">A debit is refused</h3>
-<p><strong>What happens.</strong> STK signs from when a debit begins, before your bank answers. Refused for want of money, or for any reason not named as refused for good below, it is debited again 3 days later, 3 tries in all, and STK signs throughout; after the third, STK does not try again, and that month is not owed (STK never asks for it, except as the way to sign again below). All 3 refused for want of money in two months billed in a row: STK signs nothing for your account from the next call (402) until the later of the two months is debited once and goes through. STK does not debit it again by itself; another bank account registered (by email) is debited for it once. Gone through, STK signs again from the next call after it reads that (it reads the debits every hour); refused, nothing changes. A debit begun or a later month paid is not enough. Refused for good (a closed account, no such account, an invalid account number, the account restricted, or debits not authorized): STK signs nothing for your account from the next call, and the month's email says so. STK cannot debit a refused account again by itself: the US bank network lets a refused debit be presented again twice at most, and after the other refusals Stripe ends the authorization.</p>
+<p><strong>What happens.</strong> STK signs from when a debit begins, before your bank answers. Refused for want of money, or for any reason not named as refused for good below, it is debited again 3 days later, 3 tries in all, and STK signs throughout; after the third, STK does not try again, and that month is not owed (STK never asks for it, except as the way to sign again below). All 3 refused for want of money in two months billed in a row: STK signs nothing for your account from the next call (402) until the later of the two months is debited once and goes through. STK does not debit it again by itself; another bank account registered (by email) is debited for it once. Gone through, STK signs again from the next call after it reads that (it reads the debits every hour); refused, nothing changes. A debit begun or a later month paid is not enough. Refused for good (a closed account, no such account, an invalid account number, the account restricted, or debits not authorized): STK signs nothing for your account from the next call (402, saying why). STK cannot debit a refused account again by itself: the US bank network lets a refused debit be presented again twice at most, and after the other refusals Stripe ends the authorization.</p>
 <p><strong>What you can do.</strong> Register another bank account (email izatai12@icloud.com). Refused for good: it is debited at once and STK signs again from your next call. Two months in a row for want of money: the later month is debited from it once, and STK signs again once that debit goes through.</p>
 
 <h3 id="payment-max">One payment is at most $999,999.99</h3>
-<p><strong>What happens.</strong> Stripe takes one debit in US dollars of at most $999,999.99, and does not issue an invoice above it that a bank account can pay. A month above it is debited by STK on its own as several debits, as few and as equal as can be (each at most $999,999.98, the last can be a few cents less), together its amount to the cent. Each is its own invoice in Stripe; the month's one email gives one amount. No one is asked.</p>
+<p><strong>What happens.</strong> Stripe takes one debit in US dollars of at most $999,999.99, and does not issue an invoice above it that a bank account can pay. A month above it is debited by STK on its own as several debits, as few and as equal as can be (each at most $999,999.98, the last can be a few cents less), together its amount to the cent. Each is its own invoice in Stripe. No one is asked.</p>
 
 <h3 id="bank-day-limit">Your bank's daily limit</h3>
 <p><strong>What happens.</strong> If your bank has a daily limit on debits, the several debits of one month can be refused. Stripe gives no answer that tells this refusal from another, so it is handled as your bank's answer says: for want of money or another reason, tried again; debits not authorized, refused for good (<a href="#debit-refused">above</a>).</p>
@@ -212,18 +136,18 @@ def lambda_handler(event, context):
 <p><strong>What happens.</strong> STK signs only with keys whose public keys it has already written to Stripe; each day's keys are made 200 days ahead. With no published key for the day it signs nothing: every count with a key is answered 503, and nothing is billed. When it can write a public key again, the next count is signed. A server that is starting and has not read its records in Stripe answers 503; send the same seal again when STK answers. The same 503 comes for a moment when STK is deployed, until the process before it stops. When STK cannot read from Stripe which accounts are unpaid for 2 hours, it keeps signing. Your code decides what your AI does whatever STK answers. Nobody has to do anything.</p>
 
 <h3 id="start-day">A day STK started again on</h3>
-<p><strong>What happens.</strong> STK writes each company's count of the day to Stripe every 2 minutes. When its server starts again in a day (a deploy, or after it stopped), it cannot know which seals were counted before the start, so it never adds the two counts: the day is billed as the larger of them. The actions of the smaller count, and those not yet written when the server stopped, are not billed. A bill can come out lower than the number of seals STK counted. It cannot come out higher: on a day the API restarted, the day is billed the larger of the counts before and after the restart, not their sum, so a seal sent again after the restart is not billed twice. STK deploys at any time of day, each deploy in the <a href="/changelog">Changelog</a>; the later in a day it deploys, the more of that day's count can be left unbilled. A deploy is not counted as a stop. A start of the same commit again (a crash, a kill, a restart) is counted as an unexpected stop.</p>
+<p><strong>What happens.</strong> STK writes each company's count of the day to Stripe every 2 minutes. When its server starts again in a day (a deploy, or after it stopped), it cannot know which seals were counted before the start, so it never adds the two counts: the day is billed as the larger of them. The actions of the smaller count, and those not yet written when the server stopped, are not billed. A bill can come out lower than the number of seals STK counted. It cannot come out higher: on a day the API restarted, the day is billed the larger of the counts before and after the restart, not their sum, so a seal sent again after the restart is not billed twice. STK does not deploy in the hour before or after 00:00 UTC; each deploy is in the <a href="/changelog">Changelog</a>; the later in a day it deploys, the more of that day's count can be left unbilled. A deploy is not counted as a stop. A start of the same commit again (a crash, a kill, a restart) is counted as an unexpected stop.</p>
 <p><strong>Who pays.</strong> STK.</p>
 
 <h3 id="how-much">How much STK signs</h3>
-<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, STK signs no new seal that day (503). They are kept in the API's memory only: when the API restarts they are lost, and a seal signed before the restart and sent again the same day is counted again in the count after the restart; the day is billed the larger of the two counts, not their sum, so it is not billed twice.</p>
+<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, STK signs no new seal that day (503). The same seal is not counted again for 48 hours. But if STK restarts, it does not remember them: a seal sent again after a restart is counted again (on the same day, the day is billed the larger of the two counts, not their sum).</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h2 id="reference">All of STK&rsquo;s API</h2>
 <p>Base: <code>https://api.stk-evidence.com</code>. These two calls are all of STK's API.</p>
 <div class="table"><table>
 <tbody>
-<tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed receipt.</td></tr>
+<tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed line back.</td></tr>
 <tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Your key, once, after Stripe&rsquo;s bank page. No key.</td></tr>
 </tbody>
 </table></div>
@@ -235,7 +159,7 @@ def lambda_handler(event, context):
 <h3 id="keys"><code>POST /v1/keys</code></h3>
 <p>No key. A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). Then <code>{"bank": "cs_…"}</code>, which the first page sends when Stripe sends you back: <code>{"key", "note"}</code>, once. A page gives one key; an email address that has an account already gets none (409). 3 bank pages an hour from one address.</p>
 <p id="lost">Lost your key? Email izatai12@icloud.com. An account has one key: a new one replaces it, and the one before stops. Your bank must let you sign in to it on Stripe's page (instant verification); there is no other way to register a bank account.</p>
-<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe's page, debited by STK (ACH). There is nothing to choose and no other way, in any country. Each month (UTC) is debited on the 1st of the next month, from 01:00 UTC; a month above $999,999.99 in several debits, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. A debit counts as paid for signing from when it begins, except the one debit after two months in a row refused for want of money. Refused for want of money, or for any reason not below: debited again 3 days later, 3 tries in all, signing as usual throughout; the third refused, STK does not try again, and that month is not owed (STK never asks for it, except as below). All 3 refused for want of money in two months billed in a row: <code>POST /v1/count</code> answers 402 until the later month is debited once, from another bank account registered (by email), and goes through; it signs from the next call after STK reads that (every hour). Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): <code>POST /v1/count</code> answers 402, saying why, until another bank account is registered (by email, izatai12@icloud.com), which is debited at once. A key has no day or month limit on its counts. STK sends one email a month, the month's amount, once the month's debits have gone through or STK has stopped trying one (from 2026-12-11 12:00 UTC). Stripe sends none of its own, except the one email the US bank network requires when the authorization is given.</p>
+<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe's page, debited by STK (ACH). There is nothing to choose and no other way, in any country. Each month (UTC) is debited on the 1st of the next month, from 01:00 UTC; a month above $999,999.99 in several debits, as few and as equal as can be (the last can be a few cents less), each its own invoice, together its amount to the cent. A debit counts as paid for signing from when it begins, except the one debit after two months in a row refused for want of money. Refused for want of money, or for any reason not below: debited again 3 days later, 3 tries in all, signing as usual throughout; the third refused, STK does not try again, and that month is not owed (STK never asks for it, except as below). All 3 refused for want of money in two months billed in a row: <code>POST /v1/count</code> answers 402 until the later month is debited once, from another bank account registered (by email), and goes through; it signs from the next call after STK reads that (every hour). Refused for good (the account closed, no such account, an invalid account number, the account restricted, or debits not authorized): <code>POST /v1/count</code> answers 402, saying why, until another bank account is registered (by email, izatai12@icloud.com), which is debited at once. A key has no day or month limit on its counts. When a debit goes through, Stripe sends a receipt to your address. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
 
 <h2 id="stop">Leaving</h2>
 <p>To leave: email izatai12@icloud.com. Every key stops the same day, and nothing is asked. What is owed is debited once; then your bank account is let go and the authorization to debit it ends. Nothing after it is billed.</p>
@@ -247,8 +171,8 @@ def lambda_handler(event, context):
 <p class="last">We count what it finishes.</p>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>

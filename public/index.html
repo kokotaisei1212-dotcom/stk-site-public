@@ -22,7 +22,7 @@
 <body class="home">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
 </div></header>
 <main class="wrap">
 <style>
@@ -68,13 +68,12 @@ main.wrap{max-width:none;padding-inline:0}
 <h1 id="first-line">More work, finished by AI.</h1>
 <p class="lead">Counted and signed, month by month.</p>
 <p class="price">$0.30 an action.</p>
-<div class="ledger" role="group" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc"><a href="/ledger#proves">signed by STK</a></span></th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1,200</td><td class="ok"></td></tr><tr><td>2026-02</td><td class="num">4,800</td><td class="ok"></td></tr><tr><td>2026-03</td><td class="num">2,100</td><td class="ok"></td></tr><tr><td>2026-04</td><td class="num">7,400</td><td class="ok"></td></tr><tr><td>2026-05</td><td class="num">6,300</td><td class="ok"></td></tr><tr class="tot"><td>Total</td><td class="num">&#8212;</td><td class="ok"></td></tr><tr class="cut"><td>2026-06</td><td class="num">8,400</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">13,900</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">19,600</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">25,800</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">32,400</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">100,100</td><td class="ok"></td></tr></tfoot></table></div>
-<p class="signs">&#10003; means STK signed what you sent. <a href="/ledger#proves">STK does not watch your AI</a>.</p>
-<div class="ledger call" aria-label="POST /v1/count"><span class="ex">POST /v1/count</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">curl https://api.stk-evidence.com/v1/count \
-  -H "X-STK-Key: $STK_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"seal":"'$(openssl rand -hex 32)'"}'</pre></div>
-<p class="signs">The seal is your own mark for the action. STK never sees what is behind it.</p>
+<div class="ledger" role="group" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc"><a href="/docs#not-done">signed by STK</a></span></th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1,200</td><td class="ok"></td></tr><tr><td>2026-02</td><td class="num">4,800</td><td class="ok"></td></tr><tr><td>2026-03</td><td class="num">2,100</td><td class="ok"></td></tr><tr><td>2026-04</td><td class="num">7,400</td><td class="ok"></td></tr><tr><td>2026-05</td><td class="num">6,300</td><td class="ok"></td></tr><tr class="tot"><td>Total</td><td class="num">&#8212;</td><td class="ok"></td></tr><tr class="cut"><td>2026-06</td><td class="num">8,400</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">13,900</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">19,600</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">25,800</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">32,400</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">100,100</td><td class="ok"></td></tr></tfoot></table></div>
+<p class="signs">&#10003; means STK signed what you sent. <a href="/docs#not-done">STK does not watch your AI</a>.</p>
+<div class="ledger call" aria-label="stk.count()"><span class="ex">stk.count()</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">pip install https://stk-evidence.com/stk-count.tar.gz
+
+import stk
+stk.count()</pre></div>
 <p id="ks" role="status"></p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
@@ -116,8 +115,8 @@ main.wrap{max-width:none;padding-inline:0}
 <p class="last">We count what it finishes.</p>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>

@@ -22,7 +22,7 @@
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
 </div></header>
 <main class="wrap">
 <div class="doc">
@@ -36,12 +36,12 @@
     <tr><td>GitHub</td><td>This website's public repository and its copy of STK's public keys, from which Render serves the site</td><td>Per GitHub's terms</td></tr><tr><td>Vercel</td><td>The domain's registration and DNS; nothing of a company's</td><td>Per Vercel's terms</td></tr>
     <tr><td>Cloudflare</td><td>Render serves the API and this website through Cloudflare: each call to the API and each visit to this website passes through it, with its IP address and headers (your key among them)</td><td>Per Render's and Cloudflare's terms</td></tr>
     <tr><td>Zoho</td><td>Receives and keeps email sent to an address at stk-evidence.com, and the reports mail providers send about the domain's mail</td><td>Zoho's Japan service (zoho.jp)</td></tr>
-    <tr><td>Resend</td><td>Sends two kinds of email, and no other: from 2026-12-11 12:00 UTC, the month's one email to each account billed (its amount); and to STK's operator only: 30 days before a date the operator must keep (the domain, a certificate), and when STK must be looked at (a record changed in Stripe, no signing key, Stripe not read, unexpected stops). It holds each email (the address and the message) under Resend's terms.</td><td>Sent from Tokyo; Resend keeps its records in the United States</td></tr>
+    <tr><td>Resend</td><td>Sends email to STK's operator only, and to no account: 30 days before a date the operator must keep (the domain, a certificate), and when STK is stopped. It holds each email (the address and the message) under Resend's terms.</td><td>Sent from Tokyo; Resend keeps its records in the United States</td></tr>
     <tr><td>Stripe</td><td>Your account (email address, the keys' hashes, the bank account you register on its page and the authorization to debit it), each day's bill and counts, the invoices and their debits, STK's public keys, the private halves of STK's signing keys (encrypted by STK before they are written); nothing about your customers</td><td>Per Stripe's terms</td></tr>
   </tbody>
 </table></div>
 <p>2026-11-26: Render's server for the API moved from Singapore to Virginia, United States. No sub-processor is added or replaced. The domain stays with Vercel: its transfer to Name.com is cancelled, and Name.com is taken off this list; it never held anything of a company's.</p>
-<p>2026-11-26: Resend used for one more email, starting no earlier than 2026-12-11 12:00 UTC (at least 14 days after this notice, DPA section 6): the month's one email to each account billed. The same data: the account's address.</p>
+<p>2026-11-26: Resend used for one more email, starting no earlier than 2026-12-11 12:00 UTC: the month's one email to each account billed. 2026-11-30: that email taken off before it started; Resend holds no account's address.</p>
 <p>A new or replaced subprocessor is listed here at least 14 days before it starts.</p>
 </div>
 </main>
@@ -51,8 +51,8 @@
 <p class="last">We count what it finishes.</p>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>

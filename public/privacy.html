@@ -22,7 +22,7 @@
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
 </div></header>
 <main class="wrap">
 <div class="doc">
@@ -35,12 +35,12 @@
 <p>Contact: <a href="https://www.linkedin.com/in/taisei-izawa-8140123b9" rel="noopener">LinkedIn</a>.<br>Email: <a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a></p>
 
 <h2>2. Your account</h2>
-<p>When you take a key STK keeps your email address, the time the account was made, and your Stripe customer id. The key itself is not kept: only a keyed hash of it (HMAC-SHA256). The address is kept by STK in your Stripe customer's metadata, not as Stripe's customer email, so Stripe sends you nothing of its own, except the one email the US bank network requires when you authorize the debits. When you register your bank account, Stripe receives it on its page: the bank's name, the account holder's name, the routing number and the account number, the billing address, and the authorization to debit it; you sign in to your bank through Stripe (Financial Connections), which shares with Stripe only what it needs to debit the account. STK sees the bank's name and the last 4 digits only. STK sends you one email a month, the month's amount (from 2026-12-11 12:00 UTC), through Resend (<a href="/subprocessors">Subprocessors</a>). Stripe also emails the bank account's owner once, when the authorization is given, as the US bank network requires.</p>
+<p>When you take a key STK keeps your email address, the time the account was made, and your Stripe customer id. The key itself is not kept: only a keyed hash of it (HMAC-SHA256). The address is kept by STK in your Stripe customer's metadata, not as Stripe's customer email, Stripe sends you the one email the US bank network requires when you authorize the debits, and its receipt when a debit goes through (STK gives it your address for that). When you register your bank account, Stripe receives it on its page: the bank's name, the account holder's name, the routing number and the account number, the billing address, and the authorization to debit it; you sign in to your bank through Stripe (Financial Connections), which shares with Stripe only what it needs to debit the account. STK sees the bank's name and the last 4 digits only. Stripe also emails the bank account's owner once, when the authorization is given, as the US bank network requires.</p>
 <p>To limit calls with a key that is not one of STK's, STK keeps in memory the IP address of each such call, with the times of its calls in the last minute; it is dropped when STK's server starts again, or, when more than 50,000 addresses are held, if it made no such call in the last minute; it is written nowhere.</p>
 
 
 <h2>3. What STK receives about your customers</h2>
-<p>For these STK acts as your processor under the <a href="/dpa">DPA</a>. In a count (<code>POST /v1/count</code>), STK receives exactly <code>seal</code> (SHA-256 of 32 random bytes and your row, from which nothing can be read back without the random bytes you keep). A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: the row stays with you, and of the row only its seal is sent. STK keeps no row and never receives one (<a href="/ledger">The ledger</a>); it keeps each day's counts (section 6).</p>
+<p>For these STK acts as your processor under the <a href="/dpa">DPA</a>. In a count (<code>POST /v1/count</code>), STK receives exactly <code>seal</code> (SHA-256 of 32 random bytes and your row, from which nothing can be read back without the random bytes you keep). A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: the row stays with you, and of the row only its seal is sent. STK keeps no row and never receives one; it keeps each day's counts (section 6).</p>
 
 <h2>4. This website</h2>
 <p>The site is served by Render (a static site, from 2026-11-22), which receives your IP address. It sets no tracking cookies, runs no analytics and loads nothing from anyone else.</p>
@@ -49,7 +49,7 @@
 <p>The companies on <a href="/subprocessors">Subprocessors</a>. Nobody else.</p>
 
 <h2>6. How long</h2>
-<p>STK receives and keeps no row. The seals of the day are held in memory, to count each once. STK keeps: your account (the address, in your Stripe customer's metadata, and the hashed keys); your bank account, held by Stripe; and each day's counts, as an invoice item with Stripe for each day that is billed something, holding that day's counted actions and what was billed, signed by STK. Your account is deleted 7 years after its last day (UTC) on which its key had a counted action; if it has none, 30 days after it was made. With the invoices, Stripe keeps the invoice items as payment records, and STK does not delete them. Stripe's invoices name the account by its id, not by its address. The month's email gives your days' counts. Stripe keeps payment records as the law requires.</p>
+<p>STK receives and keeps no row. The seals of today and yesterday (UTC) are held in memory, to count each once in 48 hours. STK keeps: your account (the address, in your Stripe customer's metadata, and the hashed keys); your bank account, held by Stripe; and each day's counts, as an invoice item with Stripe for each day that is billed something, holding that day's counted actions and what was billed, signed by STK. Your account is deleted 7 years after its last day (UTC) on which its key had a counted action; if it has none, 30 days after it was made. With the invoices, Stripe keeps the invoice items as payment records, and STK does not delete them. Stripe's invoices name the account by its id, not by its address. Stripe's invoice gives your days' counts, each with STK's signature. Stripe keeps payment records as the law requires.</p>
 
 <h2>7. Your rights</h2>
 <p>To see, correct or delete what STK keeps about your account (its email address and the keys' hashes), write to <a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a>. Billing records stay with Stripe as payment records. STK holds no row and nothing of your customers, so it has none of that to give, correct or delete.</p>
@@ -64,8 +64,8 @@
 <p class="last">We count what it finishes.</p>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>

@@ -22,7 +22,7 @@
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a><a href="/price">Pricing</a><a href="/ledger">Ledger</a></nav>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
 </div></header>
 <main class="wrap">
 <style>
@@ -41,6 +41,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Our mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-11-30T05:40:51Z" data-kind="change"><td>2026-11-30 05:40:51</td><td><span class="k k-change">Change</span></td><td>One line where your AI finishes an action: <code>stk.count()</code>. <code>pip install https://stk-evidence.com/stk-count.tar.gz</code> or <code>npm install https://stk-evidence.com/stk-count.tgz</code>: one file, no dependency, version 1.0.0. If STK does not answer, it sends the same seal again. The seal is optional: none sent, STK makes one. You keep nothing. The evidence is the month&rsquo;s invoice from Stripe, with each day&rsquo;s count and STK&rsquo;s signature on its line; Stripe sends a receipt when a debit goes through. Taken off: STK&rsquo;s monthly email, before it ever started; the test key; and the pages Price, Ledger, Who, If STK disappears, Vendor review and the old Changelog, each address redirected. A seal is not counted again for 48 hours, but a restart of STK forgets them; STK does not deploy in the hour around 00:00 UTC.</td></tr>
 <tr data-at="2026-11-30T05:07:57Z" data-kind="change"><td>2026-11-30 05:07:57</td><td><span class="k k-change">Change</span></td><td><code>POST /v1/count</code> now takes the seal alone: <code>{"seal": "&lt;64 hex&gt;"}</code>. A unit or a time written by your code is refused (422), because STK signs nothing it cannot check. The receipt is one line of <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. What is signed is the line before its last dot, as it is, so a check only cuts it. The JSON receipt and the <code>|</code> string of earlier today are gone; no receipt of either form was ever given to an account. A seal is now counted once in 48 hours. The same seal again the same day or the next (UTC), a retry across 00:00 UTC among them, is not counted or billed again, and gets its first line back. The check on <a href="/docs#check">Docs</a>, in Python, Node and a shell, says <code>real</code>, <code>test</code> or <code>fake</code>. The test key&rsquo;s lines are <code>test</code>.</td></tr>
 <tr data-at="2026-11-30T04:28:21Z" data-kind="mistake"><td>2026-11-30 04:28:21</td><td><span class="k k-mistake">Our mistake</span></td><td>For about 20 minutes, the check on Docs printed &ldquo;signed by STK, but its key is marked&rdquo; for the test key&rsquo;s receipts. It read the key from the place the receipt names. A receipt signed by STK could be read as a count when it was not one. The check now reads the keys from keys.json. It passes a receipt only if its kid is in keys.json and its key is not invalid. Otherwise it exits 1 with <code>not STK's: its kid is not in keys.json</code> or <code>not a count of STK's: its key is invalid</code>. This holds in Python, in Node and in the shell, and llms.txt says the same. No account&rsquo;s receipt was involved: no account has a key.</td></tr>
 <tr data-at="2026-11-30T04:12:25Z" data-kind="change"><td>2026-11-30 04:12:25</td><td><span class="k k-change">Change</span></td><td>What a receipt&rsquo;s signature is over is now one string: <code>seal|time_ms|recorded_ms|unit|account|kid|keys</code>, the seven values joined by <code>|</code>, as UTF-8. It is the same bytes in any language, and in a shell with <code>printf</code> and <code>openssl</code>. The receipt&rsquo;s JSON is unchanged. A receipt from before 2026-11-30, with six values, checks as it was. <a href="/docs#check">Docs</a> checks a receipt in Python, in Node and in a shell. A test key, <code>stk_test_check_only</code>, answers a receipt to try the check on, with no bank account; nothing it signs is counted or billed. Docs also shows a whole 200, what <code>day</code>, <code>algorithm</code>, <code>root</code> and <code>root_sig</code> are, which key signs, and what a seal sent again after 00:00 UTC is.</td></tr>
@@ -87,7 +88,6 @@
 <tr data-at="2026-11-28T07:34:21Z" data-kind="change"><td>2026-11-28 07:34:21</td><td><span class="k k-change">Change</span></td><td>STK now records against a limit each company declares. A company declares a unit it already counts, an amount at most and a period (<code>POST /v1/declarations</code>); each version is fixed when it is issued, and a change is a new version. For each action its code sends the unit, the value, the version and a seal (<code>POST /v1/check</code>); STK signs a receipt either way: inside the limit, billed at the price; outside it, $0. STK does not store the value. <code>POST /v1/ask</code> and <code>POST /v1/incident</code> are removed; the rules they used are kept as <a href="/rules-full">Past versions</a> for their receipts. The first page, the Docs, the Terms, the DPA, the MSA and every page that told of the rules are rewritten, and stk.py, stk.mjs and stk_verify.py are replaced.</td></tr>
 </tbody>
 </table></div>
-<p id="before">Before 2026-11-28, STK was a different service. Its record is <a href="/changelog/before">here</a>.</p>
 <p id="more">A signing key made invalid is in this timeline from <code>GET /v1/keys</code>, as it answered when this page was last published.</p>
 
 </div>
@@ -98,8 +98,8 @@
 <p class="last">We count what it finishes.</p>
 </div>
 <div class="top">
-<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/price">Pricing</a></li><li><a href="/ledger">The ledger</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/who">Who, What &amp; Why</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/vendor-review">Vendor review</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>
