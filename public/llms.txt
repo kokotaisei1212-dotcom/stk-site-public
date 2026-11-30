@@ -16,6 +16,7 @@ EXAMPLE
 
 OUTPUT
     stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
+    Look at the first answer only: a line means counted; 401 means a wrong key.
 
 CHECK
     Cut at the last dot. Left is signed, right is the signature.
