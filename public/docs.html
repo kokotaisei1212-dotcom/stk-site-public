@@ -123,7 +123,7 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <p><strong>Who pays.</strong> STK.</p>
 
 <h3 id="how-much">How much STK signs</h3>
-<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, STK signs no new seal that day (503). The same seal is not counted again for 48 hours. But if STK restarts, it does not remember them: a seal sent again after a restart is counted again (on the same day, the day is billed the larger of the two counts, not their sum).</p>
+<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, STK signs no new seal that day (503).</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h2 id="reference">All of STK&rsquo;s API</h2>
