@@ -53,7 +53,7 @@
 <p>The Python snippet on Docs (<a href="/docs#check">checking a receipt</a>) checks each row alone, two things, no secret needed:</p>
 <ol>
 <li><strong>The seal.</strong> SHA-256 of the random bytes and the row is the seal in the receipt. A row changed after it was sealed does not match.</li>
-<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <a href="/keys.json">https://stk-evidence.com/keys.json</a>, checks STK's Ed25519 signature over the receipt's values in the order above.</li>
+<li><strong>The signature.</strong> The public key of the receipt's <code>kid</code>, from <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code> (or <a href="/keys.json">keys.json</a>, all of them), checks STK's Ed25519 signature over the receipt's values in the order above.</li>
 </ol>
 <p>A key signs for one day only; its private half stays in Stripe, encrypted, and STK signs with it only on its day. Its public key is published, and STK does not remove it.</p>
 

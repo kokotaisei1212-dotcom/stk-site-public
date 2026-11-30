@@ -90,14 +90,12 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 </table></div>
 
 <h2 id="check">Check a receipt</h2>
-<p>Thirty lines of Python (<code>pip install cryptography</code>). Save STK's answer as it came, <code>{"receipt", "sig"}</code>; with your row, exactly as sealed, and its 32 bytes in hex, it checks the seal too. It reads the public keys from <a href="/keys.json">https://stk-evidence.com/keys.json</a>: every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them.</p>
+<p>Thirty lines of Python (<code>pip install cryptography</code>). Save STK's answer as it came, <code>{"receipt", "sig"}</code>; with your row, exactly as sealed, and its 32 bytes in hex, it checks the seal too. It reads the receipt's one public key from <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, or from a copy you keep (<code>STK_KEYS</code>): that file, or <a href="/keys.json">https://stk-evidence.com/keys.json</a>, every public key STK has made, one or more a day, published 200 days ahead of its day. STK does not delete them. A key's own file never changes, except to say the key was made invalid.</p>
 <pre class="code"># Check a receipt of STK (POST /v1/count): python3 check.py receipt.json [row.json nonce_hex]
-# receipt.json is the answer as STK gave it: {"receipt": {...}, "sig": "..."}. pip install cryptography
-import base64, hashlib, json, sys, urllib.request
+# receipt.json: the answer as STK gave it, {"receipt", "sig"}. STK_KEYS: a copy you keep (keys.json, or the kid's file)
+import base64, hashlib, json, os, sys, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-
 FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid")
-
 def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | None = None) -&gt; str:
     r = answer["receipt"]
     if list(r) != list(FIELDS):
@@ -116,11 +114,13 @@ def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | Non
         return "STK's, but not of this row: the seal does not match"
     return "STK's"
 
-
 if __name__ == "__main__":
-    keys = {k["kid"]: k for k in json.load(urllib.request.urlopen("https://stk-evidence.com/keys.json"))["keys"]}
+    answer = json.load(open(sys.argv[1]))
+    src = os.environ.get("STK_KEYS") or "https://stk-evidence.com/keys/%s.json" % answer["receipt"]["kid"]
+    d = json.load(open(src) if os.path.exists(src) else urllib.request.urlopen(src))
+    keys = {k["kid"]: k for k in d.get("keys", [d])}   # keys.json, or one key's own file
     row = open(sys.argv[2], "rb").read() if len(sys.argv) &gt; 3 else None
-    print(check(json.load(open(sys.argv[1])), keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None))
+    print(check(answer, keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None))
 </pre>
 <p>It prints <code>STK's</code>, or why not. A key made invalid stops its receipts from checking: <code>invalid_note</code> says why.</p>
 
