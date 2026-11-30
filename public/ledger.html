@@ -41,6 +41,7 @@
 <tr><td><code>unit</code></td><td>The name of what your company counts, as your code sent it (<code>refund_decision</code>).</td></tr>
 <tr><td><code>account</code></td><td>Your account's id at STK.</td></tr>
 <tr><td><code>kid</code></td><td>The key that signed it: one of the keys made for its day (UTC), two a day, 200 days ahead; a server that starts again signs with the same keys.</td></tr>
+<tr><td><code>keys</code></td><td>Where anyone checks it: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, the public key of its <code>kid</code>. Signed with the rest, so the receipt says where it is checked wherever it goes. A receipt from before 2026-11-30 has no <code>keys</code> and is signed over the six above.</td></tr>
 </tbody>
 </table></div>
 <p>The signature, <code>sig</code>, is Ed25519 over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces, in base64.</p>

@@ -12,7 +12,7 @@ It judges nothing and sees nothing but what is sent. Two calls are all of its AP
   - unit: the name of what your company counts, e.g. "refund_decision": lowercase letters, digits, _ and ., at most 64, starting with a letter.
   - seal: SHA-256 (64 lowercase hex characters) of 32 random bytes followed by your row, the record of the action in your own system. The row and the 32 bytes stay with you; STK never receives them.
   - recorded_ms: an integer, when your code recorded the action, in ms since 1970 (UTC).
-- 200: exactly {"receipt": {"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}, "sig"}, the receipt's fields in this order. sig: Ed25519, base64, over the JSON ["stk-count", the receipt's values in that order] with no spaces. Keep the answer beside the row and its 32 bytes.
+- 200: exactly {"receipt": {"seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"}, "sig"}, the receipt's fields in this order. keys is where anyone checks it: https://stk-evidence.com/keys/<kid>.json. sig: Ed25519, base64, over the JSON ["stk-count", the receipt's values in that order] with no spaces (a receipt from before 2026-11-30 has no keys, and is signed over the six). Keep the answer beside the row and its 32 bytes.
 - Billed: $0.30 for each seal counted; the same seal again the same day (UTC) is counted once. There is no test key: every 200 is billed.
 - Errors are {"error": <number>, "message": "<one sentence>"}:
   - 401: no key, or not one of STK's keys. The message gives the way to a key: POST /v1/keys (below).
@@ -42,7 +42,7 @@ def count(unit, row):
 
 ## Get a key: POST https://api.stk-evidence.com/v1/keys
 
-- curl https://api.stk-evidence.com/v1/keys --json '{}' answers {"bank_url": "https://checkout.stripe.com/..."}.
+- curl https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}' answers {"bank_url": "https://checkout.stripe.com/..."}.
 - Open bank_url in a browser: Stripe's page takes an email and a US bank account (debited by ACH, the only way STK is paid; the bank must allow instant verification). Back on stk-evidence.com the key is shown once. One key an account.
 
 ## Check a receipt

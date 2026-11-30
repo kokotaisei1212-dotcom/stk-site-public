@@ -71,7 +71,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 
 <h2 id="returns">What STK returns</h2>
 <p>200, exactly two fields: the receipt and its signature.</p>
-<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid"}</code>, in this order. <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, in <a href="/keys.json">https://stk-evidence.com/keys.json</a>. <code>sig</code>: Ed25519, base64, over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces.</p>
+<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"}</code>, in this order. <code>keys</code> is where anyone checks it: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, signed with the rest (a receipt from before 2026-11-30 has no <code>keys</code>, and is signed over the six). <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, in <a href="/keys.json">https://stk-evidence.com/keys.json</a>. <code>sig</code>: Ed25519, base64, over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces.</p>
 <p>Billed: each seal counted for your key, $0.30 (<a href="/price">Price</a>). There is no test key: your tests are billed too. A call with no key or a wrong key gets 401 and is not billed.</p>
 
 <h2 id="errors">Errors</h2>
@@ -95,17 +95,17 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 # receipt.json: the answer as STK gave it, {"receipt", "sig"}. STK_KEYS: a copy you keep (keys.json, or the kid's file)
 import base64, hashlib, json, os, sys, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid")
+FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys")   # "keys" from 2026-11-30
 def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | None = None) -&gt; str:
     r = answer["receipt"]
-    if list(r) != list(FIELDS):
+    if list(r) not in (list(FIELDS), list(FIELDS[:6])):
         return "not a receipt of POST /v1/count"
     k = keys.get(r["kid"])
     if k is None:
         return "not STK's: its key is not one of STK's"
     if k["invalid"]:
         return "its key was made invalid: " + (k["invalid_note"] or "")
-    signed = json.dumps(["stk-count"] + [r[f] for f in FIELDS], ensure_ascii=False, separators=(",", ":")).encode()
+    signed = json.dumps(["stk-count"] + [r[f] for f in r], ensure_ascii=False, separators=(",", ":")).encode()
     try:
         Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(answer["sig"]), signed)
     except Exception:
@@ -208,7 +208,7 @@ def lambda_handler(event, context):
 </table></div>
 
 <h2 id="get-keys">Get a key</h2>
-<pre class="code">curl https://api.stk-evidence.com/v1/keys --json '{}'
+<pre class="code">curl https://api.stk-evidence.com/v1/keys -H "Content-Type: application/json" -d '{}'
 {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…"}</pre>
 <p>Open <code>bank_url</code>: Stripe's page takes your email and your US bank account, once, and back on STK's page your key is shown once, working at once. STK keeps only its hash. The site has no other way to a key.</p>
 <h3 id="keys"><code>POST /v1/keys</code></h3>

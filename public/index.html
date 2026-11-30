@@ -49,8 +49,8 @@ main.wrap{max-width:none;padding-inline:0}
 .ledger tfoot td{font-weight:700}
 /* the call, under the example (CEO 2026-11-30): one box as the ledger's, the call and STK's answer; wide lines scroll inside it only */
 .call{position:relative;margin-top:24px;overflow:hidden}
-.call pre{margin:0;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre;color:#000000}
-@media (max-width:767px){.call pre{font-size:min(13px,calc((100vw - 88px) / 27.4))}}
+.call pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:#000000}
+@media (max-width:767px){.call pre{font-size:12px}}
 .call .cp{position:absolute;top:12px;right:14px;height:28px;padding:0 12px;font:inherit;font-size:13px;color:#000000;background:#FFFFFF;border:1px solid #c9ccd1;border-radius:999px;cursor:pointer}
 #ks:empty{display:none}
 #ks{margin:16px 0 0;font-size:16px;line-height:1.5}
@@ -71,9 +71,10 @@ main.wrap{max-width:none;padding-inline:0}
 <div class="ledger" role="group" aria-label="The ledger, an example"><span class="ex">Example ledger</span><table><thead><tr><th>Month</th><th class="num">Finished by AI</th><th class="ok"><span class="lc"><a href="/ledger#proves">signed by STK</a></span></th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1,200</td><td class="ok"></td></tr><tr><td>2026-02</td><td class="num">4,800</td><td class="ok"></td></tr><tr><td>2026-03</td><td class="num">2,100</td><td class="ok"></td></tr><tr><td>2026-04</td><td class="num">7,400</td><td class="ok"></td></tr><tr><td>2026-05</td><td class="num">6,300</td><td class="ok"></td></tr><tr class="tot"><td>Total</td><td class="num">&#8212;</td><td class="ok"></td></tr><tr class="cut"><td>2026-06</td><td class="num">8,400</td><td class="ok">&#10003;</td></tr><tr><td>2026-07</td><td class="num">13,900</td><td class="ok">&#10003;</td></tr><tr><td>2026-08</td><td class="num">19,600</td><td class="ok">&#10003;</td></tr><tr><td>2026-09</td><td class="num">25,800</td><td class="ok">&#10003;</td></tr><tr><td>2026-10</td><td class="num">32,400</td><td class="ok">&#10003;</td></tr></tbody><tfoot><tr><td>Total</td><td class="num">100,100</td><td class="ok"></td></tr></tfoot></table></div>
 <p class="signs">&#10003; means STK signed what you sent. <a href="/ledger#proves">STK does not watch your AI</a>.</p>
 <div class="ledger call" aria-label="POST /v1/count"><span class="ex">POST /v1/count</span><button type="button" class="cp" id="cp">Copy</button><pre id="cmd">curl https://api.stk-evidence.com/v1/count \
- -H "X-STK-Key: $STK_KEY" --json \
- '{"unit":"task_finished","recorded_ms":0,
- "seal":"'$(openssl rand -hex 32)'"}'</pre></div>
+  -H "X-STK-Key: $STK_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"unit":"task_finished","recorded_ms":0,"seal":"'$(openssl rand -hex 32)'"}'</pre></div>
+<p class="signs">The seal is your own mark for the action. STK never sees what is behind it.</p>
 <p id="ks" role="status"></p>
 <p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
 </section>
