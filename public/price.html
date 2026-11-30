@@ -34,7 +34,7 @@
 <h2 id="how">How it is billed</h2>
 <ul class="no">
   <li><strong>$0 until you use it.</strong> Keys cost nothing; there is no minimum.</li>
-  <li>There is no test key. Every call that gets a receipt is billed, your tests among them. A call with no key, or a key that is not STK's, gets 401 and is not billed.</li>
+  <li>Every call that gets a receipt of your key is billed, your tests among them. A call with no key, or a key that is not STK's, gets 401 and is not billed. The test key (<a href="/docs#test-key">Docs</a>) signs receipts to try the check on, and is never billed.</li>
   <li><strong>$0.30 for each finished action</strong>: each seal your key sends to <code>POST /v1/count</code> that STK counts and signs, whatever the unit or the action. The same seal again the same day is counted once a day (UTC).</li>
   <li>Each month (UTC) is debited on the 1st of the next, from 01:00 UTC, from the US bank account you registered once when you took your key. You do nothing. You receive one email a month from STK (from 2026-12-11 12:00 UTC): the month's amount, once the month's debits have gone through or STK has stopped trying one.</li>
 </ul>

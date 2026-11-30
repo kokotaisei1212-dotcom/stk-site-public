@@ -71,8 +71,22 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 
 <h2 id="returns">What STK returns</h2>
 <p>200, exactly two fields: the receipt and its signature.</p>
-<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"}</code>, in this order. <code>keys</code> is where anyone checks it: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, signed with the rest (a receipt from before 2026-11-30 has no <code>keys</code>, and is signed over the six). <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, in <a href="/keys.json">https://stk-evidence.com/keys.json</a>. <code>sig</code>: Ed25519, base64, over <code>["stk-count", the receipt's values in the order above]</code> as JSON with no spaces.</p>
-<p>Billed: each seal counted for your key, $0.30 (<a href="/price">Price</a>). There is no test key: your tests are billed too. A call with no key or a wrong key gets 401 and is not billed.</p>
+<p><code>receipt</code>: <code>{"seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"}</code>, in this order. <code>keys</code> is where anyone checks it: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, signed with the rest (a receipt from before 2026-11-30 has no <code>keys</code>, and is signed over the six). <code>time_ms</code> is when STK signed; <code>recorded_ms</code> is your claim, as sent. <code>kid</code>: the signing key, in <a href="/keys.json">https://stk-evidence.com/keys.json</a>. <code>sig</code>: Ed25519, base64, over <code>seal|time_ms|recorded_ms|unit|account|kid|keys</code>: the seven values joined by <code>|</code>, as UTF-8 (a receipt from before 2026-11-30: over <code>["stk-count", its six values]</code> as JSON with no spaces).</p>
+<p>A 200, whole:</p>
+<pre class="code" id="answer">{
+  "receipt": {
+    "seal": "9fbc32725c73128962069231b7c7aab0e69de6eb0fc4131fe2adf31b5a5706e7",
+    "time_ms": 1796011953568,
+    "recorded_ms": 1796011950000,
+    "unit": "task_finished",
+    "account": "test",
+    "kid": "test",
+    "keys": "https://stk-evidence.com/keys/test.json"
+  },
+  "sig": "Hvy8kz09Nla5+SzkZ3FGidP7gaMHa6+xyIeB4b3Ncha4SK4VlrBfRCEKMspok4ztvXoF28gTO6tjsMVL0d5uCg=="
+}</pre>
+<p>Billed: each seal counted for your key, $0.30 (<a href="/price">Price</a>). A call with no key or a wrong key gets 401 and is not billed.</p>
+<p id="test-key">Test key: <code>X-STK-Key: stk_test_check_only</code>. With it, <code>POST /v1/count</code> answers a receipt of account <code>test</code> and kid <code>test</code>, to try the check on, with no bank account. Nothing it signs is counted, billed or kept.</p>
 
 <h2 id="errors">Errors</h2>
 <p>Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else. Nothing in an error is counted or billed.</p>
@@ -95,24 +109,24 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 # receipt.json: the answer as STK gave it, {"receipt", "sig"}. STK_KEYS: a copy you keep (keys.json, or the kid's file)
 import base64, hashlib, json, os, sys, urllib.request
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys")   # "keys" from 2026-11-30
+FIELDS = ("seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys")
+def signed(r: dict) -&gt; bytes:   # the seven values joined by "|"; a receipt from before 2026-11-30: six, as JSON
+    if list(r) == list(FIELDS):
+        return "|".join(str(r[f]) for f in FIELDS).encode()
+    return json.dumps(["stk-count"] + [r[f] for f in FIELDS[:6]], ensure_ascii=False, separators=(",", ":")).encode()
 def check(answer: dict, keys: dict, row: bytes | None = None, nonce: bytes | None = None) -&gt; str:
-    r = answer["receipt"]
+    r, k = answer["receipt"], keys.get(answer["receipt"].get("kid"))
     if list(r) not in (list(FIELDS), list(FIELDS[:6])):
         return "not a receipt of POST /v1/count"
-    k = keys.get(r["kid"])
     if k is None:
         return "not STK's: its key is not one of STK's"
-    if k["invalid"]:
-        return "its key was made invalid: " + (k["invalid_note"] or "")
-    signed = json.dumps(["stk-count"] + [r[f] for f in r], ensure_ascii=False, separators=(",", ":")).encode()
     try:
-        Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(answer["sig"]), signed)
+        Ed25519PublicKey.from_public_bytes(base64.b64decode(k["public_key"])).verify(base64.b64decode(answer["sig"]), signed(r))
     except Exception:
         return "not STK's: the signature does not match the receipt"
     if row is not None and hashlib.sha256(nonce + row).hexdigest() != r["seal"]:
         return "STK's, but not of this row: the seal does not match"
-    return "STK's"
+    return "STK's" if not k["invalid"] else "signed by STK, but its key is marked: " + (k["invalid_note"] or "")
 
 if __name__ == "__main__":
     answer = json.load(open(sys.argv[1]))
@@ -120,9 +134,33 @@ if __name__ == "__main__":
     d = json.load(open(src) if os.path.exists(src) else urllib.request.urlopen(src))
     keys = {k["kid"]: k for k in d.get("keys", [d])}   # keys.json, or one key's own file
     row = open(sys.argv[2], "rb").read() if len(sys.argv) &gt; 3 else None
-    print(check(answer, keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None))
-</pre>
-<p>It prints <code>STK's</code>, or why not. A key made invalid stops its receipts from checking: <code>invalid_note</code> says why.</p>
+    print(check(answer, keys, row, bytes.fromhex(sys.argv[3]) if row is not None else None))</pre>
+<pre class="code" id="check-node">// Check a receipt of STK (Node 18 or later): node check.mjs receipt.json. STK_KEYS: a copy you keep, as above
+import { readFileSync } from "node:fs";
+import { createPublicKey, verify } from "node:crypto";
+const FIELDS = ["seal", "time_ms", "recorded_ms", "unit", "account", "kid", "keys"];
+const answer = JSON.parse(readFileSync(process.argv[2], "utf8")), r = answer.receipt;
+const d = process.env.STK_KEYS ? JSON.parse(readFileSync(process.env.STK_KEYS, "utf8")) : await (await fetch(`https://stk-evidence.com/keys/${r.kid}.json`)).json();
+const k = (d.keys || [d]).find(x =&gt; x.kid === r.kid);
+const signed = Object.keys(r).join() === FIELDS.join() ? FIELDS.map(f =&gt; String(r[f])).join("|")
+  : JSON.stringify(["stk-count", ...FIELDS.slice(0, 6).map(f =&gt; r[f])]);   // a receipt from before 2026-11-30: six, as JSON
+const pub = k &amp;&amp; createPublicKey({ key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), Buffer.from(k.public_key, "base64")]), format: "der", type: "spki" });
+const ok = pub &amp;&amp; verify(null, Buffer.from(signed, "utf8"), pub, Buffer.from(answer.sig, "base64"));
+console.log(!k ? "not STK's: its key is not one of STK's" : !ok ? "not STK's: the signature does not match the receipt"
+  : k.invalid ? "signed by STK, but its key is marked: " + k.invalid_note : "STK's");</pre>
+<pre class="code" id="check-shell"># Shell (bash, openssl 3 or later): the receipt's seven values as STK sent them, its sig, and the public_key of its kid
+printf '%s|%s|%s|%s|%s|%s|%s' "$SEAL" "$TIME_MS" "$RECORDED_MS" "$UNIT" "$ACCOUNT" "$KID" "$KEYS" &gt; signed.txt
+{ printf '\060\052\060\005\006\003\053\145\160\003\041\000'; printf %s "$PUBLIC_KEY" | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
+printf %s "$SIG" | base64 -d &gt; sig.bin
+openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in signed.txt -sigfile sig.bin   # Signature Verified Successfully</pre>
+<p>Each prints <code>STK's</code>, or why not. What is signed is the receipt's seven values joined by <code>|</code>, in order: <code>seal|time_ms|recorded_ms|unit|account|kid|keys</code>, as UTF-8. A key made invalid is said so: <code>invalid_note</code> says why.</p>
+<ul id="keys-fields">
+<li><code>day</code>: the day (UTC) the key signs for.</li>
+<li><code>algorithm</code>: always <code>Ed25519</code>.</li>
+<li><code>root</code>, <code>root_sig</code>: which of STK's root keys certified the key, and its signature; null, or absent, on every key until STK publishes its root keys.</li>
+<li>A key signs only receipts whose <code>time_ms</code> falls on its <code>day</code> (UTC), never outside it.</li>
+<li>A seal sent again after 00:00 UTC is signed with a key of the new day, and counted and billed again on that day.</li>
+</ul>
 
 <h2 id="own-code">From your own code</h2>
 <p>Where your code has finished the action (the function that issues the refund, books the appointment or closes the case), right after it. Set <code>STK_KEY</code> in the environment; never write a key into the code. Your code does what it does today whatever STK answers. Keep each line (the row, its 32 bytes, STK's answer) in your own store: STK has no copy.</p>
