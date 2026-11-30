@@ -1,0 +1,10 @@
+{
+ "algorithm": "Ed25519",
+ "day": "2027-05-27",
+ "invalid": null,
+ "invalid_note": null,
+ "kid": "20270527-255d25ac",
+ "public_key": "/WLFBx2J3GmdAQI69ax1evIC3Qa7R4uzljRp/NTgeog=",
+ "root": null,
+ "root_sig": null
+}

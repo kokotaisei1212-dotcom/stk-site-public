@@ -1,0 +1,10 @@
+{
+ "algorithm": "Ed25519",
+ "day": "2027-03-17",
+ "invalid": null,
+ "invalid_note": null,
+ "kid": "20270317-136904e7",
+ "public_key": "TFaWdlrcznxEPDrcnt0SalQjR139js08ivt3utylTRw=",
+ "root": null,
+ "root_sig": null
+}
