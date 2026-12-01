@@ -32,14 +32,14 @@
 <li>A count&rsquo;s seal: in memory, 48 hours (today and yesterday, UTC).</li>
 <li>Each day&rsquo;s count, signed by STK: in Stripe, as an invoice item, kept as a payment record.</li>
 <li>Your key: only its keyed hash (HMAC-SHA256), in Stripe, until a new key replaces it.</li>
-<li>Your email address: in Stripe, until the account is deleted, 7 years after its last day with a counted action (30 days if none).</li>
+<li>Your email address: in Stripe, until the account is deleted, 7 years after its last day with a counted STK action (30 days if none).</li>
 <li>Your bank account and the authorization to debit it: in Stripe only, until then; STK sees the bank&rsquo;s name and the last 4 digits.</li>
 <li>The address of a call with a wrong key: in memory, a minute.</li>
 </ul>
 <p>Who else holds it: Stripe; Render and Cloudflare, which every call and visit passes through; GitHub, STK&rsquo;s public keys only. All of them: <a href="/subprocessors">Subprocessors</a>.</p>
-<p>STK never receives the conversation, your customer, or the id of an action: only the seal.</p>
+<p>STK never receives the conversation, your customer, or the id of an STK action: only the seal.</p>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+<footer><div class="wrap"><p><a href="/publish">Index</a> · <a href="/report">Report</a> · <a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

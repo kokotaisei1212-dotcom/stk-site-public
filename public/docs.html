@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Docs · STK</title>
-<meta name="description" content="One call where your AI finishes an action: POST /v1/count. The calls of STK&#x27;s API, in full.">
+<meta name="description" content="One call where your AI finishes an STK action: POST /v1/count. The calls of STK&#x27;s API, in full.">
 <link rel="canonical" href="https://stk-evidence.com/docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/docs">
 <meta property="og:title" content="Docs · STK">
-<meta property="og:description" content="One call where your AI finishes an action: POST /v1/count. The calls of STK&#x27;s API, in full.">
+<meta property="og:description" content="One call where your AI finishes an STK action: POST /v1/count. The calls of STK&#x27;s API, in full.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Docs · STK">
-<meta name="twitter:description" content="One call where your AI finishes an action: POST /v1/count. The calls of STK&#x27;s API, in full.">
+<meta name="twitter:description" content="One call where your AI finishes an STK action: POST /v1/count. The calls of STK&#x27;s API, in full.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -38,25 +38,25 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 </style>
 <div class="doc">
 <div class="eyebrow">Docs</div>
-<h1 id="top">One call per action</h1>
+<h1 id="top">One call per STK action</h1>
 <p>Counted outside the company that ran it.</p>
 <ol class="steps">
   <li>Get your key, once (<a href="#get-keys">below</a>).</li>
-  <li>Where your AI has finished an action, one call: <a href="#count"><code>POST /v1/count</code></a>. Your AI writes it in its own language from the form below.</li>
+  <li>Where your AI has finished an STK action, one call: <a href="#count"><code>POST /v1/count</code></a>. Your AI writes it in its own language from the form below.</li>
 </ol>
 <p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
-<p id="fewer">The count on the invoice can be lower than the actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
+<p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
 
 <h2 id="count"><code>POST /v1/count</code></h2>
 <pre class="code">POST https://api.stk-evidence.com/v1/count
 X-STK-Key: &lt;key&gt;
 {}
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK: STK is stronger not knowing it. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished action, not to its container (a conversation or a job): two actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any action only one side has.</p>
+<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one STK action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK: STK is stronger not knowing it. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.</p>
 
 <h2 id="not-done">What STK does not do</h2>
 <p>STK does not watch your AI. It counts what you send, when you send it, and signs it.</p>
-<p>It cannot know about actions you do not send. A count you never make does not exist, and it will not show up on your bill.</p>
+<p>It cannot know about STK actions you do not send. A count you never make does not exist, and it will not show up on your bill.</p>
 <p>Inside a vendor's product, what is counted is what the vendor reported.</p>
 
 <h2 id="receive">What STK receives</h2>
@@ -115,7 +115,7 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <p><strong>What happens.</strong> STK signs only with keys whose public keys it has already written to Stripe; each day's keys are made 200 days ahead. With no published key for the day it signs nothing: every count with a key is answered 503, and nothing is billed. When it can write a public key again, the next count is signed. A server that is starting and has not read its records in Stripe answers 503; send the same seal again when STK answers. The same 503 comes for a moment when STK is deployed, until the process before it stops. Your code decides what your AI does whatever STK answers. Nobody has to do anything.</p>
 
 <h3 id="start-day">A day STK started again on</h3>
-<p><strong>What happens.</strong> STK writes each company's count of the day to Stripe every 2 minutes. When its server starts again in a day (a deploy, or after it stopped), it cannot know which seals were counted before the start, so it never adds the two counts: the day is billed as the larger of them. The actions of the smaller count, and those not yet written when the server stopped, are not billed. A bill can come out lower than the number of seals STK counted. It cannot come out higher. STK does not deploy in the hour before or after 00:00 UTC; each deploy is in the <a href="/changelog">Changelog</a>; the later in a day it deploys, the more of that day's count can be left unbilled.</p>
+<p><strong>What happens.</strong> STK writes each company's count of the day to Stripe every 2 minutes. When its server starts again in a day (a deploy, or after it stopped), it cannot know which seals were counted before the start, so it never adds the two counts: the day is billed as the larger of them. The STK actions of the smaller count, and those not yet written when the server stopped, are not billed. A bill can come out lower than the number of seals STK counted. It cannot come out higher. STK does not deploy in the hour before or after 00:00 UTC; each deploy is in the <a href="/changelog">Changelog</a>; the later in a day it deploys, the more of that day's count can be left unbilled.</p>
 <p><strong>Who pays.</strong> STK.</p>
 
 <h3 id="how-much">How much STK signs</h3>
@@ -126,11 +126,15 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <p>Base: <code>https://api.stk-evidence.com</code>. These are all of STK's API.</p>
 <div class="table"><table>
 <tbody>
-<tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An action your AI finished: counted, and a signed line back.</td></tr>
+<tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back.</td></tr>
 <tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s bank page. No key.</td></tr>
 <tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
+<tr><td><a href="#statement"><code>GET /v1/statement</code></a></td><td>Your STK count for a quarter that has ended, one signed line.</td></tr>
 </tbody>
 </table></div>
+
+<h2 id="statement"><code>GET /v1/statement</code></h2>
+<p>Your key in <code>X-STK-Key</code>, and <code>?period=YYYYQn</code>: a quarter that has ended, 2026Q4 or later. One line back, <code>text/plain</code>: <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, your STK count for that quarter. It is checked as a receipt is: cut at the last dot, Ed25519 over the left part, with the key of its <code>kid</code>. Asked again, the same line. A quarter not ended, or a period in another form: 422.</p>
 
 <h2 id="get-keys">Get a key</h2>
 <pre class="code">POST https://api.stk-evidence.com/v1/keys
@@ -149,6 +153,6 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <p><a href="/cancel">Cancel</a>.</p>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+<footer><div class="wrap"><p><a href="/publish">Index</a> · <a href="/report">Report</a> · <a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

@@ -40,7 +40,7 @@
 
 
 <h2>3. What STK receives about your customers</h2>
-<p>For these STK acts as your processor under the <a href="/dpa">DPA</a>. In a count (<code>POST /v1/count</code>), STK receives exactly <code>seal</code> (SHA-256 of a string only you and the other side know and the id of the one action, from which nothing can be read back without that string, which STK is never sent). A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: the row stays with you, and of the row only its seal is sent. STK keeps no row and never receives one; it keeps each day's counts (section 6).</p>
+<p>For these STK acts as your processor under the <a href="/dpa">DPA</a>. In a count (<code>POST /v1/count</code>), STK receives exactly <code>seal</code> (SHA-256 of a string only you and the other side know and the id of the one STK action, from which nothing can be read back without that string, which STK is never sent). A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value: the row stays with you, and of the row only its seal is sent. STK keeps no row and never receives one; it keeps each day's counts (section 6).</p>
 
 <h2>4. This website</h2>
 <p>The site is served by Render (a static site, from 2026-11-22), which receives your IP address. It sets no tracking cookies, runs no analytics and loads nothing from anyone else.</p>
@@ -49,7 +49,7 @@
 <p>The companies on <a href="/subprocessors">Subprocessors</a>. Nobody else.</p>
 
 <h2>6. How long</h2>
-<p>STK receives and keeps no row. The seals of today and yesterday (UTC) are held in memory, to count each once in 48 hours. STK keeps: your account (the address, in your Stripe customer's metadata, and the hashed keys); your bank account, held by Stripe; and each day's counts, as an invoice item with Stripe for each day that is billed something, holding that day's counted actions and what was billed, signed by STK. Your account is deleted 7 years after its last day (UTC) on which its key had a counted action; if it has none, 30 days after it was made. With the invoices, Stripe keeps the invoice items as payment records, and STK does not delete them. Stripe's invoices name the account by its id, not by its address. Stripe's invoice gives your days' counts, each with STK's signature. Stripe keeps payment records as the law requires.</p>
+<p>STK receives and keeps no row. The seals of today and yesterday (UTC) are held in memory, to count each once in 48 hours. STK keeps: your account (the address, in your Stripe customer's metadata, and the hashed keys); your bank account, held by Stripe; and each day's counts, as an invoice item with Stripe for each day that is billed something, holding that day's counted STK actions and what was billed, signed by STK. Your account is deleted 7 years after its last day (UTC) on which its key had a counted STK action; if it has none, 30 days after it was made. With the invoices, Stripe keeps the invoice items as payment records, and STK does not delete them. Stripe's invoices name the account by its id, not by its address. Stripe's invoice gives your days' counts, each with STK's signature. Stripe keeps payment records as the law requires.</p>
 
 <h2>7. Your rights</h2>
 <p>What STK keeps about your account is its email address and the keys' hashes, in Stripe, deleted as section 6 says. A new key replaces the one before (<a href="/docs#lost">Docs</a>). Billing records stay with Stripe as payment records. STK holds no row and nothing of your customers, so it has none of that to give, correct or delete.</p>
@@ -58,6 +58,6 @@
 <p>STK posts changes on this page with a new date.</p>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+<footer><div class="wrap"><p><a href="/publish">Index</a> · <a href="/report">Report</a> · <a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

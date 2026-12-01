@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI meter</title>
-<meta name="description" content="Count what your AI finishes. Signed outside your company. $0.30 an action.">
+<title>STK</title>
+<meta name="description" content="AI&#x27;s output has no official number. STK counts what your AI finishes, and signs each count outside your company.">
 <link rel="canonical" href="https://stk-evidence.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/">
-<meta property="og:title" content="AI meter">
-<meta property="og:description" content="Count what your AI finishes. Signed outside your company. $0.30 an action.">
+<meta property="og:title" content="STK">
+<meta property="og:description" content="AI&#x27;s output has no official number. STK counts what your AI finishes, and signs each count outside your company.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AI meter">
-<meta name="twitter:description" content="Count what your AI finishes. Signed outside your company. $0.30 an action.">
+<meta name="twitter:title" content="STK">
+<meta name="twitter:description" content="AI&#x27;s output has no official number. STK counts what your AI finishes, and signs each count outside your company.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,33 +22,31 @@
 <body class="home">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><form class="bar-get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form></nav>
+<nav class="links" aria-label="Pages"></nav>
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-11-30): AI meter, a third of the screen; one sentence; the button; the price; the terms; the block in the middle of the screen, the footer below it. Nothing but letters and the button */
+/* the first page (CEO 2026-12-01): one line, two sentences, the country, the two ways in. Nothing else: no price, no key */
 main.wrap{max-width:none;padding-inline:0}
 .col{box-sizing:border-box;min-height:100vh;min-height:100svh;max-width:none;margin:0;padding:calc(var(--bar) + 2vh) 24px 2vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.col h1{margin:0;font-size:min(33vh,22vw);font-weight:800;line-height:.95;letter-spacing:-.04em;white-space:nowrap}
-.col .lead{margin:4vh 0 0;font-size:24px;line-height:1.45}
-@media (max-width:767px){.col .lead{font-size:18px}}
-.get{margin:5vh 0 0}
-.get button{height:60px;padding:0 40px;font:inherit;font-size:19px;font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:999px;cursor:pointer}
-.col .price{margin:3vh 0 0;font-size:20px;line-height:1.5;font-weight:600}
-.terms{margin:16px 0 0;font-size:14px;line-height:1.5;color:#6b7280;text-align:center}
-.terms a{color:inherit;text-decoration:underline}
-.bar .links .bar-get button{height:36px;padding:0 16px;font-size:14px;font-weight:600;color:#FFFFFF;background:#000000;border-radius:999px}
-.bar .links .bar-get button:hover{text-decoration:none}
+.col h1{margin:0;font-size:clamp(32px,4.5vw,80px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.col .lead{margin:4vh 0 0;max-width:36em;font-size:22px;line-height:1.45}
+.col .where{margin:3vh 0 0;font-size:16px;color:#6b7280}
+.col .ways{margin:5vh 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.col .ways a{display:inline-block;padding:16px 28px;font-size:17px;font-weight:600;color:#FFFFFF;background:#000000;border-radius:999px;text-decoration:none}
+@media (max-width:767px){.col .lead{font-size:18px}.col .ways{flex-direction:column;align-items:stretch}}
 </style>
 <section class="col" aria-labelledby="first-line">
-<h1 id="first-line">AI meter</h1>
-<p class="lead">Count what your AI finishes.<br>Signed outside your company.</p>
-<form class="get" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get an API key</button></form>
-<p class="price">$0.30 an action.</p>
-<p class="terms">Using STK is subject to the <a href="/terms">terms</a>.</p>
+<h1 id="first-line">AI's output has no official number.</h1>
+<p class="lead">STK counts what your AI finishes, and signs each count outside your company.<br>A body publishes the index. Its members report into it.</p>
+<p class="where">United States.</p>
+<ul class="ways">
+<li><a href="/publish">For a body publishing the index</a></li>
+<li><a href="/report">For a company reporting into it</a></li>
+</ul>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "One call per action. Counted outside the company that ran it.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "STK counts what your AI finishes, and signs each count outside your company.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
-<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+<footer><div class="wrap"><p><a href="/publish">Index</a> · <a href="/report">Report</a> · <a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

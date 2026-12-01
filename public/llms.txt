@@ -1,24 +1,24 @@
-STK counts one finished AI action and signs it.
+STK counts one finished AI STK action and signs it.
 
   POST https://api.stk-evidence.com/v1/count
   X-STK-Key: <key>
   {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
   The same seal within 48 hours: counted once; the first line comes back. {} as the body: STK makes the seal.
 
-  Seal: sha256(<a string only the two sides know> + <the id of that one action>), 64 hex, the string in STK_SALT.
+  Seal: sha256(<a string only the two sides know> + <the id of that one STK action>), 64 hex, the string in STK_SALT.
         The two as UTF-8 text, nothing between them: printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1
   Do not send this string to STK: STK is stronger not knowing it.
   Make it once, with: openssl rand -hex 32. Keep it. Do not send it to STK.
-  A seal points to one finished action, not to its container (a conversation or a job): two actions finished in one container, two ids.
+  A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids.
   With a random seal, the receipts are only in one company's hands.
-  With the same seal on both sides, the two sets of receipts side by side show any action only one side has.
+  With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.
 
   No key: POST /v1/keys {} returns a Stripe page.
           Register a US bank account once. The key is shown once.
   Lost key: POST /v1/keys {} and the same bank account again. Another bank account: POST /v1/keys with X-STK-Key.
   Leaving: stop calling.
 
-  $0.30 an action. One debit a month.
+  $0.30 an STK action. One debit a month.
   Check: cut at the last dot; Ed25519 over the left part; sig is base64.
          Key: https://stk-evidence.com/keys/<kid>.json ("invalid" not null: not STK's).
   Terms: https://stk-evidence.com/terms
