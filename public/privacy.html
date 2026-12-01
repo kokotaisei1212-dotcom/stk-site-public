@@ -32,6 +32,7 @@
 
 <h2>1. Who provides STK</h2>
 <p>STK is provided by Taisei Izawa (井澤大成), an individual in Toyama, Japan.</p>
+<p>Contact: <a href="mailto:izatai12@icloud.com">izatai12@icloud.com</a>. For legal notices only. Not for support.</p>
 
 <h2>2. Your account</h2>
 <p>When you take a key STK keeps your email address, the time the account was made, and your Stripe customer id. The key itself is not kept: only a keyed hash of it (HMAC-SHA256). The address is kept by STK in your Stripe customer's metadata, not as Stripe's customer email. Stripe sends you its receipt when a debit goes through (STK gives it your address for that). When you register your bank account, Stripe receives it on its page: the bank's name, the account holder's name, the routing number and the account number, the billing address, and the authorization to debit it; you sign in to your bank through Stripe (Financial Connections), which shares with Stripe only what it needs to debit the account. STK sees the bank's name and the last 4 digits only. Stripe also emails the bank account's owner once, when the authorization is given, as the US bank network requires.</p>
@@ -64,7 +65,7 @@
 <div class="top">
 <div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/status">Status</a></li></ul></div>
 <div><h2>Evidence</h2><ul><li><a href="/verify">Verify</a></li><li><a href="/key-files">Keys</a></li><li><a href="/receipt-format">Receipt format</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/security">Security</a></li><li><a href="/cancel">Cancel</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/security">Security</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/cancel">Cancel</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>

@@ -141,8 +141,9 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, that it is shown once, and the next call. Again: 409.</p>
 <h3 id="keys"><code>POST /v1/keys</code></h3>
 <p>A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). With your key in <code>X-STK-Key</code>: the page registers another bank account to your account. A page gives one key. 3 bank pages an hour from one address.</p>
+<p id="key-is-account">A key is the account itself. STK cannot recover it.</p>
 <p id="lost">Lost your key? <code>POST /v1/keys</code> with <code>{}</code>, and register the same bank account again: a new key. An account has one key: a new one replaces it, and the one before stops. Another bank account on an address that has an account: only with the key (409 without it). Your bank must let you sign in to it on Stripe's page (instant verification); there is no other way to register a bank account.</p>
-<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe's page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month's, each such line saying it was carried, for as many months as it takes. Your receipts are as always. If a debit is refused: <a href="#debit-refused">Known limits</a>. When a debit goes through, Stripe sends a receipt to your address. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
+<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe's page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month's, each such line saying it was carried, for as many months as it takes. Your receipts are as always. If a debit is refused: <a href="#debit-refused">Known limits</a>. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
 
 <h2 id="stop">Leaving</h2>
 <p><a href="/cancel">Cancel</a>.</p>
@@ -155,7 +156,7 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <div class="top">
 <div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/status">Status</a></li></ul></div>
 <div><h2>Evidence</h2><ul><li><a href="/verify">Verify</a></li><li><a href="/key-files">Keys</a></li><li><a href="/receipt-format">Receipt format</a></li></ul></div>
-<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/security">Security</a></li><li><a href="/cancel">Cancel</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/security">Security</a></li><li><a href="/if-stk-disappears">If STK disappears</a></li><li><a href="/cancel">Cancel</a></li></ul></div>
 </div>
 <div class="end"><p>© 2026 STK</p></div>
 </div></footer>
