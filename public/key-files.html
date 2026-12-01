@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Keys · STK</title>
+<meta name="description" content="STK&#x27;s public keys: keys.json, and one file for each key.">
+<link rel="canonical" href="https://stk-evidence.com/key-files">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STK">
+<meta property="og:url" content="https://stk-evidence.com/key-files">
+<meta property="og:title" content="Keys · STK">
+<meta property="og:description" content="STK&#x27;s public keys: keys.json, and one file for each key.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Keys · STK">
+<meta name="twitter:description" content="STK&#x27;s public keys: keys.json, and one file for each key.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.d6b7cae.css">
+</head>
+<body class="page">
+<header class="bar" id="bar"><div class="wrap">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
+</div></header>
+<main class="wrap">
+<div class="doc">
+<div class="eyebrow">Evidence</div>
+<h1>Keys</h1>
+<p><a href="/keys.json"><code>https://stk-evidence.com/keys.json</code></a>: every public key STK has signed with.</p>
+<p><code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>: one key. The <code>kid</code> in a receipt names its file.</p>
+<ul>
+<li><code>day</code>: the day (UTC) the key signs for. A key signs only receipts whose <code>time_ms</code> falls on its day.</li>
+<li><code>algorithm</code>: always <code>Ed25519</code>. <code>public_key</code>: base64.</li>
+<li><code>invalid</code>: null, or when the key was made invalid; a receipt signed by an invalid key is not STK&rsquo;s.</li>
+<li><code>root</code>, <code>root_sig</code>: null. No root key certifies STK&rsquo;s keys.</li>
+<li><code>verify</code>: how to check a receipt with this key.</li>
+</ul>
+</div>
+</main>
+<footer class="dark"><div class="wrap">
+<div class="head">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+</div>
+<div class="top">
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/status">Status</a></li></ul></div>
+<div><h2>Evidence</h2><ul><li><a href="/verify">Verify</a></li><li><a href="/key-files">Keys</a></li><li><a href="/receipt-format">Receipt format</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/security">Security</a></li><li><a href="/cancel">Cancel</a></li></ul></div>
+</div>
+<div class="end"><p>© 2026 STK</p></div>
+</div></footer>
+</body>
+</html>

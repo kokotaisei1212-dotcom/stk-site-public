@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://stk-evidence.com/</loc></url>
+  <url><loc>https://stk-evidence.com/cancel</loc></url>
   <url><loc>https://stk-evidence.com/changelog</loc></url>
   <url><loc>https://stk-evidence.com/docs</loc></url>
   <url><loc>https://stk-evidence.com/dpa</loc></url>
+  <url><loc>https://stk-evidence.com/key-files</loc></url>
   <url><loc>https://stk-evidence.com/msa</loc></url>
   <url><loc>https://stk-evidence.com/privacy</loc></url>
+  <url><loc>https://stk-evidence.com/receipt-format</loc></url>
+  <url><loc>https://stk-evidence.com/security</loc></url>
+  <url><loc>https://stk-evidence.com/status</loc></url>
   <url><loc>https://stk-evidence.com/subprocessors</loc></url>
   <url><loc>https://stk-evidence.com/terms</loc></url>
+  <url><loc>https://stk-evidence.com/verify</loc></url>
   <url><loc>https://stk-evidence.com/llms.txt</loc></url>
 </urlset>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verify · STK</title>
+<meta name="description" content="How to check an STK receipt: three steps and the key&#x27;s address.">
+<link rel="canonical" href="https://stk-evidence.com/verify">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STK">
+<meta property="og:url" content="https://stk-evidence.com/verify">
+<meta property="og:title" content="Verify · STK">
+<meta property="og:description" content="How to check an STK receipt: three steps and the key&#x27;s address.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Verify · STK">
+<meta name="twitter:description" content="How to check an STK receipt: three steps and the key&#x27;s address.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.d6b7cae.css">
+</head>
+<body class="page">
+<header class="bar" id="bar"><div class="wrap">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
+</div></header>
+<main class="wrap">
+<div class="doc">
+<div class="eyebrow">Evidence</div>
+<h1>Verify</h1>
+<ol class="steps">
+  <li>Cut the receipt at its last dot: the left part, and <code>sig</code>.</li>
+  <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>. Its <code>invalid</code> must be null.</li>
+  <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
+</ol>
+</div>
+</main>
+<footer class="dark"><div class="wrap">
+<div class="head">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+</div>
+<div class="top">
+<div><h2>Services</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/changelog">Changelog</a></li><li><a href="/status">Status</a></li></ul></div>
+<div><h2>Evidence</h2><ul><li><a href="/verify">Verify</a></li><li><a href="/key-files">Keys</a></li><li><a href="/receipt-format">Receipt format</a></li></ul></div>
+<div><h2>Information</h2><ul><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/dpa">DPA</a></li><li><a href="/msa">MSA</a></li><li><a href="/subprocessors">Subprocessors</a></li><li><a href="/security">Security</a></li><li><a href="/cancel">Cancel</a></li></ul></div>
+</div>
+<div class="end"><p>© 2026 STK</p></div>
+</div></footer>
+</body>
+</html>
