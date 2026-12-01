@@ -1,9 +1,8 @@
-/* shared by every page. White, with a little black: the footer. Text and lines only; no font, no image, no script. */
+/* shared by every page. White. Text and lines only; no font, no image, no script. */
 :root{--bg:#FFFFFF;--ink:#000000;--muted:#6E6E73;--line:#E5E5EA;
   --sans:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --pad:24px;--bar:80px;color-scheme:light}
-.dark{--bg:#000000;--ink:#FFFFFF;--muted:#8A8A8E;--line:#1F1F22;background:var(--bg);color:var(--ink);color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar) - 1px)}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -50,18 +49,11 @@ code,pre,kbd{font-family:var(--mono);font-size:.9em}
 .doc td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc td:last-child,.doc th:last-child{padding-right:0}
 
-/* the footer (CEO 2026-12-01): the mark alone; three columns of equal width; twice the space */
-footer{padding:128px 0 96px;border-top:0}
-footer .head{display:flex;flex-direction:column;align-items:flex-start}
-footer .top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px;margin-top:128px}
-footer h2{margin:0 0 8px;font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#7a7f87}
-footer ul{list-style:none;margin:0;padding:0}
-footer li{margin:0;font-size:15px;line-height:2.2}
-footer li a{color:#c9ccd1;text-decoration:none}
-footer li a:hover{text-decoration:underline}
-@media (max-width:480px){footer .top{gap:40px 12px}footer li{font-size:14px;line-height:2}}
-footer .end{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:#7a7f87;font-size:13px}
-footer .end p{margin:0}
+/* the foot (CEO 2026-12-01): small grey links on white, one run, wrapping; not a section */
+footer{padding:48px 0 40px}
+footer p{margin:0;font-size:13px;line-height:2;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none;white-space:nowrap}
+footer a:hover{text-decoration:underline}
 @media (min-width:768px){
 }
 @media (min-width:900px){
