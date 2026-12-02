@@ -36,6 +36,7 @@
 .tool ol.steps li{padding:20px 0 4px;border-bottom:1px solid var(--line)}
 .tool ol.steps h2{margin:0 0 10px;font-size:16px;font-weight:600}
 .tool pre{margin:0 0 16px;background:var(--panel);border-left:2px solid var(--rule);padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre}
+.tool ol.steps .then{margin:-4px 0 16px;font-size:15px;color:var(--muted)}
 .tool .def{margin-top:40px}
 .tool p{margin:0 0 14px;max-width:40em;font-size:16px;line-height:1.6}
 .tool ul.facts{list-style:none;margin:32px 0 0;padding:16px 0 0;border-top:2px solid var(--rule);max-width:860px}
@@ -46,8 +47,9 @@
 <h1 id="meter">STK — AI meter</h1>
 <p class="one">Count the STK actions your AI finishes. $0.30 each. United States.</p>
 <ol class="steps">
-<li><h2 id="get-a-key">Get a key</h2>
-<pre>curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'</pre></li>
+<li><h2 id="get-a-key">Register a US bank account, and get a key</h2>
+<pre>curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'</pre>
+<p class="then">Open the bank_url it returns and register. Stripe then sends you to a page that shows your key, once.</p></li>
 <li><h2 id="count-one">Count one STK action</h2>
 <pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d '{}'</pre></li>
 <li><h2 id="quarter-line">Take the quarter's line</h2>
