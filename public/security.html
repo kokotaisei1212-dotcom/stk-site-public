@@ -31,12 +31,12 @@
 <ul>
 <li>A count&rsquo;s seal: in memory, 48 hours (today and yesterday, UTC).</li>
 <li>Each day&rsquo;s count, signed by STK: in Stripe, as an invoice item, kept as a payment record.</li>
+<li>Each period&rsquo;s statement given: its count and key id, in Stripe, with your account, until the account is deleted.</li>
 <li>Your key: only its keyed hash (HMAC-SHA256), in Stripe, until a new key replaces it.</li>
 <li>Your email address: in Stripe, until the account is deleted, 7 years after its last day with a counted STK action (30 days if none).</li>
 <li>Your bank account and the authorization to debit it: in Stripe only, until then; STK sees the bank&rsquo;s name and the last 4 digits.</li>
-<li>The address of a call with a wrong key: in memory, a minute.</li>
 </ul>
-<p>Who else holds it: Stripe; Render and Cloudflare, which every call and visit passes through; GitHub, STK&rsquo;s public keys only. All of them: <a href="/subprocessors">Subprocessors</a>.</p>
+<p>Who else holds it: <a href="/subprocessors">Subprocessors</a>.</p>
 <p>STK never receives the conversation, your customer, or the id of an STK action: only the seal.</p>
 </div>
 </main>

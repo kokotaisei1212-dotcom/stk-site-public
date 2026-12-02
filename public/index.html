@@ -44,8 +44,7 @@
 .tool form.register button:hover{background:#1F1F22}
 .tool .def{margin-top:40px}
 .tool p{margin:0 0 14px;max-width:40em;font-size:16px;line-height:1.6}
-.tool ul.facts{list-style:none;margin:32px 0 0;padding:16px 0 0;border-top:2px solid var(--rule);max-width:860px}
-.tool ul.facts li{margin:0 0 8px;font-size:15px;line-height:1.55}
+.tool p.price{margin:32px 0 0;padding:16px 0 0;border-top:2px solid var(--rule);max-width:860px;font-size:15px;line-height:1.55}
 @media (min-width:900px){.tool{padding-block:104px 120px}}
 </style>
 <section class="tool" aria-labelledby="meter">
@@ -64,13 +63,7 @@
 <p>An STK action is one identifier in your own records that reached a finished state with no person waited on. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
 <p>An STK count is the number of STK actions in a period.</p>
 </div>
-<ul class="facts">
-<li>Each STK action is signed when it finishes, by a party independent of you and of the vendor whose product performed it.</li>
-<li>The public keys are at <a href="/key-files">/keys</a>.</li>
-<li>A line is checked by cutting it at its last dot: Ed25519 over the left part, with the public key of its kid (<a href="/verify">/verify</a>).</li>
-<li>A period closes ten minutes after it ends.</li>
-<li>$0.30 an STK action. The same for everyone. No minimum, no term, no discount.</li>
-</ul>
+<p class="price">$0.30 an STK action. The same for everyone. No minimum, no term, no discount.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "An STK count is the number of STK actions in a period.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
