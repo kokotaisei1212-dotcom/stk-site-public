@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>STK — AI meter</title>
-<meta name="description" content="An STK count is the number of STK actions a company finished in a quarter.">
+<meta name="description" content="Count the STK actions your AI finishes. $0.30 each. United States.">
 <link rel="canonical" href="https://stk-evidence.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/">
 <meta property="og:title" content="STK — AI meter">
-<meta property="og:description" content="An STK count is the number of STK actions a company finished in a quarter.">
+<meta property="og:description" content="Count the STK actions your AI finishes. $0.30 each. United States.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="STK — AI meter">
-<meta name="twitter:description" content="An STK count is the number of STK actions a company finished in a quarter.">
+<meta name="twitter:description" content="Count the STK actions your AI finishes. $0.30 each. United States.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -26,33 +26,44 @@
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-12-02): the CEO's words, short; no number, no count, no trend; no price, no key */
-.series{padding-block:72px 96px}
-.series h1{margin:0;font-family:var(--serif);font-size:clamp(40px,6vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
-.series .def{margin:20px 0 0;max-width:30em;font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.35}
-.series .text{margin-top:48px;padding-top:28px;border-top:2px solid var(--rule)}
-.series .text p{margin:0 0 14px;max-width:40em;font-size:16px;line-height:1.6}
-.series .index{width:100%;margin-top:48px;border-collapse:collapse;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule)}
-.series .index td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:baseline;font-size:16px}
-.series .index tr:last-child td{border-bottom:0}
-.series .index td:last-child{padding-right:0;text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
-.series .index td:last-child a{margin-left:14px}
-@media (min-width:900px){.series{padding-block:104px 120px}}
+/* the first page (CEO 2026-12-02): the steps first, the definition after. For one reader, a company told to report an STK
+   count: no text for a body, no number, count or trend. Each command run against the API before it was written here.
+   Made to stay as it is for fifty years: no script, no font file, no image */
+.tool{padding-block:72px 96px;max-width:1000px}
+.tool h1{margin:0;font-family:var(--serif);font-size:clamp(40px,6vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.tool .one{margin:20px 0 0;font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.35}
+.tool ol.steps{list-style:none;margin:48px 0 0;padding:0;border-top:2px solid var(--rule)}
+.tool ol.steps li{padding:20px 0 4px;border-bottom:1px solid var(--line)}
+.tool ol.steps h2{margin:0 0 10px;font-size:16px;font-weight:600}
+.tool pre{margin:0 0 16px;background:var(--panel);border-left:2px solid var(--rule);padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre}
+.tool .def{margin-top:40px}
+.tool p{margin:0 0 14px;max-width:40em;font-size:16px;line-height:1.6}
+.tool ul.facts{list-style:none;margin:32px 0 0;padding:16px 0 0;border-top:2px solid var(--rule);max-width:860px}
+.tool ul.facts li{margin:0 0 8px;font-size:15px;line-height:1.55}
+@media (min-width:900px){.tool{padding-block:104px 120px}}
 </style>
-<section class="series" aria-labelledby="series-name">
-<h1 id="series-name">STK — AI meter</h1>
-<p class="def">An STK count is the number of STK actions a company finished in a quarter.</p>
-<div class="text">
-<p>An STK action is one identifier in a company's own records that reached a finished state with no person waited on. The definition is at <a href="/counted">/counted</a>, published under CC BY 4.0. Scope: the United States.</p>
-<p>Each action is signed when it finishes, by a party independent of the company and of the vendor whose product performed it. Lines are checked against the public keys at <a href="/key-files">/keys</a>.</p>
-<p>Quarters close ten minutes after the quarter ends. The first is 2026Q4, closing 2027-01-01 00:10 UTC.</p>
+<section class="tool" aria-labelledby="meter">
+<h1 id="meter">STK — AI meter</h1>
+<p class="one">Count the STK actions your AI finishes. $0.30 each. United States.</p>
+<ol class="steps">
+<li><h2 id="get-a-key">Get a key</h2>
+<pre>curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'</pre></li>
+<li><h2 id="count-one">Count one STK action</h2>
+<pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d '{}'</pre></li>
+<li><h2 id="quarter-line">Take the quarter's line</h2>
+<pre>curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'</pre></li>
+</ol>
+<div class="def">
+<p>An STK action is one identifier in a company's own records that reached a finished state with no person waited on. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
+<p>An STK count is the number of STK actions a company finished in a quarter. Counts are published as indexes by bodies, not by STK.</p>
 </div>
-<table class="index">
-<tr><td>What one STK action is</td><td><a href="/counted">/counted</a></td></tr>
-<tr><td>For a body publishing an index</td><td><a href="/counted#body">/publish</a></td></tr>
-<tr><td>For a company reporting a count</td><td><a href="/docs">/report</a></td></tr>
-<tr><td>Keys, and how to check a line</td><td><a href="/key-files">/keys</a><a href="/verify">/verify</a></td></tr>
-</table>
+<ul class="facts">
+<li>Each STK action is signed when it finishes, by a party independent of the company and of the vendor whose product performed it.</li>
+<li>The public keys are at <a href="/key-files">/keys</a>.</li>
+<li>A line is checked by cutting it at its last dot: Ed25519 over the left part, with the public key of its kid (<a href="/verify">/verify</a>).</li>
+<li>Quarters close ten minutes after the quarter ends.</li>
+<li>$0.30 an STK action. The same for everyone. No minimum, no term, no discount.</li>
+</ul>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "An STK count is the number of STK actions a company finished in a quarter.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
