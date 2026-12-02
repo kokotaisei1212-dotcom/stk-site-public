@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Docs · STK</title>
-<meta name="description" content="One call where your AI finishes an STK action: POST /v1/count. The calls of STK&#x27;s API, in full.">
+<meta name="description" content="STK&#x27;s API in full: the three calls, the seal, what is one STK action, quarters, checking a line, paying, stopping.">
 <link rel="canonical" href="https://stk-evidence.com/docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/docs">
 <meta property="og:title" content="Docs · STK">
-<meta property="og:description" content="One call where your AI finishes an STK action: POST /v1/count. The calls of STK&#x27;s API, in full.">
+<meta property="og:description" content="STK&#x27;s API in full: the three calls, the seal, what is one STK action, quarters, checking a line, paying, stopping.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Docs · STK">
-<meta name="twitter:description" content="One call where your AI finishes an STK action: POST /v1/count. The calls of STK&#x27;s API, in full.">
+<meta name="twitter:description" content="STK&#x27;s API in full: the three calls, the seal, what is one STK action, quarters, checking a line, paying, stopping.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -41,116 +41,156 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <h1 id="top">One call per STK action</h1>
 <p>Counted outside the company that ran it.</p>
 <ol class="steps">
-  <li>Get your key, once (<a href="#get-keys">below</a>).</li>
-  <li>Where your AI has finished an STK action, one call: <a href="#count"><code>POST /v1/count</code></a>. Your AI writes it in its own language from the form below.</li>
+  <li><a href="#calls">The calls</a></li>
+  <li><a href="#seal-make">The seal</a></li>
+  <li><a href="#what-counts">What is one STK action</a></li>
+  <li><a href="#quarters">Quarters and the statement</a></li>
+  <li><a href="#check">Checking a line</a></li>
+  <li><a href="#paying">Paying, and not paying</a></li>
+  <li><a href="#stop">Stopping</a></li>
 </ol>
-<p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
-<p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
 
-<h2 id="count"><code>POST /v1/count</code></h2>
+<h2 id="calls">1. The calls</h2>
+<p>Base: <code>https://api.stk-evidence.com</code>. Every answer has <code>Cache-Control: no-store</code>. Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else; its message is the next thing to do. Nothing in an error is counted or billed.</p>
+<h3 id="reference">All of STK&rsquo;s API</h3>
+<div class="table"><table>
+<tbody>
+<tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back.</td></tr>
+<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>A key, at once. With your key: Stripe&rsquo;s page for your bank account.</td></tr>
+<tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Where Stripe sends you back from that page.</td></tr>
+<tr><td><a href="#statement"><code>GET /v1/statement</code></a></td><td>Your STK count for a quarter that has ended, one signed line.</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="keys"><code>POST /v1/keys</code></h3>
+<p id="get-keys">Get a key. Body <code>{}</code> as JSON, or a form post with no field. No key in <code>X-STK-Key</code>.</p>
+<pre class="code" id="keys-example">curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'
+→  200 {"key": "stk_live_…", "next": "POST https://api.stk-evidence.com/v1/count with your key in X-STK-Key and {} as the body. This key is shown once. Before GET https://api.stk-evidence.com/v1/statement: Register a US bank account: …"}</pre>
+<p>The key comes back at once and counts from its first call. Nothing is written to Stripe for it: its account is made at Stripe when its first day&rsquo;s counts are written, or when its bank page is asked for. The key is shown once; STK keeps only its hash. A key never counted and with no bank page stops 30 days after it was made. 3 keys an hour from one address, 300 from all addresses together.</p>
+<p>With your key in <code>X-STK-Key</code> and <code>{}</code>: <code>200 {"bank_url": "https://checkout.stripe.com/…", "next": "…"}</code> (a form post: 303 to it). Open <code>bank_url</code>: Stripe&rsquo;s page takes your email and your US bank account, once; you sign in to your bank (instant verification; there is no other way to register a bank account). The page is made only when asked for. 3 pages an hour for one account.</p>
+<p id="key-is-account">A key is the account itself. STK cannot recover it.</p>
+<p id="lost">Lost your key? <code>POST /v1/keys</code> with <code>{}</code> for a new key, then its bank page with the same bank account (and the same email address): the new key is your account&rsquo;s key from then, and the one before stops. An account has one key.</p>
+
+<h3 id="keys-back"><code>GET /v1/keys</code></h3>
+<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>. A key&rsquo;s first bank account: <code>The bank account is registered. Your key does not change.</code> A bank account registered before, on the same email address (a lost key): the key that asked for the page is that account&rsquo;s key now. Another bank account for an account that has one: a new key, shown once; the one before stops, and its next call is told the day. The same page again: 409.</p>
+
+<h3 id="count"><code>POST /v1/count</code></h3>
 <pre class="code">POST https://api.stk-evidence.com/v1/count
 X-STK-Key: &lt;key&gt;
 {}
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one STK action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK: STK is stronger not knowing it. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.</p>
-
-<h2 id="not-done">What STK does not do</h2>
+<p>The body is <code>{}</code>, or <code>{"seal": "&lt;64 hex&gt;"}</code> (section 2). Any other field: 422. With <code>{}</code>, STK makes the seal.</p>
+<h4 id="returns">What STK returns</h4>
+<p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again within 48 hours (today or yesterday, UTC) gets the same line back and is not counted again.</p>
+<p>Save each line that comes back. Your count is the number of different lines.</p>
+<p>Billed: each seal counted for your key, $0.30. A call with no key or a wrong key gets 401 and is not billed.</p>
+<h4 id="receive">What STK receives</h4>
+<p>Your key, and a seal: yours, or one STK makes. Nothing of the conversation, the customer or your records. The same seal is not counted again for 48 hours. But if STK restarts, it does not remember them.</p>
+<h4 id="not-done">What STK does not do</h4>
 <p>STK does not watch your AI. It counts what you send, when you send it, and signs it.</p>
 <p>It cannot know about STK actions you do not send. A count you never make does not exist, and it will not show up on your bill.</p>
 <p>Inside a vendor's product, what is counted is what the vendor reported.</p>
 
-<h2 id="receive">What STK receives</h2>
-<p>Your key, and a seal: yours, or one STK makes. Nothing of the conversation, the customer or your records. The same seal is not counted again for 48 hours. But if STK restarts, it does not remember them.</p>
+<h3 id="statement"><code>GET /v1/statement</code></h3>
+<pre class="code" id="statement-example">curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'
+→  stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
+<p>Your key in <code>X-STK-Key</code>, and <code>?period=YYYYQn</code>: a quarter that has ended, 2026Q4 or later. One line back, <code>text/plain</code>: your STK count for that quarter (section 4). Until your account has a bank account registered: 402, whose message says where to register it.</p>
 
-<h2 id="returns">What STK returns</h2>
-<p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again within 48 hours (today or yesterday, UTC) gets the same line back and is not counted again.</p>
-<p>Save each line that comes back. Your count is the number of different lines.</p>
-<p>Billed: each seal counted for your key, $0.30. A call with no key or a wrong key gets 401 and is not billed.</p>
-
-<h2 id="errors">Errors</h2>
-<p>Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else. Nothing in an error is counted or billed.</p>
+<h3 id="errors">Errors</h3>
 <div class="table"><table>
 <tbody>
-<tr><td>402</td><td><code>POST /v1/count</code>: STK signs nothing for your account. Your bank refused a debit for good, or refused the debits of two months in a row for want of money, or no bank account is registered. The message says what to do next.</td></tr>
-<tr><td>429</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or, for <code>POST /v1/keys</code>, more than 3 bank pages an hour from one address, or 300 from all addresses together.</td></tr>
-<tr><td>409</td><td><code>POST /v1/keys</code>: that bank page is not done, or gave its key already, or its email address has an account and the bank account is another one.</td></tr>
-<tr><td>503</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or the day full: 46,930,325 seals, of all accounts, and then only the account with the most of them is refused, the others getting 3,355,443 more. Send the same seal again later.</td></tr>
-<tr><td>401</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped. The message gives the way to a key.</td></tr>
-<tr><td>422</td><td>A field the call does not take, or a seal not of its form.</td></tr>
-<tr><td>413</td><td>A body over 16,384 bytes.</td></tr>
-<tr><td>500</td><td>A fault in STK. Send the same seal again later.</td></tr>
+<tr><th>Number</th><th>Call</th><th>When</th></tr>
+<tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped (a key replaced by another, or a key never counted 30 days after it was made). The message gives the way to a key.</td></tr>
+<tr><td>402</td><td><code>POST /v1/count</code></td><td>STK signs nothing for your account: your bank refused a debit for good, or the debits of two months in a row were refused (section 6). The message says what to do next.</td></tr>
+<tr><td>402</td><td><code>GET /v1/statement</code></td><td>No bank account is registered for your account. The message says where to register it.</td></tr>
+<tr><td>409</td><td><code>GET /v1/keys</code></td><td>That bank page is not done, or was used already, or its email address has an account with another bank account.</td></tr>
+<tr><td>413</td><td>all</td><td>A body over 16,384 bytes.</td></tr>
+<tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>, or a period not of the form <code>YYYYQn</code>, before 2026Q4, or of a quarter not ended (the message gives the time to ask again).</td></tr>
+<tr><td>429</td><td>all</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or more than 3 new keys an hour from one address, or 300 from all addresses together; or more than 3 bank pages an hour for one account. With <code>Retry-After</code>.</td></tr>
+<tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, a day of the quarter not yet final, or the day full: 46,930,325 seals, of all accounts, and then only the account with the most of them is refused, the others getting 3,355,443 more. Send the same request again later.</td></tr>
+<tr><td>500</td><td>all</td><td>A fault in STK. Send the same request again later.</td></tr>
 </tbody>
 </table></div>
 
-<h2 id="check">Check a receipt</h2>
+<h2 id="seal-make">2. The seal</h2>
+<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one STK action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK: STK is stronger not knowing it. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.</p>
+<p>A seal is 32 bytes: the SHA-256 of the string and the id, as UTF-8 text with nothing between them, sent as 64 hex. The same string and the same id give the same seal in any language. With <code>STK_SALT</code> set, and the id as the first argument:</p>
+<p>Python 3:</p>
+<pre class="code" id="seal-python">import hashlib, os, sys
+print(hashlib.sha256((os.environ["STK_SALT"] + sys.argv[1]).encode("utf-8")).hexdigest())</pre>
+<p>Node.js:</p>
+<pre class="code" id="seal-node">const { createHash } = require("node:crypto");
+console.log(createHash("sha256").update(process.env.STK_SALT + process.argv[2], "utf8").digest("hex"));</pre>
+
+<h2 id="what-counts">3. What is one STK action</h2>
+<p>The definition is at <a href="/counted">/counted</a>. Six cases:</p>
+<div class="table"><table>
+<tbody>
+<tr><th>Case</th><th>STK actions</th><th>Why</th></tr>
+<tr><td>In one conversation, the AI made three cases in your records and finished all three.</td><td>3</td><td>What is counted is the identifier in your records, not the conversation.</td></tr>
+<tr><td>The AI tried three times; one try succeeded. One identifier.</td><td>1</td><td>An identifier counts once in its lifetime.</td></tr>
+<tr><td>The AI wrote a draft; a person edited it and sent it.</td><td>0</td><td>After the work arrived, finishing it waited on a person.</td></tr>
+<tr><td>The AI finished; afterwards a person looked at the result. The person did not hold it up.</td><td>1</td><td>Looking without holding it up is not being waited on.</td></tr>
+<tr><td>A person pressed a button, and a batch finished 10,000 records.</td><td>0</td><td>After the work arrived, it waited on a person.</td></tr>
+<tr><td>The same batch ran every night from a schedule set up before.</td><td>10,000</td><td>The schedule was put in place before the work arrived.</td></tr>
+<tr><td>The AI issued a denial, and the case closed.</td><td>1</td><td>A denial is a finished state.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="quarters">4. Quarters and the statement</h2>
+<p>Quarters are of days in UTC: Q1 January to March, Q2 April to June, Q3 July to September, Q4 October to December. A quarter closes 10 minutes after its last day ends: at 00:10 UTC on the first day of the next quarter. The first is 2026Q4.</p>
+<p>An STK action is in the quarter of the day (UTC) STK signed it: the <code>time_ms</code> of its line. A call counts in the quarter it is made.</p>
+<p>The statement of a quarter is the sum of your account&rsquo;s days in it as billed: the counts on your invoice lines for those days. It can be lower than the lines you saved (section 6), never higher.</p>
+<p>Asked before the quarter closes: 422, with the time to ask again. Asked after: one line, signed with the key of the quarter&rsquo;s closing day. Asked again, the same line, every time. A closed quarter does not change. Until a bank account is registered: 402.</p>
+<p>A statement line is checked as any line (section 5): its <code>kid</code> is the field before its signature.</p>
+
+<h2 id="check">5. Checking a line</h2>
 <p>In three steps: <a href="/verify">Verify</a>. The key files: <a href="/key-files">Keys</a>.</p>
-<p>Cut the line at its last dot and check the Ed25519 signature over the left part with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a> (not invalid).</p>
+<p>Cut the line at its last dot and check the Ed25519 signature over the left part with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a> (not invalid). With the line in <code>receipt.txt</code>, curl and openssl 3:</p>
 <pre class="code" id="check-shell">L=$(cat receipt.txt); B=${L%.*}; KID=${B##*.}
 curl -sf "https://stk-evidence.com/keys.json" | grep -q "\"kid\": \"$KID\"" &amp;&amp; curl -sf "https://stk-evidence.com/keys/$KID.json" &gt; key.json || { echo "not STK's"; exit 1; }
 { printf '\060\052\060\005\006\003\053\145\160\003\041\000'; sed -n 's/.*"public_key": "\(.*\)".*/\1/p' key.json | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
 printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
 grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "STK's" || { echo "not STK's"; exit 1; }</pre>
 
-<h2 id="limits">Known limits</h2>
+<h2 id="paying">6. Paying, and not paying</h2>
+<p id="gate">Where the gate is: a key counts from its first call, with no bank account. The quarter&rsquo;s line is the gate: <code>GET /v1/statement</code> answers 402 until a US bank account is registered (section 1).</p>
+<p id="pay"><strong>Pay.</strong> One way only: a US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. Every counted STK action is billed from the first, with a bank account or not. A month billed while no bank account is registered is debited as any other: the debit is refused, and handled as a refusal that is not for good (below). A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
+<p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
+<p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
+<h3 id="limits">Known limits</h3>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
-<h3 id="only-ach">US bank account required</h3>
-<p><strong>What happens.</strong> STK is paid one way only: a US bank account, debited by STK (ACH). A company with no US bank account cannot have a key. There is no card, no invoice to pay yourself, and nothing per country.</p>
-<p><strong>What you can do.</strong> Register a US bank account once (<a href="#get-keys">how</a>).</p>
+<h4 id="only-ach">US bank account required</h4>
+<p><strong>What happens.</strong> STK is paid one way only: a US bank account, debited by STK (ACH). There is no card, no invoice to pay yourself, and nothing per country. A company with no US bank account can take a key and count, gets no quarter&rsquo;s line, and its months&rsquo; debits are refused (below).</p>
+<p><strong>What you can do.</strong> Register a US bank account once (<a href="#keys">how</a>).</p>
 
-<h3 id="debit-refused">A debit is refused</h3>
+<h4 id="debit-refused">A debit is refused</h4>
 <p><strong>What happens.</strong> STK signs from when a debit begins, before your bank answers. Refused for want of money, or for any reason not named as refused for good below, it is debited again 3 days later, 3 tries in all, and STK signs throughout; after the third, STK does not try again, and that month is not owed (STK never asks for it, except as the way to sign again below). All 3 refused for want of money in two months billed in a row: STK signs nothing for your account from the next call (402) until the later of the last two such months is debited once and goes through. STK does not debit it again by itself; another bank account registered (<code>POST /v1/keys with your key in X-STK-Key</code>) is debited for it once. Gone through, STK signs again from the next call after it reads that (it reads the debits every hour); refused, nothing changes. A debit begun or a later month paid is not enough. Refused for good (a closed account, no such account, an invalid account number, the account restricted, or debits not authorized): STK signs nothing for your account from the next call (402). An invoice refused for good, or of a month not owed, that stops nothing is marked uncollectible in Stripe 90 days after its last refusal, kept as it is. STK cannot debit a refused account again by itself: the US bank network lets a refused debit be presented again twice at most, and after the other refusals Stripe ends the authorization.</p>
 <p><strong>What you can do.</strong> Register another bank account: <code>POST /v1/keys with your key in X-STK-Key</code>. Refused for good: the last month so refused is debited at once and STK signs again from your next call; a month before it stays owed, is not debited, and stops nothing. Two months in a row for want of money: the later month is debited from it once, and STK signs again once that debit goes through.</p>
 
-<h3 id="payment-max">One payment is at most $999,999.99</h3>
+<h4 id="payment-max">One payment is at most $999,999.99</h4>
 <p><strong>What happens.</strong> Stripe takes one debit in US dollars of at most $999,999.99, and does not issue an invoice above it that a bank account can pay. A month above it is debited by STK on its own as several debits, as few and as equal as can be (each at most $999,999.98, the last can be a few cents less), together its amount to the cent. Each is its own invoice in Stripe. No one is asked.</p>
 
-<h3 id="bank-day-limit">Your bank's daily limit</h3>
+<h4 id="bank-day-limit">Your bank's daily limit</h4>
 <p><strong>What happens.</strong> If your bank has a daily limit on debits, the several debits of one month can be refused. Stripe gives no answer that tells this refusal from another, so it is handled as your bank's answer says: for want of money or another reason, tried again; debits not authorized, refused for good (<a href="#debit-refused">above</a>).</p>
 <p><strong>What you can do.</strong> If your month can pass $999,999.99, ask your bank to take STK's debits on the 1st of the month above its daily limit.</p>
 
-<h3 id="stripe-limit">STK's own limit at Stripe</h3>
+<h4 id="stripe-limit">STK's own limit at Stripe</h4>
 <p><strong>What happens.</strong> Stripe limits what STK may debit by bank account over a rolling week, and does not publish the amount. A debit above it is not sent to your bank: STK begins it again the next day, every day until Stripe takes it. It is not one of the 3 tries, and STK signs for your account throughout.</p>
 
-<h3 id="no-records">STK that cannot reach Stripe</h3>
+<h4 id="no-records">STK that cannot reach Stripe</h4>
 <p><strong>What happens.</strong> STK signs only with keys whose public keys it has already written to Stripe; each day's keys are made 200 days ahead. With no published key for the day it signs nothing: every count with a key is answered 503, and nothing is billed. When it can write a public key again, the next count is signed. A server that is starting and has not read its records in Stripe answers 503; send the same seal again when STK answers. The same 503 comes for a moment when STK is deployed, until the process before it stops. Your code decides what your AI does whatever STK answers. Nobody has to do anything.</p>
 
-<h3 id="start-day">A day STK started again on</h3>
+<h4 id="start-day">A day STK started again on</h4>
 <p><strong>What happens.</strong> STK writes each company's count of the day to Stripe every 2 minutes. When its server starts again in a day (a deploy, or after it stopped), it cannot know which seals were counted before the start, so it never adds the two counts: the day is billed as the larger of them. The STK actions of the smaller count, and those not yet written when the server stopped, are not billed. A bill can come out lower than the number of seals STK counted. It cannot come out higher. STK does not deploy in the hour before or after 00:00 UTC; each deploy is in the <a href="/changelog">Changelog</a>; the later in a day it deploys, the more of that day's count can be left unbilled.</p>
 <p><strong>Who pays.</strong> STK.</p>
 
-<h3 id="how-much">How much STK signs</h3>
+<h4 id="how-much">How much STK signs</h4>
 <p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, the account with the most seals that day gets no new seal signed until 00:00 UTC (503), and the others are counted on for 3,355,443 seals more, after which STK signs no new seal that day.</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
-<h2 id="reference">All of STK&rsquo;s API</h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. These are all of STK's API.</p>
-<div class="table"><table>
-<tbody>
-<tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back.</td></tr>
-<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s bank page. No key.</td></tr>
-<tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
-<tr><td><a href="#statement"><code>GET /v1/statement</code></a></td><td>Your STK count for a quarter that has ended, one signed line.</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="statement"><code>GET /v1/statement</code></h2>
-<p>Your key in <code>X-STK-Key</code>, and <code>?period=YYYYQn</code>: a quarter that has ended, 2026Q4 or later. One line back, <code>text/plain</code>: <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, your STK count for that quarter. It is checked as a receipt is: cut at the last dot, Ed25519 over the left part, with the key of its <code>kid</code>. Asked again, the same line. A quarter not ended, or a period in another form: 422.</p>
-
-<h2 id="get-keys">Get a key</h2>
-<pre class="code">POST https://api.stk-evidence.com/v1/keys
-{}
-→  {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…", "next": "Open bank_url and register a US bank account; Stripe then sends you to a page that shows your key, once."}</pre>
-<p>Open <code>bank_url</code>: Stripe's page takes your email and your US bank account, once. Stripe sends you back to <code>https://api.stk-evidence.com/v1/keys?bank=…</code>, which shows your key once, as text. It works at once; STK keeps only its hash.</p>
-<h3 id="keys-back"><code>GET /v1/keys</code></h3>
-<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, that it is shown once, and the next call. Again: 409.</p>
-<h3 id="keys"><code>POST /v1/keys</code></h3>
-<p>A form post with no field, or <code>{}</code> as JSON: Stripe&rsquo;s bank page (303 to it, or <code>{"bank_url"}</code>). With your key in <code>X-STK-Key</code>: the page registers another bank account to your account. A page gives one key. 3 bank pages an hour from one address.</p>
-<p id="key-is-account">A key is the account itself. STK cannot recover it.</p>
-<p id="lost">Lost your key? <code>POST /v1/keys</code> with <code>{}</code>, and register the same bank account again: a new key. An account has one key: a new one replaces it, and the one before stops. Another bank account on an address that has an account: only with the key (409 without it). Your bank must let you sign in to it on Stripe's page (instant verification); there is no other way to register a bank account.</p>
-<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe's page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month's, each such line saying it was carried, for as many months as it takes. Your receipts are as always. If a debit is refused: <a href="#debit-refused">Known limits</a>. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
-
-<h2 id="stop">Leaving</h2>
-<p><a href="/cancel">Cancel</a>.</p>
+<h2 id="stop">7. Stopping</h2>
+<p>Take the key out of your systems and stop calling. No message is needed. The last invoice bills what was counted and not yet billed. Your account is deleted 7 years after its last day (UTC) with a counted STK action. <a href="/cancel">Cancel</a>.</p>
 </div>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
