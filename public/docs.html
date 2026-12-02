@@ -39,7 +39,6 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <div class="doc">
 <div class="eyebrow">Docs</div>
 <h1 id="top">One call per STK action</h1>
-<p>Counted outside the company that ran it.</p>
 <ol class="steps">
   <li><a href="#calls">The calls</a></li>
   <li><a href="#seal-make">The seal</a></li>
@@ -112,7 +111,7 @@ X-STK-Key: &lt;key&gt;
 </table></div>
 
 <h2 id="seal-make">2. The seal</h2>
-<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one STK action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK: STK is stronger not knowing it. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.</p>
+<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one STK action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.</p>
 <p>A seal is 32 bytes: the SHA-256 of the string and the id, as UTF-8 text with nothing between them, sent as 64 hex. The same string and the same id give the same seal in any language. With <code>STK_SALT</code> set, and the id as the first argument:</p>
 <p>Python 3:</p>
 <pre class="code" id="seal-python">import hashlib, os, sys

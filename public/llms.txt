@@ -7,7 +7,7 @@ STK counts one finished AI STK action and signs it.
 
   Seal: sha256(<a string only the two sides know> + <the id of that one STK action>), 64 hex, the string in STK_SALT.
         The two as UTF-8 text, nothing between them: printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1
-  Do not send this string to STK: STK is stronger not knowing it.
+  Do not send this string to STK.
   Make it once, with: openssl rand -hex 32. Keep it. Do not send it to STK.
   A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids.
   With a random seal, the receipts are only in one company's hands.
