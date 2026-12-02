@@ -28,7 +28,7 @@
 <div class="doc">
 <div class="eyebrow">Services</div>
 <h1>Status</h1>
-<p>Four times a day, GitHub&rsquo;s servers call <code>POST /v1/count</code> with no key (it must answer 401) and open this site (it must answer 200), three tries a minute apart.</p>
+<p>Every 15 minutes as scheduled at GitHub, GitHub&rsquo;s servers call <code>POST /v1/count</code> with no key (it must answer 401) and open this site (it must answer 200), three tries a minute apart. GitHub runs a scheduled check later, or not at all, when its servers are busy: the list below shows when each one ran.</p>
 <p>The results, newest first: <a href="https://github.com/kokotaisei1212-dotcom/stk-site-public/actions/workflows/health-daily.yml" rel="noopener">health-daily</a>. A green run: STK answered. A red one: it did not.</p>
 </div>
 </main>

@@ -111,7 +111,7 @@ X-STK-Key: &lt;key&gt;
 </table></div>
 
 <h2 id="seal-make">2. The seal</h2>
-<p id="seal">The body is <code>{}</code>, or <code>{"seal": …}</code>. Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one STK action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.</p>
+<p id="seal">Seal: <code>sha256(&lt;a string only the two sides know&gt; + &lt;the id of that one STK action&gt;), 64 hex</code>, the string in <code>STK_SALT</code>; the same seal again within 48 hours is not counted twice. Do not send this string to STK. Make it once, with: <code>openssl rand -hex 32</code>. Keep it. Do not send it to STK. A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids. With a random seal, the receipts are only in one company&rsquo;s hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.</p>
 <p>A seal is 32 bytes: the SHA-256 of the string and the id, as UTF-8 text with nothing between them, sent as 64 hex. The same string and the same id give the same seal in any language. With <code>STK_SALT</code> set, and the id as the first argument:</p>
 <p>Python 3:</p>
 <pre class="code" id="seal-python">import hashlib, os, sys
@@ -154,7 +154,7 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <h2 id="paying">6. Paying, and not paying</h2>
 <p id="gate">Where the gate is: at the start. A US bank account is registered first, on Stripe&rsquo;s page; the key is shown after it (section 1). There is no key before it.</p>
 <p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
-<p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
+<p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line; and the lines you saved (section 1).</p>
 <p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
 <h3 id="limits">Known limits</h3>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
