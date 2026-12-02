@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STK</title>
-<meta name="description" content="AI&#x27;s output has no official number. STK counts what your AI finishes, and signs each count outside your company.">
+<title>STK count</title>
+<meta name="description" content="An STK count is the number of STK actions a company finished in a quarter.">
 <link rel="canonical" href="https://stk-evidence.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/">
-<meta property="og:title" content="STK">
-<meta property="og:description" content="AI&#x27;s output has no official number. STK counts what your AI finishes, and signs each count outside your company.">
+<meta property="og:title" content="STK count">
+<meta property="og:description" content="An STK count is the number of STK actions a company finished in a quarter.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="STK">
-<meta name="twitter:description" content="AI&#x27;s output has no official number. STK counts what your AI finishes, and signs each count outside your company.">
+<meta name="twitter:title" content="STK count">
+<meta name="twitter:description" content="An STK count is the number of STK actions a company finished in a quarter.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.19e5154.css">
+<link rel="stylesheet" href="/site.83d6d0b.css">
 </head>
 <body class="home">
 <header class="bar" id="bar"><div class="wrap">
@@ -26,26 +26,44 @@
 </div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-12-01): one line, two sentences, the country, the two ways in. Nothing else: no price, no key */
-main.wrap{max-width:none;padding-inline:0}
-.col{box-sizing:border-box;min-height:100vh;min-height:100svh;max-width:none;margin:0;padding:calc(var(--bar) + 2vh) 24px 2vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.col h1{margin:0;font-size:clamp(32px,4.5vw,80px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
-.col .lead{margin:4vh 0 0;max-width:36em;font-size:22px;line-height:1.45}
-.col .where{margin:3vh 0 0;font-size:16px;color:#6b7280}
-.col .ways{margin:5vh 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-.col .ways a{display:inline-block;padding:16px 28px;font-size:17px;font-weight:600;color:#FFFFFF;background:#000000;border-radius:999px;text-decoration:none}
-@media (max-width:767px){.col .lead{font-size:18px}.col .ways{flex-direction:column;align-items:stretch}}
+/* the first page (CEO 2026-12-02): the series, as a statistics office publishes one. The CEO's words only; no price, no key */
+.series{padding-block:72px 96px}
+.series h1{margin:0;font-family:var(--serif);font-size:clamp(40px,6vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.series .def{margin:20px 0 0;max-width:30em;font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.35}
+.series .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:48px;padding-top:28px;border-top:2px solid var(--rule)}
+.series .grid p{margin:0 0 14px;max-width:36em;font-size:16px;line-height:1.6}
+.series .release{background:var(--panel);border-top:2px solid var(--rule);padding:20px 22px 8px}
+.series .release p{font-size:15px}
+.series .fig{font-family:var(--mono);font-size:1.15em;font-weight:600}
+.series .ts{font-family:var(--mono);font-size:.95em;white-space:nowrap}
+.series .index{width:100%;margin-top:56px;border-collapse:collapse;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule)}
+.series .index td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:baseline;font-size:16px}
+.series .index tr:last-child td{border-bottom:0}
+.series .index td:last-child{padding-right:0;text-align:right;font-family:var(--mono);font-size:14px;white-space:nowrap}
+.series .index td:last-child a{margin-left:14px}
+@media (min-width:900px){.series{padding-block:104px 120px}.series .grid{grid-template-columns:minmax(0,1fr) 340px;gap:56px}}
 </style>
-<section class="col" aria-labelledby="first-line">
-<h1 id="first-line">AI's output has no official number.</h1>
-<p class="lead">STK counts what your AI finishes, and signs each count outside your company.<br>A body publishes the index. Its members report into it.</p>
-<p class="where">United States.</p>
-<ul class="ways">
-<li><a href="/publish">For a body publishing the index</a></li>
-<li><a href="/report">For a company reporting into it</a></li>
-</ul>
+<section class="series" aria-labelledby="series-name">
+<h1 id="series-name">STK count</h1>
+<p class="def">An STK count is the number of STK actions a company finished in a quarter.</p>
+<div class="grid">
+<div>
+<p>An STK action is one identifier in a company's own records that reached a finished state with no person waited on. The definition is at <a href="/counted">/counted</a>, published under CC BY 4.0. Scope: the United States.</p>
+<p>Each action is signed when it finishes, by a party independent of the company and of the vendor whose product performed it. Lines are checked against the public keys at <a href="/key-files">/keys</a>.</p>
+</div>
+<aside class="release">
+<p>Quarters close ten minutes after the quarter ends.</p>
+<p>The first is <span class="fig">2026Q4</span>, closing <span class="ts">2027-01-01 00:10 UTC</span>.</p>
+</aside>
+</div>
+<table class="index">
+<tr><td>What one STK action is</td><td><a href="/counted">/counted</a></td></tr>
+<tr><td>For a body publishing an index</td><td><a href="/publish">/publish</a></td></tr>
+<tr><td>For a company reporting a count</td><td><a href="/report">/report</a></td></tr>
+<tr><td>Keys, and how to check a line</td><td><a href="/key-files">/keys</a><a href="/verify">/verify</a></td></tr>
+</table>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "STK counts what your AI finishes, and signs each count outside your company.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "An STK count is the number of STK actions a company finished in a quarter.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
 <footer><div class="wrap"><p><a href="/publish">Index</a> · <a href="/report">Report</a> · <a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
