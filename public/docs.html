@@ -56,23 +56,23 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <div class="table"><table>
 <tbody>
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back.</td></tr>
-<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>A key, at once. With your key: Stripe&rsquo;s page for your bank account.</td></tr>
-<tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Where Stripe sends you back from that page.</td></tr>
+<tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s page for your US bank account. No key.</td></tr>
+<tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
 <tr><td><a href="#statement"><code>GET /v1/statement</code></a></td><td>Your STK count for a quarter that has ended, one signed line.</td></tr>
 </tbody>
 </table></div>
 
 <h3 id="keys"><code>POST /v1/keys</code></h3>
-<p id="get-keys">Get a key. Body <code>{}</code> as JSON, or a form post with no field. No key in <code>X-STK-Key</code>.</p>
+<p id="get-keys">Get a key. Body <code>{}</code> as JSON, or a form post with no field. The bank account comes first: there is no key before it.</p>
 <pre class="code" id="keys-example">curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'
-→  200 {"key": "stk_live_…", "next": "POST https://api.stk-evidence.com/v1/count with your key in X-STK-Key and {} as the body. This key is shown once. Before GET https://api.stk-evidence.com/v1/statement: Register a US bank account: …"}</pre>
-<p>The key comes back at once and counts from its first call. Nothing is written to Stripe for it: its account is made at Stripe when its first day&rsquo;s counts are written, or when its bank page is asked for. The key is shown once; STK keeps only its hash. A key never counted and with no bank page stops 30 days after it was made. 3 keys an hour from one address, 300 from all addresses together.</p>
-<p>With your key in <code>X-STK-Key</code> and <code>{}</code>: <code>200 {"bank_url": "https://checkout.stripe.com/…", "next": "…"}</code> (a form post: 303 to it). Open <code>bank_url</code>: Stripe&rsquo;s page takes your email and your US bank account, once; you sign in to your bank (instant verification; there is no other way to register a bank account). The page is made only when asked for. 3 pages an hour for one account.</p>
+→  200 {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…", "next": "Open bank_url and register a US bank account; Stripe then sends you to a page that shows your key, once."}</pre>
+<p>Open <code>bank_url</code>: Stripe&rsquo;s page takes your email and your US bank account, once; you sign in to your bank (instant verification; there is no other way to register a bank account). Stripe sends you back to <a href="#keys-back"><code>GET /v1/keys</code></a>, which shows your key once. It works at once; STK keeps only its hash. A form post: 303 to the page. 3 bank pages an hour from one address, 300 from all addresses together.</p>
+<p>With your key in <code>X-STK-Key</code>: the page registers another bank account to your account, and gives a new key; the one before stops. 3 pages an hour for one account.</p>
 <p id="key-is-account">A key is the account itself. STK cannot recover it.</p>
-<p id="lost">Lost your key? <code>POST /v1/keys</code> with <code>{}</code> for a new key, then its bank page with the same bank account (and the same email address): the new key is your account&rsquo;s key from then, and the one before stops. An account has one key.</p>
+<p id="lost">Lost your key? <code>POST /v1/keys</code> with <code>{}</code>, and register the same bank account again: a new key. An account has one key: a new one replaces it, and the one before stops. Another bank account on an address that has an account: only with the key (409 without it).</p>
 
 <h3 id="keys-back"><code>GET /v1/keys</code></h3>
-<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>. A key&rsquo;s first bank account: <code>The bank account is registered. Your key does not change.</code> A bank account registered before, on the same email address (a lost key): the key that asked for the page is that account&rsquo;s key now. Another bank account for an account that has one: a new key, shown once; the one before stops, and its next call is told the day. The same page again: 409.</p>
+<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, that it is shown once, and the next call. The same page again: 409.</p>
 
 <h3 id="count"><code>POST /v1/count</code></h3>
 <pre class="code">POST https://api.stk-evidence.com/v1/count
@@ -94,19 +94,18 @@ X-STK-Key: &lt;key&gt;
 <h3 id="statement"><code>GET /v1/statement</code></h3>
 <pre class="code" id="statement-example">curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'
 →  stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p>Your key in <code>X-STK-Key</code>, and <code>?period=YYYYQn</code>: a quarter that has ended, 2026Q4 or later. One line back, <code>text/plain</code>: your STK count for that quarter (section 4). Until your account has a bank account registered: 402, whose message says where to register it.</p>
+<p>Your key in <code>X-STK-Key</code>, and <code>?period=YYYYQn</code>: a quarter that has ended, 2026Q4 or later. One line back, <code>text/plain</code>: your STK count for that quarter (section 4).</p>
 
 <h3 id="errors">Errors</h3>
 <div class="table"><table>
 <tbody>
 <tr><th>Number</th><th>Call</th><th>When</th></tr>
-<tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped (a key replaced by another, or a key never counted 30 days after it was made). The message gives the way to a key.</td></tr>
-<tr><td>402</td><td><code>POST /v1/count</code></td><td>STK signs nothing for your account: your bank refused a debit for good, or the debits of two months in a row were refused (section 6). The message says what to do next.</td></tr>
-<tr><td>402</td><td><code>GET /v1/statement</code></td><td>No bank account is registered for your account. The message says where to register it.</td></tr>
+<tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped (a key replaced by another). The message gives the way to a key.</td></tr>
+<tr><td>402</td><td><code>POST /v1/count</code></td><td>STK signs nothing for your account: your bank refused a debit for good, or the debits of two months in a row were refused for want of money (section 6), or no bank account is registered. The message says what to do next.</td></tr>
 <tr><td>409</td><td><code>GET /v1/keys</code></td><td>That bank page is not done, or was used already, or its email address has an account with another bank account.</td></tr>
 <tr><td>413</td><td>all</td><td>A body over 16,384 bytes.</td></tr>
 <tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>, or a period not of the form <code>YYYYQn</code>, before 2026Q4, or of a quarter not ended (the message gives the time to ask again).</td></tr>
-<tr><td>429</td><td>all</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or more than 3 new keys an hour from one address, or 300 from all addresses together; or more than 3 bank pages an hour for one account. With <code>Retry-After</code>.</td></tr>
+<tr><td>429</td><td>all</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or more than 3 bank pages an hour from one address, or 300 from all addresses together; or more than 3 bank pages an hour for one account. With <code>Retry-After</code>.</td></tr>
 <tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, a day of the quarter not yet final, or the day full: 46,930,325 seals, of all accounts, and then only the account with the most of them is refused, the others getting 3,355,443 more. Send the same request again later.</td></tr>
 <tr><td>500</td><td>all</td><td>A fault in STK. Send the same request again later.</td></tr>
 </tbody>
@@ -141,7 +140,7 @@ console.log(createHash("sha256").update(process.env.STK_SALT + process.argv[2], 
 <p>Quarters are of days in UTC: Q1 January to March, Q2 April to June, Q3 July to September, Q4 October to December. A quarter closes 10 minutes after its last day ends: at 00:10 UTC on the first day of the next quarter. The first is 2026Q4.</p>
 <p>An STK action is in the quarter of the day (UTC) STK signed it: the <code>time_ms</code> of its line. A call counts in the quarter it is made.</p>
 <p>The statement of a quarter is the sum of your account&rsquo;s days in it as billed: the counts on your invoice lines for those days. It can be lower than the lines you saved (section 6), never higher.</p>
-<p>Asked before the quarter closes: 422, with the time to ask again. Asked after: one line, signed with the key of the quarter&rsquo;s closing day. Asked again, the same line, every time. A closed quarter does not change. Until a bank account is registered: 402.</p>
+<p>Asked before the quarter closes: 422, with the time to ask again. Asked after: one line, signed with the key of the quarter&rsquo;s closing day. Asked again, the same line, every time. A closed quarter does not change.</p>
 <p>A statement line is checked as any line (section 5): its <code>kid</code> is the field before its signature.</p>
 
 <h2 id="check">5. Checking a line</h2>
@@ -154,14 +153,14 @@ printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
 grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "STK's" || { echo "not STK's"; exit 1; }</pre>
 
 <h2 id="paying">6. Paying, and not paying</h2>
-<p id="gate">Where the gate is: a key counts from its first call, with no bank account. The quarter&rsquo;s line is the gate: <code>GET /v1/statement</code> answers 402 until a US bank account is registered (section 1).</p>
-<p id="pay"><strong>Pay.</strong> One way only: a US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. Every counted STK action is billed from the first, with a bank account or not. A month billed while no bank account is registered is debited as any other: the debit is refused, and handled as a refusal that is not for good (below). A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
+<p id="gate">Where the gate is: at the start. A US bank account is registered first, on Stripe&rsquo;s page; the key is shown after it (section 1). There is no key before it.</p>
+<p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
 <p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line. You keep nothing else.</p>
 <p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
 <h3 id="limits">Known limits</h3>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
 <h4 id="only-ach">US bank account required</h4>
-<p><strong>What happens.</strong> STK is paid one way only: a US bank account, debited by STK (ACH). There is no card, no invoice to pay yourself, and nothing per country. A company with no US bank account can take a key and count, gets no quarter&rsquo;s line, and its months&rsquo; debits are refused (below).</p>
+<p><strong>What happens.</strong> STK is paid one way only: a US bank account, debited by STK (ACH). A company with no US bank account cannot have a key. There is no card, no invoice to pay yourself, and nothing per country.</p>
 <p><strong>What you can do.</strong> Register a US bank account once (<a href="#keys">how</a>).</p>
 
 <h4 id="debit-refused">A debit is refused</h4>
