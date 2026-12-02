@@ -1,11 +1,11 @@
-# Four times a day, from GitHub's servers (no Mac, no key, no secret): POST https://api.stk-evidence.com/v1/count with no
+# Every 15 minutes as scheduled (CEO 2026-12-02; GitHub runs scheduled checks later or not at all when busy), from GitHub's servers (no Mac, no key, no secret): POST https://api.stk-evidence.com/v1/count with no
 # key must answer 401 (the API answers; CEO 2026-11-29: the one call), and https://stk-evidence.com/ must answer 200.
 # Three tries, a minute apart, before it counts as down. Down: this run fails, and GitHub emails the repository's owner.
 # What the API itself must tell (the lock, no signing key, Stripe unread, unexpected stops) it emails the operator.
 name: health-daily
 on:
   schedule:
-    - cron: "7 0,6,12,18 * * *"    # GitHub drops scheduled runs: four a day so that one lands each day
+    - cron: "*/15 * * * *"    # GitHub drops scheduled runs: every 15 minutes, so more of them land (CEO 2026-12-02)
   workflow_dispatch:
 permissions: {}
 jobs:
