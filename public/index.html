@@ -32,7 +32,9 @@
 .tool{padding-block:72px 96px;max-width:1000px}
 .tool h1{margin:0;font-family:var(--serif);font-size:clamp(40px,6vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
 .tool .one{margin:20px 0 0;font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.35}
-.tool ol.steps{list-style:none;margin:48px 0 0;padding:0;border-top:2px solid var(--rule)}
+.tool ol.steps{list-style:none;counter-reset:step;margin:48px 0 0;padding:0;border-top:2px solid var(--rule)}
+.tool ol.steps li{counter-increment:step}
+.tool ol.steps h2::before{content:counter(step) ". "}   /* the list's own numbers, once (CEO 2026-12-02) */
 .tool ol.steps li{padding:20px 0 4px;border-bottom:1px solid var(--line)}
 .tool ol.steps h2{margin:0 0 10px;font-size:16px;font-weight:600}
 .tool pre{margin:0 0 16px;background:var(--panel);border-left:2px solid var(--rule);padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre}
@@ -50,12 +52,12 @@
 <h1 id="meter">STK — AI meter</h1>
 <p class="one">Count the STK actions your AI finishes. $0.30 each. United States.</p>
 <ol class="steps">
-<li><h2 id="get-a-key">1. Register a US bank account, and get a key</h2>
+<li><h2 id="get-a-key">Register a US bank account, and get a key</h2>
 <form class="register" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Register</button></form>
 <p class="then">Your key is shown once, after you register.</p></li>
-<li><h2 id="count-one">2. Count one STK action</h2>
+<li><h2 id="count-one">Count one STK action</h2>
 <pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d '{}'</pre></li>
-<li><h2 id="quarter-line">3. Read a signed total for a period</h2>
+<li><h2 id="quarter-line">Read a signed total for a period</h2>
 <pre>curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'</pre></li>
 </ol>
 <div class="def">
