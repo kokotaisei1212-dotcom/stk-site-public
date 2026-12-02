@@ -79,6 +79,7 @@ X-STK-Key: &lt;key&gt;
 {}
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <p>The body is <code>{}</code>, or <code>{"seal": "&lt;64 hex&gt;"}</code> (section 2). Any other field: 422. With <code>{}</code>, STK makes the seal.</p>
+<p id="own-seal">Send your own seal. It is the hash of the identifier. The same seal returns the same line and is counted once. With <code>{}</code>, STK makes a new seal each time, so sending the same work again is counted again. If the answer never arrived, send the same seal again.</p>
 <h4 id="returns">What STK returns</h4>
 <p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again within 48 hours (today or yesterday, UTC) gets the same line back and is not counted again.</p>
 <p>Save each line that comes back. Your count is the number of different lines.</p>
@@ -141,6 +142,15 @@ console.log(createHash("sha256").update(process.env.STK_SALT + process.argv[2], 
 <p>The statement of a quarter is the sum of your account&rsquo;s days in it as billed: the counts on your invoice lines for those days. It can be lower than the lines you saved (section 6), never higher.</p>
 <p>Asked before the quarter closes: 422, with the time to ask again. Asked after: one line, signed with the key of the quarter&rsquo;s closing day. Asked again, the same line, every time. A closed quarter does not change.</p>
 <p>A statement line is checked as any line (section 5): its <code>kid</code> is the field before its signature.</p>
+<h3 id="check-period">Check a period</h3>
+<ol>
+<li>Count the calls you made in the period.</li>
+<li>Count the lines that came back and that you kept.</li>
+<li>Compare both with the number in your statement line.</li>
+</ol>
+<p>If they differ, calls were lost, more than one key was used, or the period has a day STK restarted on or a day whose signing key STK made invalid; on those days the statement is lower.</p>
+<p>The statement does not change.</p>
+<p>A call that fails is not counted. Send it again, with your own seal.</p>
 
 <h2 id="check">5. Checking a line</h2>
 <p>In three steps: <a href="/verify">Verify</a>. The key files: <a href="/key-files">Keys</a>.</p>

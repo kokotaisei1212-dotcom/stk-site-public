@@ -56,7 +56,7 @@
 <form class="register" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Register</button></form>
 <p class="then">Your key is shown once, after you register.</p></li>
 <li><h2 id="count-one">Count one STK action</h2>
-<pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d '{}'</pre></li>
+<pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d "{\"seal\":\"$(printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1)\"}"</pre></li>
 <li><h2 id="quarter-line">Read a signed total for a period</h2>
 <pre>curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'</pre></li>
 </ol>
