@@ -20,15 +20,15 @@
 <link rel="stylesheet" href="/site.83d6d0b.css">
 </head>
 <body class="home">
-<header class="bar" id="bar"><div class="wrap">
-<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"></nav>
-</div></header>
+<header class="bar" id="bar"><div class="wrap"></div></header>
 <main class="wrap">
 <style>
 /* the first page (CEO 2026-12-02): the steps first, the definition after. For one reader, a company told to report an STK
-   count: no text for a body, no number, count or trend. Each command run against the API before it was written here; the one form, the register button (CEO 2026-12-02).
+   count: the instrument and its readings, not the people who use it. Each command run against the API before it was written here; the one form, the register button (CEO 2026-12-02).
    Made to stay as it is for fifty years: no script, no font file, no image */
+.home .bar{border-bottom:0}
+.home .bar .wrap{height:0}
+.home main.wrap{padding-top:4px}
 .tool{padding-block:72px 96px;max-width:1000px}
 .tool h1{margin:0;font-family:var(--serif);font-size:clamp(40px,6vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
 .tool .one{margin:20px 0 0;font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);line-height:1.35}
@@ -50,27 +50,27 @@
 <h1 id="meter">STK — AI meter</h1>
 <p class="one">Count the STK actions your AI finishes. $0.30 each. United States.</p>
 <ol class="steps">
-<li><h2 id="get-a-key">Register a US bank account, and get a key</h2>
+<li><h2 id="get-a-key">1. Register a US bank account, and get a key</h2>
 <form class="register" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Register</button></form>
 <p class="then">Your key is shown once, after you register.</p></li>
-<li><h2 id="count-one">Count one STK action</h2>
+<li><h2 id="count-one">2. Count one STK action</h2>
 <pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d '{}'</pre></li>
-<li><h2 id="quarter-line">Take the quarter's line</h2>
+<li><h2 id="quarter-line">3. Read a signed total for a period</h2>
 <pre>curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'</pre></li>
 </ol>
 <div class="def">
-<p>An STK action is one identifier in a company's own records that reached a finished state with no person waited on. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
-<p>An STK count is the number of STK actions a company finished in a quarter. Counts are published as indexes by bodies, not by STK.</p>
+<p>An STK action is one identifier in your own records that reached a finished state with no person waited on. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
+<p>An STK count is the number of STK actions in a period.</p>
 </div>
 <ul class="facts">
-<li>Each STK action is signed when it finishes, by a party independent of the company and of the vendor whose product performed it.</li>
+<li>Each STK action is signed when it finishes, by a party independent of you and of the vendor whose product performed it.</li>
 <li>The public keys are at <a href="/key-files">/keys</a>.</li>
 <li>A line is checked by cutting it at its last dot: Ed25519 over the left part, with the public key of its kid (<a href="/verify">/verify</a>).</li>
-<li>Quarters close ten minutes after the quarter ends.</li>
+<li>A period closes ten minutes after it ends.</li>
 <li>$0.30 an STK action. The same for everyone. No minimum, no term, no discount.</li>
 </ul>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "An STK count is the number of STK actions a company finished in a quarter.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "An STK count is the number of STK actions in a period.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
