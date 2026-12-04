@@ -81,7 +81,7 @@ X-STK-Key: &lt;key&gt;
 <p>The body is <code>{}</code>, or <code>{"seal": "&lt;64 hex&gt;"}</code> (section 2). Any other field: 422. With <code>{}</code>, STK makes the seal.</p>
 <p id="own-seal">Send your own seal. It is the hash of the identifier. The same seal returns the same line and is counted once. With <code>{}</code>, STK makes a new seal each time, so sending the same work again is counted again. If the answer never arrived, send the same seal again.</p>
 <h4 id="returns">What STK returns</h4>
-<p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again, at any time, gets the same line back and is not counted again. The header <code>STK-Count</code> is <code>new</code> when the seal is counted, <code>already</code> when it was counted before.</p>
+<p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again, at any time, gets the same line back and is not counted again.</p>
 <p>Save each line that comes back. Your count is the number of different lines.</p>
 <p>Billed: each seal counted for your key, $0.30. A call with no key or a wrong key gets 401 and is not billed.</p>
 <h4 id="receive">What STK receives</h4>
@@ -164,7 +164,7 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <h2 id="paying">6. Paying, and not paying</h2>
 <p id="gate">Where the gate is: at the start. A US bank account is registered first, on Stripe&rsquo;s page; the key is shown after it (section 1). There is no key before it.</p>
 <p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
-<p id="evidence">Your evidence is the month&rsquo;s invoice, from Stripe: each day&rsquo;s count, and STK&rsquo;s signature on each line; and the lines you saved (section 1).</p>
+<p id="evidence">Your evidence is the lines you saved (section 1).</p>
 <p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
 <h3 id="limits">Known limits</h3>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
