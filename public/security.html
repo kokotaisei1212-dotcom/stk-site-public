@@ -29,7 +29,7 @@
 <div class="eyebrow">Information</div>
 <h1>Security</h1>
 <ul>
-<li>A count&rsquo;s seal: in memory, 48 hours (today and yesterday, UTC).</li>
+<li>A count&rsquo;s seal: its fingerprint (the first 128 bits of SHA-256 of your account and the seal; the seal cannot be read back from it), with its first receipt&rsquo;s time and key, on STK&rsquo;s disk at Render, for good.</li>
 <li>Each day&rsquo;s count, signed by STK: in Stripe, as an invoice item, kept as a payment record.</li>
 <li>Each period&rsquo;s statement given: its count and key id, in Stripe, with your account, until the account is deleted.</li>
 <li>Your key: only its keyed hash (HMAC-SHA256), in Stripe, until a new key replaces it.</li>
