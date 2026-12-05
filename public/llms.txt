@@ -19,6 +19,6 @@ STK counts one finished AI STK action and signs it.
   Leaving: stop calling.
 
   $0.30 an STK action. One debit a month.
-  Check: cut at the last dot; Ed25519 over the left part; sig is base64.
+  Check: cut at the last dot; Ed25519 over the left part; sig is base64; time_ms on the day (UTC) its kid begins with.
          Key: https://stk-evidence.com/keys/<kid>.json ("invalid" not null: not STK's).
   Terms: https://stk-evidence.com/terms

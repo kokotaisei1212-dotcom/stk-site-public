@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Verify · STK</title>
-<meta name="description" content="How to check an STK receipt: three steps and the key&#x27;s address.">
+<meta name="description" content="How to check an STK receipt: four steps and the key&#x27;s address.">
 <link rel="canonical" href="https://stk-evidence.com/verify">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/verify">
 <meta property="og:title" content="Verify · STK">
-<meta property="og:description" content="How to check an STK receipt: three steps and the key&#x27;s address.">
+<meta property="og:description" content="How to check an STK receipt: four steps and the key&#x27;s address.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Verify · STK">
-<meta name="twitter:description" content="How to check an STK receipt: three steps and the key&#x27;s address.">
+<meta name="twitter:description" content="How to check an STK receipt: four steps and the key&#x27;s address.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -30,6 +30,7 @@
 <h1>Verify</h1>
 <ol class="steps">
   <li>Cut the receipt at its last dot: the left part, and <code>sig</code>.</li>
+  <li>Check its day: <code>time_ms</code> must fall on the day its <code>kid</code> begins with (<code>YYYYMMDD</code>), from 00:00:00.000 to 23:59:59.999 UTC. If it does not, the receipt is not STK&rsquo;s.</li>
   <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>. Its <code>invalid</code> must be null.</li>
   <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
 </ol>

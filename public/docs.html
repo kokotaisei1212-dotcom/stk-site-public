@@ -132,9 +132,12 @@ console.log(createHash("sha256").update(process.env.STK_SALT + process.argv[2], 
 <p>A call that fails is not counted. Send it again, with your own seal.</p>
 
 <h2 id="check">4. Checking a line</h2>
-<p>In three steps: <a href="/verify">Verify</a>. The key files: <a href="/key-files">Keys</a>.</p>
-<p>Cut the line at its last dot and check the Ed25519 signature over the left part with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a> (not invalid). With the line in <code>receipt.txt</code>, curl and openssl 3:</p>
-<pre class="code" id="check-shell">L=$(cat receipt.txt); B=${L%.*}; KID=${B##*.}
+<p>In four steps: <a href="/verify">Verify</a>. The key files: <a href="/key-files">Keys</a>.</p>
+<p>Cut the line at its last dot and check the Ed25519 signature over the left part with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a> (not invalid). Its <code>time_ms</code> must fall on the day (UTC) its <code>kid</code> begins with. With the line in <code>receipt.txt</code>, curl and openssl 3:</p>
+<pre class="code" id="check-shell">L=$(cat receipt.txt); B=${L%.*}; KID=${B##*.}; T=$(printf %s "$B" | cut -d. -f3)
+case "$T" in ''|*[!0-9]*) echo "not STK's"; exit 1;; esac
+z=$((T/86400000+719468)); e=$((z/146097)); o=$((z-e*146097)); y=$(((o-o/1460+o/36524-o/146096)/365)); a=$((o-(365*y+y/4-y/100))); p=$(((5*a+2)/153)); m=$((p&lt;10?p+3:p-9))
+[ "$(printf %04d%02d%02d $((y+e*400+(m&lt;3))) $m $((a-(153*p+2)/5+1)))" = "${KID%%-*}" ] || { echo "not STK's"; exit 1; }
 curl -sf "https://stk-evidence.com/keys.json" | grep -q "\"kid\": \"$KID\"" &amp;&amp; curl -sf "https://stk-evidence.com/keys/$KID.json" &gt; key.json || { echo "not STK's"; exit 1; }
 { printf '\060\052\060\005\006\003\053\145\160\003\041\000'; sed -n 's/.*"public_key": "\(.*\)".*/\1/p' key.json | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
 printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
