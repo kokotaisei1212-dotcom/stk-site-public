@@ -23,8 +23,8 @@
 <header class="bar" id="bar"><div class="wrap"></div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-12-02): the steps first, the definition after. For one reader, a company told to report an STK
-   count: the instrument and its readings, not the people who use it. Each command run against the API before it was written here; the one form, the register button (CEO 2026-12-02).
+/* the first page (CEO 2026-12-05): who it is for, the definition, the price and the country, /one, the versions, the price's
+   terms, then the steps. Each command run against the API before it was written here; the one form, the register button (CEO 2026-12-02).
    Made to stay as it is for fifty years: no script, no font file, no image */
 .home .bar{border-bottom:0}
 .home .bar .wrap{height:0}
@@ -49,7 +49,15 @@
 </style>
 <section class="tool" aria-labelledby="meter">
 <h1 id="meter">STK</h1>
-<p class="one">Count the STK actions you finish with no person waited on. $0.30 each. United States.</p>
+<p class="one">A billing unit for AI support vendors, issued outside your own records.</p>
+<div class="def">
+<p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
+<p>An STK count is the number of STK actions in a period.</p>
+</div>
+<p>Count the STK actions you finish with no person waited on. $0.30 each. United States.</p>
+<p><a href="/one">Nine companies, nine ways to count one.</a></p>
+<p>The definition is at Version 4. <a href="/counted#versions">Earlier versions</a> stay at their own addresses.</p>
+<p class="price">$0.30 an STK action. The same for everyone. No minimum, no term, no discount.</p>
 <ol class="steps">
 <li><h2 id="get-a-key">Register a US bank account, and get a key</h2>
 <form class="register" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Register</button></form>
@@ -59,11 +67,6 @@
 <li><h2 id="quarter-line">Read a signed total for a period</h2>
 <pre>curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'</pre></li>
 </ol>
-<div class="def">
-<p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
-<p>An STK count is the number of STK actions in a period.</p>
-</div>
-<p class="price">$0.30 an STK action. The same for everyone. No minimum, no term, no discount.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "An STK count is the number of STK actions in a period.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
