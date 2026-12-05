@@ -3,7 +3,7 @@ STK counts one finished AI STK action and signs it.
   POST https://api.stk-evidence.com/v1/count
   X-STK-Key: <key>
   {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
-  The same seal within 48 hours: counted once; the first line comes back. {} as the body: STK makes the seal.
+  The same seal is counted once. Sending it again returns the first receipt and is not billed. {} as the body: STK makes the seal.
 
   Seal: sha256(<a string only the two sides know> + <the id of that one STK action>), 64 hex, the string in STK_SALT.
         The two as UTF-8 text, nothing between them: printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1
