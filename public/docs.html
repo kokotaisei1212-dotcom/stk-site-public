@@ -100,6 +100,7 @@ X-STK-Key: &lt;key&gt;
 <tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>.</td></tr>
 <tr><td>429</td><td>all</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or more than 20 bank pages an hour from one address, or 300 from all addresses together; or more than 20 bank pages an hour for one account. With <code>Retry-After</code>.</td></tr>
 <tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or the day full: 46,930,325 seals, of all accounts, and then only the account with the most of them is refused, the others getting 3,355,443 more. Send the same request again later.</td></tr>
+<tr><td>500</td><td><code>POST /v1/count</code></td><td>A seal counted before whose first receipt STK cannot give again as it was: &ldquo;This seal was counted before; its first receipt cannot be given again. Use the receipt you were given.&rdquo; Nothing is counted or billed; STK never gives another line for that seal.</td></tr>
 <tr><td>500</td><td>all</td><td>A fault in STK. Send the same request again later.</td></tr>
 </tbody>
 </table></div>
