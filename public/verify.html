@@ -31,7 +31,7 @@
 <ol class="steps">
   <li>Cut the receipt at its last dot: the left part, and <code>sig</code>.</li>
   <li>Check its day: <code>time_ms</code> must fall on the day its <code>kid</code> begins with (<code>YYYYMMDD</code>), from 00:00:00.000 to 23:59:59.999 UTC. If it does not, the receipt is not STK&rsquo;s.</li>
-  <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>. Its <code>invalid</code> must be null.</li>
+  <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>.</li>
   <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
 </ol>
 </div>

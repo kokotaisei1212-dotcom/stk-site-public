@@ -132,8 +132,6 @@
 <tr data-at="2026-11-28T07:34:21Z" data-kind="change"><td>2026-11-28 07:34:21</td><td><span class="k k-change">Change</span></td><td>STK now records against a limit each company declares. A company declares a unit it already counts, an amount at most and a period (<code>POST /v1/declarations</code>); each version is fixed when it is issued, and a change is a new version. For each action its code sends the unit, the value, the version and a seal (<code>POST /v1/check</code>); STK signs a receipt either way: inside the limit, billed at the price; outside it, $0. STK does not store the value. <code>POST /v1/ask</code> and <code>POST /v1/incident</code> are removed; the rules they used are kept as <a href="/rules-full">Past versions</a> for their receipts. The first page, the Docs, the Terms, the DPA, the MSA and every page that told of the rules are rewritten, and stk.py, stk.mjs and stk_verify.py are replaced.</td></tr>
 </tbody>
 </table></div>
-<p id="more">A signing key made invalid is in this timeline from <code>GET /v1/keys</code>, as it answered when this page was last published.</p>
-
 </div>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>

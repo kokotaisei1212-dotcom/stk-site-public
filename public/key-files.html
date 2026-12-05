@@ -33,7 +33,7 @@
 <ul>
 <li><code>day</code>: the day (UTC) the key signs for. A key signs only receipts whose <code>time_ms</code> falls on its day.</li>
 <li><code>algorithm</code>: always <code>Ed25519</code>. <code>public_key</code>: base64.</li>
-<li><code>invalid</code>: null, or when the key was made invalid; a receipt signed by an invalid key is not STK&rsquo;s.</li>
+<li><code>invalid</code>, <code>invalid_note</code>: null, always.</li>
 <li><code>root</code>, <code>root_sig</code>: null. No root key certifies STK&rsquo;s keys.</li>
 <li><code>verify</code>: how to check a receipt with this key.</li>
 </ul>
