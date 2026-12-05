@@ -41,6 +41,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-12-05T13:45:18Z" data-kind="change"><td>2026-12-05 13:45:18</td><td><span class="k k-change">Change</span></td><td><a href="/docs#errors">Docs</a>: 502 is in the table of errors. On 502, 503 or 500, send the same seal again until STK answers 200; it no longer says a call that fails is not counted.</td></tr>
 <tr data-at="2026-12-05T13:29:33Z" data-kind="change"><td>2026-12-05 13:29:33</td><td><span class="k k-change">Change</span></td><td>Deployed. A seal sent again gets its first receipt as STK kept it, not signed again; if STK cannot give it again as it was, the answer is 500 (<a href="/docs#errors">Errors</a>) and nothing is counted. Signing keys are no longer made invalid.</td></tr>
 <tr data-at="2026-12-05T12:44:09Z" data-kind="change"><td>2026-12-05 12:44:09</td><td><span class="k k-change">Change</span></td><td>Terms: removed the clause on a day whose signing key was made invalid.</td></tr>
 <tr data-at="2026-12-05T12:44:08Z" data-kind="change"><td>2026-12-05 12:44:08</td><td><span class="k k-change">Change</span></td><td>Removed the invalid check.</td></tr>
