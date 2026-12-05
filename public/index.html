@@ -52,7 +52,6 @@
 <p class="one">A billing unit for AI support vendors, issued outside your own records.</p>
 <div class="def">
 <p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
-<p>An STK count is the number of STK actions in a period.</p>
 </div>
 <p>Count the STK actions you finish with no person waited on. $0.30 each. United States.</p>
 <p><a href="/one">Nine companies, nine ways to count one.</a></p>
@@ -64,11 +63,9 @@
 <p class="then">Your key is shown once, after you register.</p></li>
 <li><h2 id="count-one">Count one STK action</h2>
 <pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d "{\"seal\":\"$(printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1)\"}"</pre></li>
-<li><h2 id="quarter-line">Read a signed total for a period</h2>
-<pre>curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'</pre></li>
 </ol>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "description": "An STK count is the number of STK actions in a period.", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>

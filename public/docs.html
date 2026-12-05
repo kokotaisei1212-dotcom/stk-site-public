@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Docs · STK</title>
-<meta name="description" content="STK&#x27;s API in full: the three calls, the seal, what is one STK action, quarters, checking a line, paying, stopping.">
+<meta name="description" content="STK&#x27;s API in full: the two calls, the seal, what is one STK action, checking a line, paying, stopping.">
 <link rel="canonical" href="https://stk-evidence.com/docs">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/docs">
 <meta property="og:title" content="Docs · STK">
-<meta property="og:description" content="STK&#x27;s API in full: the three calls, the seal, what is one STK action, quarters, checking a line, paying, stopping.">
+<meta property="og:description" content="STK&#x27;s API in full: the two calls, the seal, what is one STK action, checking a line, paying, stopping.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Docs · STK">
-<meta name="twitter:description" content="STK&#x27;s API in full: the three calls, the seal, what is one STK action, quarters, checking a line, paying, stopping.">
+<meta name="twitter:description" content="STK&#x27;s API in full: the two calls, the seal, what is one STK action, checking a line, paying, stopping.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -43,7 +43,6 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
   <li><a href="#calls">The calls</a></li>
   <li><a href="#seal-make">The seal</a></li>
   <li><a href="#what-counts">What is one STK action</a></li>
-  <li><a href="#quarters">Quarters and the statement</a></li>
   <li><a href="#check">Checking a line</a></li>
   <li><a href="#paying">Paying, and not paying</a></li>
   <li><a href="#stop">Stopping</a></li>
@@ -57,7 +56,6 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back.</td></tr>
 <tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s page for your US bank account. No key.</td></tr>
 <tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
-<tr><td><a href="#statement"><code>GET /v1/statement</code></a></td><td>Your STK count for a quarter that has ended, one signed line.</td></tr>
 </tbody>
 </table></div>
 
@@ -91,22 +89,17 @@ X-STK-Key: &lt;key&gt;
 <p>It cannot know about STK actions you do not send. A count you never make does not exist, and it will not show up on your bill.</p>
 <p>Inside a vendor's product, what is counted is what the vendor reported.</p>
 
-<h3 id="statement"><code>GET /v1/statement</code></h3>
-<pre class="code" id="statement-example">curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'
-→  stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p>Your key in <code>X-STK-Key</code>, and <code>?period=YYYYQn</code>: a quarter that has ended, 2026Q4 or later. One line back, <code>text/plain</code>: your STK count for that quarter (section 4).</p>
-
 <h3 id="errors">Errors</h3>
 <div class="table"><table>
 <tbody>
 <tr><th>Number</th><th>Call</th><th>When</th></tr>
 <tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped (a key replaced by another). The message gives the way to a key.</td></tr>
-<tr><td>402</td><td><code>POST /v1/count</code></td><td>STK signs nothing for your account: your bank refused a debit for good, or the debits of two months in a row were refused for want of money (section 6), or no bank account is registered. The message says what to do next.</td></tr>
+<tr><td>402</td><td><code>POST /v1/count</code></td><td>STK signs nothing for your account: your bank refused a debit for good, or the debits of two months in a row were refused for want of money (section 5), or no bank account is registered. The message says what to do next.</td></tr>
 <tr><td>409</td><td><code>GET /v1/keys</code></td><td>That bank page is not done, or was used already, or its email address has an account with another bank account.</td></tr>
 <tr><td>413</td><td>all</td><td>A body over 16,384 bytes.</td></tr>
-<tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>, or a period not of the form <code>YYYYQn</code>, before 2026Q4, or of a quarter not ended (the message gives the time to ask again).</td></tr>
+<tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>.</td></tr>
 <tr><td>429</td><td>all</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or more than 20 bank pages an hour from one address, or 300 from all addresses together; or more than 20 bank pages an hour for one account. With <code>Retry-After</code>.</td></tr>
-<tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, a day of the quarter not yet final, or the day full: 46,930,325 seals, of all accounts, and then only the account with the most of them is refused, the others getting 3,355,443 more. Send the same request again later.</td></tr>
+<tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or the day full: 46,930,325 seals, of all accounts, and then only the account with the most of them is refused, the others getting 3,355,443 more. Send the same request again later.</td></tr>
 <tr><td>500</td><td>all</td><td>A fault in STK. Send the same request again later.</td></tr>
 </tbody>
 </table></div>
@@ -136,23 +129,9 @@ console.log(createHash("sha256").update(process.env.STK_SALT + process.argv[2], 
 </tbody>
 </table></div>
 
-<h2 id="quarters">4. Quarters and the statement</h2>
-<p>Quarters are of days in UTC: Q1 January to March, Q2 April to June, Q3 July to September, Q4 October to December. A quarter closes 10 minutes after its last day ends: at 00:10 UTC on the first day of the next quarter. The first is 2026Q4.</p>
-<p>An STK action is in the quarter of the day (UTC) STK signed it: the <code>time_ms</code> of its line. A call counts in the quarter it is made.</p>
-<p>The statement of a quarter is the sum of your account&rsquo;s days in it as billed: the counts on your invoice lines for those days. It can be lower than the lines you saved (section 6), never higher.</p>
-<p>Asked before the quarter closes: 422, with the time to ask again. Asked after: one line, signed with the key of the quarter&rsquo;s closing day. Asked again, the same line, every time. A closed quarter does not change.</p>
-<p>A statement line is checked as any line (section 5): its <code>kid</code> is the field before its signature.</p>
-<h3 id="check-period">Check a period</h3>
-<ol>
-<li>Count the calls you made in the period.</li>
-<li>Count the lines that came back and that you kept.</li>
-<li>Compare both with the number in your statement line.</li>
-</ol>
-<p>If they differ, calls were lost, more than one key was used, or the period has a day STK restarted on or a day whose signing key STK made invalid; on those days the statement is lower.</p>
-<p>The statement does not change.</p>
 <p>A call that fails is not counted. Send it again, with your own seal.</p>
 
-<h2 id="check">5. Checking a line</h2>
+<h2 id="check">4. Checking a line</h2>
 <p>In three steps: <a href="/verify">Verify</a>. The key files: <a href="/key-files">Keys</a>.</p>
 <p>Cut the line at its last dot and check the Ed25519 signature over the left part with the public key of its <code>kid</code> in <a href="/keys.json">keys.json</a> (not invalid). With the line in <code>receipt.txt</code>, curl and openssl 3:</p>
 <pre class="code" id="check-shell">L=$(cat receipt.txt); B=${L%.*}; KID=${B##*.}
@@ -161,10 +140,10 @@ curl -sf "https://stk-evidence.com/keys.json" | grep -q "\"kid\": \"$KID\"" &amp
 printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
 grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "STK's" || { echo "not STK's"; exit 1; }</pre>
 
-<h2 id="paying">6. Paying, and not paying</h2>
+<h2 id="paying">5. Paying, and not paying</h2>
 <p id="gate">Where the gate is: at the start. A US bank account is registered first, on Stripe&rsquo;s page; the key is shown after it (section 1). There is no key before it.</p>
 <p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
-<p id="evidence">Your evidence is the lines you saved (section 1).</p>
+<p id="evidence">Your evidence is the lines you saved. Count them.</p>
 <p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>
 <h3 id="limits">Known limits</h3>
 <p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
@@ -197,7 +176,7 @@ grep -q '"invalid": null' key.json &amp;&amp; openssl pkeyutl -verify -pubin -in
 <p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, the account with the most seals that day gets no new seal signed until 00:00 UTC (503), and the others are counted on for 3,355,443 seals more, after which STK signs no new seal that day.</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
-<h2 id="stop">7. Stopping</h2>
+<h2 id="stop">6. Stopping</h2>
 <p>Take the key out of your systems and stop calling. No message is needed. The last invoice bills what was counted and not yet billed. Your account is deleted 7 years after its last day (UTC) with a counted STK action. <a href="/cancel">Cancel</a>.</p>
 </div>
 </main>
