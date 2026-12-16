@@ -5387,6 +5387,46 @@
    "invalid_note": null,
    "root": null,
    "root_sig": null
+  },
+  {
+   "kid": "20270702-2109582f",
+   "day": "2027-07-02",
+   "public_key": "s3gu/TIUxrg8mrBcfvpz+U0dnHfVGwMbi8nPTR6sH2U=",
+   "algorithm": "Ed25519",
+   "invalid": null,
+   "invalid_note": null,
+   "root": null,
+   "root_sig": null
+  },
+  {
+   "kid": "20270702-6fb8e475",
+   "day": "2027-07-02",
+   "public_key": "kRo6xAqaNa7H63L5kVs+eeEXLk2pTe3BrpvK4Y8o6G8=",
+   "algorithm": "Ed25519",
+   "invalid": null,
+   "invalid_note": null,
+   "root": null,
+   "root_sig": null
+  },
+  {
+   "kid": "20270703-6bddd012",
+   "day": "2027-07-03",
+   "public_key": "/NUmAld7q9wK+tauj7bqdc68GVYuSPCrMp2VrZT69oE=",
+   "algorithm": "Ed25519",
+   "invalid": null,
+   "invalid_note": null,
+   "root": null,
+   "root_sig": null
+  },
+  {
+   "kid": "20270703-d11aac58",
+   "day": "2027-07-03",
+   "public_key": "2WqgnMDGDFgWVkf9rJoKnUCGSVf2q3DR/1/NXHgOkHY=",
+   "algorithm": "Ed25519",
+   "invalid": null,
+   "invalid_note": null,
+   "root": null,
+   "root_sig": null
   }
  ]
 }
