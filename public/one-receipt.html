@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One receipt, from the call to the check · STK</title>
+<meta name="description" content="A seal counted on production, followed from the call to the openssl check, and STK&#x27;s failures, measured.">
+<link rel="canonical" href="https://stk-evidence.com/one-receipt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STK">
+<meta property="og:url" content="https://stk-evidence.com/one-receipt">
+<meta property="og:title" content="One receipt, from the call to the check · STK">
+<meta property="og:description" content="A seal counted on production, followed from the call to the openssl check, and STK&#x27;s failures, measured.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="One receipt, from the call to the check · STK">
+<meta name="twitter:description" content="A seal counted on production, followed from the call to the openssl check, and STK&#x27;s failures, measured.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.83d6d0b.css">
+</head>
+<body class="page">
+<header class="bar" id="bar"><div class="wrap">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
+</div></header>
+<main class="wrap">
+<div class="doc">
+<div class="eyebrow">Evidence</div>
+<h1>One receipt, from the call to the check</h1>
+<p>Two calls: <code>POST /v1/keys</code> registers, <code>POST /v1/count</code> counts. Nothing else.</p>
+<p>Every value below is a production record or a measurement. Nothing here needs an account or a call to STK.</p>
+
+<h2>One receipt, from the call to the check</h2>
+<p>The record followed here is a seal counted on production at 2026-12-06 01:43:37.023 UTC. Its account, f9de905987ab49bb, is STK&rsquo;s own test account, made by hand; it is not a customer&rsquo;s.</p>
+<ol>
+  <li><strong>Sent.</strong> <code>POST https://api.stk-evidence.com/v1/count</code> with the key in the <code>X-STK-Key</code> header and a 76-byte body. The answer was 200, in 280 ms.
+<pre><code>{"seal": "88c454ca5a8ceb56b186660054d8ce72e738e31efe5844f3ba3083dbbdedc9ee"}</code></pre></li>
+  <li><strong>Kept on the disk.</strong> One row in the file <code>/var/data/seals.db</code> on Render: table <code>seals(fp, t, k, s)</code>, WITHOUT ROWID, WAL, <code>synchronous=FULL</code>.
+    <ul>
+      <li><code>fp</code> = the first 128 bits of SHA-256 of account and seal: <code>b3f1994c5bb194ec47534c8bb97bfcdb</code>. The seal cannot be read back from it.</li>
+      <li><code>t</code> = 1796521417023, <code>k</code> = 20261206-ef13799d, <code>s</code> = the signature.</li>
+      <li>Measured: 112.3 bytes a row at 100,000 rows, 112.8 at 417,216 rows; 37.9 bytes without the signature column.</li>
+    </ul></li>
+  <li><strong>Signed.</strong> Ed25519 over the line before its last dot, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;</code>: 118 bytes here. The signing key is that UTC day&rsquo;s; its private half is kept encrypted (AES-256-GCM). Keys are made 200 days ahead.</li>
+  <li><strong>Returned.</strong> 200, <code>text/plain</code>, one line of 207 bytes. Sent twice more, it came back with the same bytes.
+<pre><code>stk1.88c454ca5a8ceb56b186660054d8ce72e738e31efe5844f3ba3083dbbdedc9ee.1796521417023.f9de905987ab49bb.20261206-ef13799d.JKBdtqykX3hmDJVx2fx+cjy1/lvKP57ANIPJGKuWRd2D6RdtlZPIXpAqUPUhxlVLHFqybROCywVCk/xkNO/qAQ==</code></pre></li>
+  <li><strong>Key published before it signed.</strong> The Internet Archive&rsquo;s capture of <code>https://stk-evidence.com/keys.json</code> at 2026-11-28 02:41:06 UTC already holds key 20261206-ef13799d. That is 7 days 23 hours before the signature. Its file, <code>https://stk-evidence.com/keys/20261206-ef13799d.json</code>:
+<pre><code>{
+ "algorithm": "Ed25519",
+ "day": "2026-12-06",
+ "invalid": null,
+ "invalid_note": null,
+ "kid": "20261206-ef13799d",
+ "public_key": "RN70AhU/F383Dlc7LRZMOt66YqMsg5LAxlNxq5lojEM=",
+ "root": null,
+ "root_sig": null,
+ "verify": "cut at the last dot; Ed25519 over the left part, with public_key"
+}</code></pre></li>
+  <li><strong>Copies outside STK.</strong> The same public key, byte for byte, in every copy read:
+<div class="table"><table>
+<thead><tr><th>Copy</th><th>Versions read</th><th>From</th><th>To</th></tr></thead>
+<tbody>
+<tr><td>Internet Archive, keys.json</td><td>3</td><td>2026-11-28 02:41 UTC</td><td>2026-12-06 01:23 UTC</td></tr>
+<tr><td>GitHub, kokotaisei1212-dotcom/stk-site-public, public/keys.json</td><td>19 commits</td><td>2026-11-29 11:39 UTC</td><td>2026-12-16 02:15 UTC</td></tr>
+</tbody>
+</table></div></li>
+  <li><strong>Checked with openssl only</strong> (OpenSSL 4.0.3). The prefix <code>MCowBQYDK2VwAyEA</code> is the DER header of an Ed25519 public key, in base64.
+<pre><code>L='stk1.88c454ca5a8ceb56b186660054d8ce72e738e31efe5844f3ba3083dbbdedc9ee.1796521417023.f9de905987ab49bb.20261206-ef13799d.JKBdtqykX3hmDJVx2fx+cjy1/lvKP57ANIPJGKuWRd2D6RdtlZPIXpAqUPUhxlVLHFqybROCywVCk/xkNO/qAQ=='</code></pre>
+<pre><code>printf '%s' "${L%.*}" &gt; msg
+printf '%s' "${L##*.}" | openssl base64 -d -A &gt; sig
+printf -- '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA%s\n-----END PUBLIC KEY-----\n' 'RN70AhU/F383Dlc7LRZMOt66YqMsg5LAxlNxq5lojEM=' &gt; key.pem
+openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in msg -sigfile sig</code></pre>
+<p>Output: <code>Signature Verified Successfully</code>. <code>time_ms</code> 1796521417023 is 2026-12-06 01:43:37.023 UTC, on the day the kid names (20261206).</p></li>
+</ol>
+
+<h2>Failures, measured</h2>
+<p>P = production, M = measured on a Mac with the same code and a fake Stripe.</p>
+<div class="table"><table>
+<thead><tr><th>Failure</th><th>Where</th><th>What was done</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Server stopped</td><td>P</td><td>POST /v1/count every 0.5 s through four deploys (2026-12-04, 12-05 twice, 12-09)</td><td>502 from Render for 23.2 s + 1.5 s, 34.2 s + 3.5 s, 82 s and 71 s.</td></tr>
+<tr><td>Server killed</td><td>M</td><td>kill -9 while counting under load</td><td>3,102 of 3,102 rows kept; the database&rsquo;s integrity check: ok</td></tr>
+<tr><td>Disk full</td><td>M</td><td>A 16 MB disk image filled</td><td>New seals: 503 at once, Retry-After 60, nothing signed. A seal counted before: 200, its first line again. The process stayed up. Space freed: 200 again with no restart.</td></tr>
+<tr><td>Sent twice</td><td>P</td><td>2 seals, each sent 3 times (2026-12-06)</td><td>6 answers, all 200; each seal&rsquo;s 3 answers byte-identical. Stripe&rsquo;s invoice item: 2 actions counted.</td></tr>
+<tr><td>STK gone</td><td>P</td><td>The check in step 7, with only the line, the key and openssl</td><td>Passes with the key as the Internet Archive captured it on 2026-11-28, before the signature. Nothing from STK&rsquo;s servers is read.</td></tr>
+<tr><td>Line changed</td><td>P</td><td>One digit of time_ms changed (&hellip;023 to &hellip;024)</td><td>openssl: <code>Signature Verification Failure</code></td></tr>
+<tr><td>Key changed</td><td>P</td><td>Every committed version of keys.json read (19)</td><td>Key 20261206-ef13799d is the same in all 19. Across all versions, 2 keys were taken out, both on 2026-11-29 and both for the day 2027-06-16; no key was changed.</td></tr>
+</tbody>
+</table></div>
+<p>The disk at 112.3 bytes a seal: 1 GB holds about 8.83 million seals.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://web.archive.org/web/20261128024106/https://stk-evidence.com/keys.json">Internet Archive capture of keys.json, 2026-11-28 02:41:06 UTC</a></li>
+  <li><a href="https://github.com/kokotaisei1212-dotcom/stk-site-public/commits/main/public/keys.json">The public repository&rsquo;s history of keys.json</a></li>
+  <li><a href="/keys/20261206-ef13799d.json">The key file</a></li>
+  <li>STK&rsquo;s evidence files: <code>ops/evidence/self_count.jsonl</code> (the production count, its resends and its invoice item), <code>ops/evidence/seal_rows_2026-12-06.md</code> (the disk row), <code>ops/scale_2026-12-15.md</code> (bytes a row, disk full, kill -9), <code>ops/evidence/release_2026-12-04_engine.txt</code>, <code>release_2026-12-05_engine.txt</code>, <code>release_2026-12-05b_engine.txt</code> and <code>access_log_2026-12-09.md</code> (the deploy gaps)</li>
+</ul>
+
+<p>What this shows: that the count existed, that it cannot be changed, and that it is not counted twice.</p>
+<p>What this does not show: whether the work was good. STK does not judge it.</p>
+</div>
+</main>
+<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/cite">Cite</a> · <a href="/receipt-format">Receipt format</a> · <a href="/status">Status</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+</body>
+</html>
