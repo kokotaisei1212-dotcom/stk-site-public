@@ -43,7 +43,6 @@
 .tool form.register button:hover{background:#1F1F22}
 .tool .def{margin-top:40px}
 .tool p{margin:0 0 14px;max-width:40em;font-size:16px;line-height:1.6}
-.tool p.price{margin:32px 0 0;padding:16px 0 0;border-top:2px solid var(--rule);max-width:860px;font-size:15px;line-height:1.55}
 @media (min-width:900px){.tool{padding-block:104px 120px}}
 </style>
 <section class="tool" aria-labelledby="meter">
@@ -52,15 +51,13 @@
 <div class="def">
 <p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
 </div>
-<p class="price">$0.10 an STK action. The same for everyone. No minimum, no term, no discount. United States.</p>
 <ol class="steps">
-<li><h2 id="get-a-key">Register a US bank account, and get a key</h2>
-<form class="register" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Register</button></form>
-<p class="then">Start with 100 actions. No minimum, no contract period.<br>
-100 actions is $10, invoiced at the end of the month.<br>
-The key is shown once, at registration.<br>
+<li><h2 id="get-a-key">Get a key</h2>
+<form class="register" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get a key</button></form>
+<p class="then">$0.10 an action.<br>
+The key is shown once.<br>
 Nothing is installed, and nothing is reserved in advance.</p>
-<p class="then">Your key is shown once, after you register.</p></li>
+<p class="then">Its first count gives the page to register a US bank account, once.</p></li>
 <li><h2 id="count-one">Count one STK action</h2>
 <pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d "{\"seal\":\"$(printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1)\"}"</pre></li>
 </ol>

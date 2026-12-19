@@ -60,16 +60,16 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 </table></div>
 
 <h3 id="keys"><code>POST /v1/keys</code></h3>
-<p id="get-keys">Get a key. Body <code>{}</code> as JSON, or a form post with no field. The bank account comes first: there is no key before it.</p>
+<p id="get-keys">Get a key. Body <code>{}</code> as JSON, or a form post with no field. The key is shown once. It counts once a US bank account is registered for it.</p>
 <pre class="code" id="keys-example">curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'
-→  200 {"bank_url": "https://checkout.stripe.com/c/pay/cs_live_…", "next": "Open bank_url and register a US bank account; Stripe then sends you to a page that shows your key, once."}</pre>
-<p>Open <code>bank_url</code>: Stripe&rsquo;s page takes your email and your US bank account, once; you sign in to your bank (instant verification; there is no other way to register a bank account). Stripe sends you back to <a href="#keys-back"><code>GET /v1/keys</code></a>, which shows your key once. It works at once; STK keeps only its hash. A form post: 303 to the page. 20 bank pages an hour from one address, 300 from all addresses together.</p>
-<p>With your key in <code>X-STK-Key</code>: the page registers another bank account to your account, and gives a new key; the one before stops. 20 pages an hour for one account.</p>
+→  200 {"key": "stk_live_…", "next": "This key is shown once. POST https://api.stk-evidence.com/v1/count with it in X-STK-Key and {} as the body. The first count gives the page to register a US bank account, once."}</pre>
+<p>The key&rsquo;s first count answers 402 with a link to Stripe&rsquo;s page, which takes your email and your US bank account, once; you sign in to your bank (instant verification; there is no other way to register a bank account). Stripe sends you back to <a href="#keys-back"><code>GET /v1/keys</code></a>, and the key counts from then: the same key. STK keeps only its hash, from then. <code>POST /v1/keys</code> with the key in <code>X-STK-Key</code> gives the same page: 303 for a form post, <code>{"bank_url"}</code> as JSON. 20 bank pages an hour from one address, 300 from all addresses together.</p>
+<p>With a registered key in <code>X-STK-Key</code>: the page registers another bank account to your account; the key stays the same. 20 pages an hour for one account.</p>
 <p id="key-is-account">A key is the account itself. STK cannot recover it.</p>
-<p id="lost">Lost your key? <code>POST /v1/keys</code> with <code>{}</code>, and register the same bank account again: a new key. An account has one key: a new one replaces it, and the one before stops. Another bank account on an address that has an account: only with the key (409 without it).</p>
+<p id="lost">Lost your key, or leaked? Take a new key, and register the same bank account again with it: the new key counts, and the one before stops. An account has one key. Another bank account on an address that has an account: only with the key (409 without it).</p>
 
 <h3 id="keys-back"><code>GET /v1/keys</code></h3>
-<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: the key, that it is shown once, and the next call. The same page again: 409.</p>
+<p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: that the key counts, and the next call. The same page again: 409. <code>?register=…</code>: the link a 402 gives; 303 to Stripe&rsquo;s page.</p>
 
 <h3 id="count"><code>POST /v1/count</code></h3>
 <pre class="code">POST https://api.stk-evidence.com/v1/count
@@ -82,6 +82,7 @@ X-STK-Key: &lt;key&gt;
 <p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again, at any time, gets the same line back and is not counted again.</p>
 <p>Save each line that comes back. Your count is the number of different lines.</p>
 <p>Billed: each seal counted for your key, $0.10. A call with no key or a wrong key gets 401 and is not billed.</p>
+<p>The same for everyone. No minimum, no term, no discount. United States.</p>
 <h4 id="receive">What STK receives</h4>
 <p>Your key, and a seal: yours, or one STK makes. Nothing of the conversation, the customer or your records. The same seal is never counted again.</p>
 <h4 id="not-done">What STK does not do</h4>
@@ -94,7 +95,7 @@ X-STK-Key: &lt;key&gt;
 <tbody>
 <tr><th>Number</th><th>Call</th><th>When</th></tr>
 <tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped (a key replaced by another). The message gives the way to a key.</td></tr>
-<tr><td>402</td><td><code>POST /v1/count</code></td><td>STK signs nothing for your account: your bank refused a debit for good, or the debits of two months in a row were refused for want of money (section 5), or no bank account is registered. The message says what to do next.</td></tr>
+<tr><td>402</td><td><code>POST /v1/count</code></td><td>STK signs nothing for your account: your bank refused a debit for good, or the debits of two months in a row were refused for want of money (section 5), or no bank account is registered for the key yet. The message says what to do next: for a key not yet registered, the link to register it.</td></tr>
 <tr><td>409</td><td><code>GET /v1/keys</code></td><td>That bank page is not done, or was used already, or its email address has an account with another bank account.</td></tr>
 <tr><td>413</td><td>all</td><td>A body over 16,384 bytes.</td></tr>
 <tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>.</td></tr>
@@ -146,7 +147,7 @@ printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
 openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "STK's" || { echo "not STK's"; exit 1; }</pre>
 
 <h2 id="paying">5. Paying, and not paying</h2>
-<p id="gate">Where the gate is: at the start. A US bank account is registered first, on Stripe&rsquo;s page; the key is shown after it (section 1). There is no key before it.</p>
+<p id="gate">Where the gate is: at the first count. A key counts once a US bank account is registered for it, on Stripe&rsquo;s page (section 1). Nothing is counted before it.</p>
 <p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
 <p id="evidence">Your evidence is the lines you saved. Count them.</p>
 <p id="fewer">The count on the invoice can be lower than the STK actions counted. On a day STK stopped or was replaced, you are billed the smaller number. You are never billed more.</p>

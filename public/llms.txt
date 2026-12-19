@@ -13,9 +13,9 @@ STK counts one finished AI STK action and signs it.
   With a random seal, the receipts are only in one company's hands.
   With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.
 
-  No key: POST /v1/keys {} returns a Stripe page.
-          Register a US bank account once. The key is shown once.
-  Lost key: POST /v1/keys {} and the same bank account again. Another bank account: POST /v1/keys with X-STK-Key.
+  No key: POST /v1/keys {} returns a key. It is shown once.
+          Its first count returns a link: register a US bank account once. The key stays the same.
+  Lost key: a new key, and the same bank account again; the one before stops. Another bank account: POST /v1/keys with X-STK-Key.
   Leaving: stop calling.
 
   $0.10 an STK action. One debit a month.
