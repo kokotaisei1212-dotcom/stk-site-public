@@ -14,7 +14,7 @@ STK counts one finished AI STK action and signs it.
   With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.
 
   No key: POST /v1/keys {} returns a key. It is shown once.
-          Its first count returns a link: register a US bank account once. The key stays the same.
+          It may count once before registration (account unregistered, not billed); then a count returns a link: register a US bank account once. The key stays the same.
   Lost key: a new key, and the same bank account again; the one before stops. Another bank account: POST /v1/keys with X-STK-Key.
   Leaving: stop calling.
 

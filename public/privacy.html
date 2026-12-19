@@ -36,7 +36,7 @@
 For legal notices only. Not for support.</p>
 
 <h2>2. Your account</h2>
-<p>When you register a bank account for your key, STK keeps your email address, the time the account was made, and your Stripe customer id. Before that, STK keeps nothing of the key. The key itself is not kept: only a keyed hash of it (HMAC-SHA256). When you register your bank account, Stripe receives it on its page: the bank's name, the account holder's name, the routing number and the account number, the billing address, and the authorization to debit it; you sign in to your bank through Stripe (Financial Connections), which shares with Stripe only what it needs to debit the account. STK sees the bank's name and the last 4 digits only.</p>
+<p>When you register a bank account for your key, STK keeps your email address, the time the account was made, and your Stripe customer id. Before that, STK writes nothing of the key; a key that counts before registration is held in memory only, as a hash, so that it counts once. The key itself is not kept: only a keyed hash of it (HMAC-SHA256). When you register your bank account, Stripe receives it on its page: the bank's name, the account holder's name, the routing number and the account number, the billing address, and the authorization to debit it; you sign in to your bank through Stripe (Financial Connections), which shares with Stripe only what it needs to debit the account. STK sees the bank's name and the last 4 digits only.</p>
 <p>With each call, STK receives the IP address of the connection, for rate limits. It is held in memory only and written nowhere.</p>
 
 
