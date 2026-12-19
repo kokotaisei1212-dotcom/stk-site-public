@@ -23,7 +23,7 @@
 <header class="bar" id="bar"><div class="wrap"></div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-12-05): who it is for, the definition, the price, its terms and the country, then the steps. Each command run against the API before it was written here; the one form, the register button (CEO 2026-12-02).
+/* the first page (CEO 2026-12-05): who it is for, the definition, the price, its terms and the country, then the steps. Each command run against the API before it was written here; no form: the sheet takes its own key (CEO 2026-12-19).
    Made to stay as it is for fifty years: no script, no font file, no image */
 .home .bar{border-bottom:0}
 .home .bar .wrap{height:0}
@@ -38,9 +38,6 @@
 .tool ol.steps h2{margin:0 0 10px;font-size:16px;font-weight:600}
 .tool pre{margin:0 0 16px;background:var(--panel);border-left:2px solid var(--rule);padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre}
 .tool ol.steps .then{margin:-4px 0 16px;font-size:15px;color:var(--muted)}
-.tool form.register{margin:0 0 12px}
-.tool form.register button{font:inherit;font-size:15px;font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:4px;padding:11px 22px;cursor:pointer}
-.tool form.register button:hover{background:#1F1F22}
 .tool .def{margin-top:40px}
 .tool p{margin:0 0 14px;max-width:40em;font-size:16px;line-height:1.6}
 @media (min-width:900px){.tool{padding-block:104px 120px}}
@@ -52,14 +49,19 @@
 <p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
 </div>
 <ol class="steps">
-<li><h2 id="get-a-key">Get a key</h2>
-<form class="register" method="post" action="https://api.stk-evidence.com/v1/keys"><button type="submit">Get a key</button></form>
+<li><h2 id="run">Save as stk.sh and run it once.</h2>
+<pre>ids() { psql "$DATABASE_URL" -Atc "&lt;the query you already use&gt;"; }   # the one line to change: the query you already use to produce the count you report. One id per line.
+A=https://api.stk-evidence.com; H='Content-Type: application/json'; cd "$(dirname "$0")"; ids &gt; /dev/null || exit 1; touch sent; [ -s salt ] || { openssl rand -hex 32 &gt; salt; ids | sort -u &gt; sent; }
+[ -s key ] || { curl -s -X POST $A/v1/keys -H "$H" -d '{}' | sed -n 's/.*"key": *"\([^"]*\)".*/\1/p' &gt; key; p=1; }
+crontab -l 2&gt;/dev/null | grep -q "$PWD/${0##*/}" || { crontab -l 2&gt;/dev/null; echo "0 1 * * * sh $PWD/${0##*/} &gt;&gt; $PWD/log"; } | crontab -
+{ [ -n "$p" ] &amp;&amp; echo; ids | sort -u | comm -23 - sent; } | { n=0; while read -r id; do d='{}'; [ -z "$id" ] || d="{\"seal\":\"$(printf %s "$(cat salt)$id" | openssl dgst -sha256 -r | cut -d' ' -f1)\"}"
+  c=$(curl -s -o r -w '%{http_code}' -X POST $A/v1/count -H "X-STK-Key: $(cat key)" -H "$H" -d "$d")
+  [ "$c" = 200 ] || { sed 's/.*"message": *"\([^"]*\)".*/\1/' r; echo; exit 1; }
+  cat r &gt;&gt; receipts; echo "$id" &gt;&gt; sent; n=$((n+1)); done; echo "$n counted. Receipts: $PWD/receipts"; }
+sort -u sent -o sent; rm -f r</pre>
 <p class="then">$0.10 an action.<br>
-The key is shown once.<br>
 Nothing is installed, and nothing is reserved in advance.</p>
-<p class="then">Its first count gives the page to register a US bank account, once.</p></li>
-<li><h2 id="count-one">Count one STK action</h2>
-<pre>curl -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $STK_KEY" -H 'Content-Type: application/json' -d "{\"seal\":\"$(printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1)\"}"</pre></li>
+<p class="then">Its first run gives the page to register a US bank account, once.</p></li>
 </ol>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
