@@ -60,7 +60,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 </table></div>
 
 <h3 id="keys"><code>POST /v1/keys</code></h3>
-<p id="get-keys">Get a key. Body <code>{}</code> as JSON: the key. A form post with no field (the first page&rsquo;s line): three lines, the key, the receipt of its count before registration, and the link to register. The key is shown once. It counts once a US bank account is registered for it. Before that it may count once: the receipt&rsquo;s account is <code>unregistered</code>, and it is not billed.</p>
+<p id="get-keys">Get a key. Body <code>{}</code> as JSON: the key. A form post with no field (the first page&rsquo;s line): three lines, the key, the receipt of a count before registration, and the link to register. The key is shown once. It counts once a US bank account is registered for it. Before that it may count up to 10,000 times, and so may its address, together, whichever key: the receipt&rsquo;s account is <code>unregistered</code>, it is not billed, and a second line says how many are left.</p>
 <pre class="code" id="keys-example">curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'
 →  200 {"key": "stk_live_…"}</pre>
 <p>A count of a key not yet registered answers 402 with a link to Stripe&rsquo;s page, which takes your email and your US bank account, once; you sign in to your bank (instant verification; there is no other way to register a bank account). The bank account is entered on Stripe&rsquo;s page. STK does not receive its number: it sees the bank&rsquo;s name and the last 4 digits. Stripe sends you back to <a href="#keys-back"><code>GET /v1/keys</code></a>, and the key counts from then: the same key. STK keeps only its hash, from then. <code>POST /v1/keys</code> with the key in <code>X-STK-Key</code> gives the same page: 303 for a form post, <code>{"bank_url"}</code> as JSON. 20 bank pages an hour from one address, 300 from all addresses together.</p>
@@ -79,7 +79,7 @@ X-STK-Key: &lt;key&gt;
 <p>The body is <code>{}</code>, or <code>{"seal": "&lt;64 hex&gt;"}</code> (section 2). Any other field: 422. With <code>{}</code>, STK makes the seal.</p>
 <p id="own-seal">Send your own seal. It is the hash of the identifier. The same seal returns the same line and is counted once. With <code>{}</code>, STK makes a new seal each time, so sending the same work again is counted again. If the answer never arrived, send the same seal again.</p>
 <h4 id="returns">What STK returns</h4>
-<p>200, one line, <code>text/plain</code>: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again, at any time, gets the same line back and is not counted again.</p>
+<p>200, one line, <code>text/plain</code> (before registration, a second line: <code>&lt;n&gt; left before registration.</code>): <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again, at any time, gets the same line back and is not counted again.</p>
 <p>Save each line that comes back. Your count is the number of different lines.</p>
 <p>Billed: each seal counted for your key, $0.05. A call with no key or a wrong key gets 401 and is not billed.</p>
 <p>The same for everyone. No minimum, no term, no discount. United States.</p>
@@ -125,7 +125,7 @@ crontab -l 2&gt;/dev/null | grep -q "$PWD/${0##*/}" || { crontab -l 2&gt;/dev/nu
 { [ -n "$p" ] &amp;&amp; printf '\n\n'; ids | sort -u | comm -23 - sent; } | { n=0; while read -r id; do d='{}'; [ -z "$id" ] || d="{\"seal\":\"$(printf %s "$(cat salt)$id" | openssl dgst -sha256 -r | cut -d' ' -f1)\"}"
   c=$(curl -s -o r -w '%{http_code}' -X POST $A/v1/count -H "X-STK-Key: $(cat key)" -H "$H" -d "$d")
   [ "$c" = 200 ] || { sed 's/.*"message": *"\([^"]*\)".*/\1/' r; echo; exit 1; }
-  cat r &gt;&gt; receipts; [ -n "$id" ] || cat r; echo "$id" &gt;&gt; sent; n=$((n+1)); done; echo "$n counted. Receipts: $PWD/receipts"; }
+  head -n 1 r &gt;&gt; receipts; [ -n "$id" ] || cat r; echo "$id" &gt;&gt; sent; n=$((n+1)); done; echo "$n counted. Receipts: $PWD/receipts"; }
 sort -u sent -o sent; rm -f r</pre>
 <p>Nothing is installed, and nothing is reserved in advance.</p>
 
@@ -159,7 +159,7 @@ printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
 openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "STK's" || { echo "not STK's"; exit 1; }</pre>
 
 <h2 id="paying">5. Paying, and not paying</h2>
-<p id="gate">Where the gate is: at the count. A key counts once a US bank account is registered for it, on Stripe&rsquo;s page (section 1). Before it, a key may count once: its receipt names no account (<code>unregistered</code>) and is not billed.</p>
+<p id="gate">Where the gate is: at the count. A key counts once a US bank account is registered for it, on Stripe&rsquo;s page (section 1). Before it, a key may count up to 10,000 times, and so may its address: each receipt names no account (<code>unregistered</code>), is not billed, and comes with a second line, how many are left. Then 402 and the link to register.</p>
 <p id="pay"><strong>Pay.</strong> One way only: the US bank account registered on Stripe&rsquo;s page, debited by STK (ACH) on the 1st of each month, from 01:00 UTC, for the month before. A month under the least amount Stripe can debit gets no invoice: its count goes on the next month&rsquo;s, each such line saying it was carried, for as many months as it takes. When a debit goes through, Stripe sends a receipt to your address. The receipt address is what was entered at Stripe. STK does not verify it. STK sends you no email. Stripe also sends the one email the US bank network requires when the authorization is given.</p>
 <p id="evidence">Your evidence is the lines you saved. Count them.</p>
 <p id="fewer">The count on the invoice is the STK actions counted that day, as STK&rsquo;s disk holds them, whichever STK server counted them. It can be lower, never higher: a day STK could not write to Stripe by the end of the next day, or counted on a disk STK lost, is not billed.</p>
