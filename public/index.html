@@ -23,7 +23,7 @@
 <header class="bar" id="bar"><div class="wrap"></div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-12-19, three things from 2026-12-20), no explanation: the name, the definition, the call (CEO 2026-12-21: one copy, one key kept in ~/.stk_key and used on: a receipt and the days left; each receipt added to ~/.stk_receipts beside it, one line a count). Each command run against the API before it was written here; no form: the sheet takes its own key (CEO 2026-12-19).
+/* the first page (CEO 2026-12-19, three things from 2026-12-20), no explanation: the name, the definition, the call (CEO 2026-12-21: one copy, one key kept in ~/.stk_key and used on: a receipt and the days left; nothing written but the key, CEO 2026-12-22). Each command run against the API before it was written here; no form: the sheet takes its own key (CEO 2026-12-19).
    Made to stay as it is for fifty years: no font file, no image; one line of script, the copy button (CEO 2026-12-19) */
 .home .bar{border-bottom:0}
 .home .bar .wrap{height:0}
@@ -48,7 +48,7 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 </div>
 <p class="label">api</p>
 <div class="key"><pre id="key-line">[ -s ~/.stk_key ] || curl -s -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}' | grep -o 'stk_live_[A-Za-z0-9_-]*' | tee ~/.stk_key
-curl -s -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $(cat ~/.stk_key)" -H 'Content-Type: application/json' -d '{}' | tee /dev/stderr | grep '^stk1\.' >> ~/.stk_receipts</pre><button type="button" class="copy" onclick="navigator.clipboard.writeText(document.getElementById('key-line').textContent+'\n');this.textContent='Copied'">Copy</button></div>
+curl -s -X POST https://api.stk-evidence.com/v1/count -H "X-STK-Key: $(cat ~/.stk_key)" -H 'Content-Type: application/json' -d '{}'</pre><button type="button" class="copy" onclick="navigator.clipboard.writeText(document.getElementById('key-line').textContent+'\n');this.textContent='Copied'">Copy</button></div>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
