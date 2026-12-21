@@ -35,7 +35,45 @@
   <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>.</li>
   <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
 </ol>
+<div id="check" class="check">
+<label for="line">Paste one receipt</label>
+<input id="line" autocomplete="off" spellcheck="false" placeholder="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
+<button type="button">Check</button>
+<p id="out" aria-live="polite"></p>
 </div>
+</div>
+<style>
+.check{margin:28px 0 0}
+.check label{display:block;margin:0 0 6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.check input{width:100%;box-sizing:border-box;font-family:var(--mono);font-size:15px;padding:10px 12px;border:2px solid var(--rule);border-radius:10px;background:var(--bg)}
+.check button{margin-top:10px;font:inherit;font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
+.check p{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
+</style>
+<script>
+/* CEO 2026-12-21: one line checked in this browser, the four steps above, nothing sent to STK; the only request the key's JSON */
+async function check() {
+  var out = document.getElementById("out"), t = document.getElementById("line").value.trim(), p = t.split(".");
+  function say(m) { out.textContent = m; }
+  function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
+  say("");
+  if (p.length !== 6 || p[0] !== "stk1" || !/^[0-9a-f]{64}$/.test(p[1]) || !/^[0-9]{1,15}$/.test(p[2]) || !/^[0-9]{8}-[0-9a-f]+$/.test(p[4]))
+    return say("Not valid: this is not one receipt line.");
+  if (new Date(+p[2]).toISOString().slice(0, 10).replace(/-/g, "") !== p[4].slice(0, 8))
+    return say("Not valid: its time_ms is not on the day its kid begins with.");
+  var k;
+  try { var r = await fetch("/keys/" + p[4] + ".json", {cache: "no-store"}); if (!r.ok) return say("Not valid: no key " + p[4] + "."); k = await r.json(); }
+  catch (x) { return say("The key could not be read. Try again."); }
+  if (k.invalid) return say("Not valid: key " + p[4] + " is marked invalid.");
+  var key, sig;
+  try { key = await crypto.subtle.importKey("raw", b64(k.public_key), {name: "Ed25519"}, false, ["verify"]); }
+  catch (x) { return say("This browser cannot check Ed25519. Use the four steps."); }
+  try { sig = b64(p[5]); } catch (x) { return say("Not valid: the signature does not match the line."); }
+  var ok = await crypto.subtle.verify({name: "Ed25519"}, key, sig, new TextEncoder().encode(t.slice(0, t.lastIndexOf("."))));
+  say(ok ? "Valid: signed by STK with key " + p[4] + "." : "Not valid: the signature does not match the line.");
+}
+document.querySelector("#check button").addEventListener("click", check);
+document.getElementById("line").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+</script>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
