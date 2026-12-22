@@ -31,13 +31,21 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 .home main.wrap{padding-top:4px;width:100%;box-sizing:border-box}
 .home footer{padding-top:28px}
 .tool{padding-block:32px 28px}
+.tool h1{margin:0;font-family:var(--serif);font-size:clamp(30px,3.2vw,42px);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+.tool .def p{margin:10px 0 0;max-width:40em;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:var(--muted)}
+.tool .def a{color:var(--muted)}
+.tool .def + .key{margin-top:28px}   /* the name and the definition back over the URL (CEO 2026-12-22: A) */
 .tool .key{display:flex;align-items:center;gap:8px;margin:0;min-height:clamp(68px,7vw,92px);border:2px solid var(--rule);border-radius:16px;padding:8px 8px 8px 20px;box-sizing:border-box;background:var(--bg)}
 .tool pre{margin:0;flex:1;min-width:0;overflow-x:auto;font-family:var(--mono);font-size:clamp(15px,1.45vw,19px);line-height:1.5;white-space:pre;padding-block:6px}
 .tool .copy{flex:none;align-self:stretch;font:inherit;font-size:clamp(15px,1.3vw,17px);font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:10px;padding:0 clamp(16px,1.8vw,24px);cursor:pointer}
 .tool .copy:hover{background:#1F1F22}
 .tool .copy:disabled{opacity:.4;cursor:default}
 </style>
-<section class="tool" aria-label="STK">
+<section class="tool" aria-labelledby="meter">
+<h1 id="meter">STK</h1>
+<div class="def">
+<p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
+</div>
 <div class="key"><pre id="key-line"></pre><button type="button" class="copy" disabled onclick="navigator.clipboard.writeText(document.getElementById('key-line').textContent);this.textContent='Copied'">Copy</button></div>
 <script>fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(!/^stk_live_[A-Za-z0-9_-]{32}$/.test(j.key))return;var l=document.getElementById('key-line');l.textContent='https://api.stk-evidence.com/v1/count?key='+j.key;l.nextElementSibling.disabled=false})</script>
 </section>
