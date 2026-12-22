@@ -54,6 +54,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <div class="table"><table>
 <tbody>
 <tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back.</td></tr>
+<tr><td><a href="#count-url"><code>GET /v1/count</code></a></td><td>The same count, its key in the URL.</td></tr>
 <tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s page for your US bank account. No key.</td></tr>
 <tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
 </tbody>
@@ -71,6 +72,10 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <h3 id="keys-back"><code>GET /v1/keys</code></h3>
 <p>Where Stripe sends you back: <code>?bank=cs_…</code>. <code>text/plain</code>: that the key counts, and the next call. The same page again: 409. <code>?register=…</code>: the link a 402 gives; 303 to Stripe&rsquo;s page.</p>
 
+<h3 id="count-url"><code>GET /v1/count</code></h3>
+<pre class="code">https://api.stk-evidence.com/v1/count?key=&lt;key&gt;
+→  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
+<p>The same count as <code>POST /v1/count</code>, the key in the URL: it counts wherever a URL is called, a browser&rsquo;s address bar too. <code>&amp;seal=&lt;64 hex&gt;</code> may follow; nothing else. The answer is the same line; an error is its message alone, as text (the 402: two lines). A browser&rsquo;s prefetch of the URL is not counted. The URL holds the key: keep it as the key is kept.</p>
 <h3 id="count"><code>POST /v1/count</code></h3>
 <pre class="code">POST https://api.stk-evidence.com/v1/count
 X-STK-Key: &lt;key&gt;
@@ -101,7 +106,7 @@ X-STK-Key: &lt;key&gt;
 <tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>.</td></tr>
 <tr><td>429</td><td>all</td><td>A key of STK's has no rate limit. More than 120 calls a minute from one address with a key that is not one of STK's; or more than 20 bank pages an hour from one address, or 300 from all addresses together; or more than 20 bank pages an hour for one account. With <code>Retry-After</code>.</td></tr>
 <tr><td>502</td><td>all</td><td>STK is being deployed: Render answers for a few seconds, before STK does. Send the same seal again until STK answers; a seal already counted gets its first receipt and is not billed again.</td></tr>
-<tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, STK&rsquo;s disk full, or the day full: 46,930,325 seals, of all accounts, and then only the account with the most of them is refused, the others getting 3,355,443 more. Send the same request again later.</td></tr>
+<tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or STK&rsquo;s disk full. Send the same request again later.</td></tr>
 <tr><td>500</td><td><code>POST /v1/count</code></td><td>A seal counted before whose first receipt STK cannot give again as it was: &ldquo;This seal was counted before; its first receipt cannot be given again. Use the receipt you were given.&rdquo; Nothing is counted or billed; STK never gives another line for that seal.</td></tr>
 <tr><td>500</td><td>all</td><td>A fault in STK. Send the same request again later.</td></tr>
 </tbody>
@@ -191,7 +196,7 @@ openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.b
 <p><strong>Who pays.</strong> Nobody: each seal counted is billed once.</p>
 
 <h4 id="how-much">How much STK signs</h4>
-<p><strong>What happens.</strong> A key has no day limit. The seals of a day, of all accounts together, are each counted once, up to 46,930,325 in a day; past that, the account with the most seals that day gets no new seal signed until 00:00 UTC (503), and the others are counted on for 3,355,443 seals more, after which STK signs no new seal that day. Every seal counted stays on STK&rsquo;s disk for good: when the disk is full, every count with a key is answered 503 until STK has more disk.</p>
+<p><strong>What happens.</strong> A key has no day limit, and a day has none. Every seal counted stays on STK&rsquo;s disk for good: when the disk is full, every count with a key is answered 503 until STK has more disk.</p>
 <p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h2 id="stop">6. Stopping</h2>
