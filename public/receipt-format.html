@@ -33,8 +33,7 @@
 <li><code>stk1</code>: the form of the line.</li>
 <li><code>seal</code>: the 64 hex sent with the count, or made by STK when none was sent.</li>
 <li><code>time_ms</code>: when STK signed, in milliseconds since 1970 (UTC).</li>
-<li><code>account</code>: the account at STK of the key that counted it.</li>
-<li><code>unregistered</code> as the account: the receipt belongs to no account. It is not billed. It is not a company&rsquo;s count.</li>
+<li><code>account</code>: the account at STK of the key that counted it, made with the key: the same from the first receipt, before and after a bank account is registered.</li>
 <li><code>kid</code>: the key that signed; its file is <code>/keys/&lt;kid&gt;.json</code>.</li>
 <li><code>sig</code>: Ed25519, base64, over everything before the last dot, as it is.</li>
 </ul>
