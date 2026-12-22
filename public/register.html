@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Register · STK</title>
+<meta name="description" content="Registering a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
+<link rel="canonical" href="https://stk-evidence.com/register">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STK">
+<meta property="og:url" content="https://stk-evidence.com/register">
+<meta property="og:title" content="Register · STK">
+<meta property="og:description" content="Registering a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Register · STK">
+<meta name="twitter:description" content="Registering a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.83d6d0b.css">
+</head>
+<body class="page">
+<header class="bar" id="bar"><div class="wrap">
+<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
+<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
+</div></header>
+<main class="wrap">
+<!-- noindex -->
+<style>
+/* /register (CEO 2026-12-23, 登録の1枚): where the link in STK's answer leads, for the person who can register a bank account.
+   The button to Stripe's page first; then five things, each from the page linked under it, as written there; no new
+   promise, nothing to sell. Reached from STK's answer only: not in the footer. The page calls nothing: its one script reads
+   the link's register= (the ticket for the button) and n= (the account's total, shown only). */
+.go{display:inline-block;margin:8px 0 8px;font-size:17px;font-weight:600;color:#FFFFFF;background:#000000;border-radius:10px;padding:14px 22px;text-decoration:none}
+.go:hover{background:#1F1F22}
+.go[hidden]{display:none}
+#mine[hidden]{display:none}
+</style>
+<div class="doc">
+<h1>Register</h1>
+<p><a class="go" id="go" hidden href="https://api.stk-evidence.com/v1/keys">Register a US bank account on Stripe&rsquo;s page</a></p>
+
+<h2>What it is</h2>
+<p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention.</p>
+<p>When your AI has finished an STK action, your code calls STK once (POST /v1/count), and STK counts it and signs it.</p>
+<p><a href="/terms">Terms of Service</a></p>
+
+<h2>What it costs</h2>
+<p>$0.05 for each counted STK action. Each month (UTC) is closed on the 1st of the next, and its amount is debited that day: what was counted that month.</p>
+<p>The number in STK&rsquo;s answer is your account&rsquo;s total of counted STK actions since its first count: not an amount billed, and not what each month costs.</p>
+<p>An account's first 1,000,000,000 counted STK actions are not billed.<span id="mine" hidden> Your account: <span id="n"></span> counted.</span></p>
+<p><a href="/terms#fees">Terms of Service, section 6</a></p>
+
+<h2>What is sent</h2>
+<p>STK never receives the conversation, your customer, or the id of an STK action: only the seal.</p>
+<p>A seal of yours is 64 hex characters: SHA-256 of a string only you and the other side know and the id of the one STK action. STK is never sent that string, and cannot read anything back from the seal without it.</p>
+<p><a href="/security">Security</a></p>
+
+<h2>How to stop</h2>
+<p>Take the key out of your systems and stop calling. That is all.</p>
+<p>No message is needed.</p>
+<p><a href="/cancel">Cancel</a></p>
+
+<h2>If STK disappears</h2>
+<p>The keys are published as files: keys.json from STK&rsquo;s server, one file for each key on this site, and at the Internet Archive.</p>
+<p>Receipts signed before STK stops stay checkable after it.</p>
+<p><a href="/if-stk-disappears">If STK disappears</a></p>
+</div>
+<script>(function(){var q=new URLSearchParams(location.search),t=q.get('register')||'',n=q.get('n')||'';if(/^[0-9a-f]{80}$/.test(t)){var b=document.getElementById('go');b.href='https://api.stk-evidence.com/v1/keys?register='+t;b.hidden=false}if(/^[0-9]{1,19}$/.test(n)){document.getElementById('n').textContent=n.replace(/^0+(?=[0-9])/,'').replace(/\B(?=([0-9]{3})+(?![0-9]))/g,',');document.getElementById('mine').hidden=false}})()</script>
+</main>
+<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+</body>
+</html>
