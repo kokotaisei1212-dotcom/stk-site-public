@@ -34,7 +34,7 @@
 <li>Each day&rsquo;s count of your account&rsquo;s counted STK actions, written with each seal: on STK&rsquo;s disk at Render, for 3 days.</li>
 <li>Each day&rsquo;s count, signed by STK: in Stripe, as an invoice item, kept as a payment record.</li>
 <li>A copy, on STK&rsquo;s disk at Render, so that STK starts without Stripe: your key&rsquo;s keyed hash, whether a bank account is registered, your unpaid invoices, and STK&rsquo;s signing keys, their private halves encrypted. No email address.</li>
-<li>Your key: only its keyed hash (HMAC-SHA256): on STK&rsquo;s disk from when it is made, with its account&rsquo;s id, for good; in Stripe and in that copy once a bank account is registered for it, until a new key replaces it. And a keyed hash of it, of its account and of the address it is sent from, each with the time of its first count, for good (Terms of Service, section 4).</li>
+<li>Your key: only its keyed hash (HMAC-SHA256): on STK&rsquo;s disk from when it is made, with its account&rsquo;s id, for good; in Stripe and in that copy once a bank account is registered for it, until a new key replaces it. And a keyed hash of it and of the address it is sent from, each with the free counts used with it, for good (Terms of Service, section 4).</li>
 <li>Your email address: in Stripe, until the account is deleted, 7 years after its last day with a counted STK action (30 days if none).</li>
 <li>Your bank account and the authorization to debit it: in Stripe only, until then; STK sees the bank&rsquo;s name and the last 4 digits.</li>
 </ul>
