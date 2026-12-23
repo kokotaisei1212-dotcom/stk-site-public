@@ -11,8 +11,8 @@ STK counts one finished AI STK action and signs it.
   A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids.
   With a random seal, the receipts are only in one company's hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.
 
-  No key: POST /v1/keys {} returns a key. It is shown once. Each account's first 1,000,000,000 counts are free.
-          Before registration the second line is: N / 1,000,000,000 counted. Register: <link>. Past 1,000,000,000: 402, nothing counted, the last 30 days' count times today's price, and the link.
+  No key: POST /v1/keys {} returns a key. It is shown once. Each account's first 30 days (UTC), from its first count, are free.
+          Before registration the second line is: N days left. Register: <link>. From the 31st day: 402, nothing counted, the last 30 days' count times today's price, and the link.
           Register a card or a US bank account once; the key stays the same. Then the second line is: N counted since <the day of the first count>. <YYYY-MM>: <the amount the month's close charges or debits>.
   Lost key: a new key, and the same bank account again (the one before stops), or the same card again and the amount it was charged sent back: POST /v1/keys with the new key in X-STK-Key and {"charge": "<amount>"}. Another card or bank account: POST /v1/keys with X-STK-Key. Leaving: stop calling.
   Statement: GET /v1/statement?period=YYYYQn, the key in X-STK-Key, never in the URL → stk1.stmt.<account>.<period>.<count>.<kid>.<sig>, a closed quarter's counted STK actions, the same every time.
