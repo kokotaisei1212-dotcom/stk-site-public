@@ -40,6 +40,11 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 .tool .copy{flex:none;align-self:stretch;font:inherit;font-size:clamp(15px,1.3vw,17px);font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:10px;padding:0 clamp(16px,1.8vw,24px);cursor:pointer}
 .tool .copy:hover{background:#1F1F22}
 .tool .copy:disabled{opacity:.4;cursor:default}
+.tool .nokey{margin:12px 0 0;max-width:46em;font-size:15px;line-height:1.55;color:var(--muted);visibility:hidden;animation:nokey 0s 8s forwards}   /* the key not taken (CEO 2026-12-23): what failed and the call by hand; shown by the script at once, or by this alone after 8 s (scripts off or refused) */
+@keyframes nokey{to{visibility:visible}}
+.tool .nokey.now{animation:none;visibility:visible}
+.tool .nokey.got{display:none}
+.tool .nokey code{font-family:var(--mono);font-size:14px;word-break:break-all}
 </style>
 <section class="tool" aria-labelledby="meter">
 <h1 id="meter">STK</h1>
@@ -47,7 +52,14 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 <p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
 </div>
 <div class="key"><pre id="key-line"></pre><button type="button" class="copy" disabled onclick="navigator.clipboard.writeText(document.getElementById('key-line').textContent);this.textContent='Copied'">Copy</button></div>
-<script>fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(!/^stk_live_[A-Za-z0-9_-]{32}$/.test(j.key))return;var l=document.getElementById('key-line');l.textContent='https://api.stk-evidence.com/v1/count?key='+j.key;l.nextElementSibling.disabled=false})</script>
+<p class="nokey" id="no-key">No key reached this page<span></span>. In a terminal, <code>curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'</code> gets one; the URL is https://api.stk-evidence.com/v1/count?key= followed by it.</p>
+<script>(function(){var l=document.getElementById('key-line'),b=l.nextElementSibling,n=document.getElementById('no-key'),got=false,
+by="curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'";
+function fail(why){if(got)return;l.textContent=by;b.disabled=false;n.firstElementChild.textContent=': '+why;n.className='nokey now'}
+var w=setTimeout(function(){fail('no answer from STK in 8 seconds')},8000);
+fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.text().then(function(x){var j={};try{j=JSON.parse(x)}catch(e){}
+if(r.ok&&/^stk_live_[A-Za-z0-9_-]{32}$/.test(j.key||'')){got=true;clearTimeout(w);l.textContent='https://api.stk-evidence.com/v1/count?key='+j.key;b.disabled=false;b.textContent='Copy';n.className='nokey got';return}
+clearTimeout(w);fail(r.ok?'STK answered without a key':'STK answered '+r.status+(typeof j.message=='string'?': '+j.message.replace(/\.$/,''):''))})},function(e){clearTimeout(w);fail('the browser did not get an answer from STK ('+(e&&e.message||e)+')')})})()</script>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
