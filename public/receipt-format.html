@@ -38,6 +38,16 @@
 <li><code>sig</code>: Ed25519, base64, over everything before the last dot, as it is.</li>
 </ul>
 <p>No part holds a dot.</p>
+<h2 id="statement">Statement</h2>
+<pre class="code">stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
+<ul>
+<li><code>stmt</code>: a statement, from <a href="/docs#statement"><code>GET /v1/statement</code></a>.</li>
+<li><code>account</code>: the account, as on its receipts.</li>
+<li><code>period</code>: the quarter, <code>YYYYQn</code>, of days in UTC.</li>
+<li><code>count</code>: the STK actions the account counted in it, free or billed.</li>
+<li><code>kid</code> and <code>sig</code>: as in a receipt.</li>
+</ul>
+<p>A quarter&rsquo;s line, once given, is the same every time.</p>
 </div>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>

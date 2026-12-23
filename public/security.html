@@ -31,7 +31,7 @@
 <ul>
 <li>A count&rsquo;s seal: its fingerprint (the first 80 bits of SHA-256 of your account and the seal; the seal cannot be read back from it), with its first receipt&rsquo;s time and key and your account&rsquo;s number, on STK&rsquo;s disk at Render, for good (a seal counted before 2026-12-22 11:03 UTC: its first 128 bits, with its receipt&rsquo;s time, key and signature).</li>
 <li>Your account&rsquo;s total of counted STK actions: on STK&rsquo;s disk at Render, for good.</li>
-<li>Each day&rsquo;s count of your account&rsquo;s counted STK actions, written with each seal: on STK&rsquo;s disk at Render, for 3 days.</li>
+<li>Each day&rsquo;s count of your account&rsquo;s counted STK actions, written with each seal: on STK&rsquo;s disk at Render, for 3 days, to bill the day; and, free or billed, for good, with each quarter&rsquo;s statement as first given.</li>
 <li>Each day&rsquo;s count, signed by STK: in Stripe, as an invoice item, kept as a payment record.</li>
 <li>A copy, on STK&rsquo;s disk at Render, so that STK starts without Stripe: your key&rsquo;s keyed hash, whether a bank account is registered, your unpaid invoices, and STK&rsquo;s signing keys, their private halves encrypted. No email address.</li>
 <li>Your key: only its keyed hash (HMAC-SHA256): on STK&rsquo;s disk from when it is made, with its account&rsquo;s id, for good; in Stripe and in that copy once a bank account is registered for it, until a new key replaces it.</li>
