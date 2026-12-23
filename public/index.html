@@ -42,6 +42,8 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 .tool .copy:disabled{opacity:.4;cursor:default}
 .tool .nokey{margin:12px 0 0;max-width:46em;font-size:15px;line-height:1.55;color:var(--muted);visibility:hidden;animation:nokey 0s 8s forwards}   /* the key not taken (CEO 2026-12-23): what failed and the call by hand; shown by the script at once, or by this alone after 8 s (scripts off or refused) */
 @keyframes nokey{to{visibility:visible}}
+.tool .key:has(#key-line:empty){animation:nobox 0s 8s forwards}   /* still no key after 8 s, scripts refused: no empty box, no grey button; the line under it says what to do */
+@keyframes nobox{to{visibility:hidden;min-height:0;height:0;padding:0;border-width:0;overflow:hidden}}
 .tool .nokey.now{animation:none;visibility:visible}
 .tool .nokey.got{display:none}
 .tool .nokey code{font-family:var(--mono);font-size:14px;word-break:break-all}
