@@ -1,9 +1,9 @@
 STK counts one finished AI STK action and signs it.
 
-  GET https://api.stk-evidence.com/v1/count?key=<key>   one URL, nothing else needed (&seal=<64 hex> if you make the seal)
+  GET https://api.stk-evidence.com/v1/count?key=<key>   one URL, nothing else needed, to try STK (&seal=<64 hex> if you make the seal)
   Call it where a number you publish goes up by one.
   Or: POST https://api.stk-evidence.com/v1/count, X-STK-Key: <key>, {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
-  The same seal is counted once. Sending it again returns the first receipt and is not billed. {} as the body: STK makes the seal.
+  The same seal is counted once. Sending it again returns the first receipt and is not billed. {} as the body: STK makes the seal. Not answered with a receipt (an error, no answer): not counted, then or later. To count every one, send your own seal again until it has its receipt; without a seal, calling again may count twice.
 
   Seal: sha256(<a string only the two sides know> + <the id of that one STK action>), 64 hex, the string in STK_SALT.
         The two as UTF-8 text, nothing between them: printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1
