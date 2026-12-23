@@ -1,22 +1,22 @@
 STK counts one finished AI STK action and signs it.
 
-  POST https://api.stk-evidence.com/v1/count
-  X-STK-Key: <key>
-  {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
+  GET https://api.stk-evidence.com/v1/count?key=<key>   one URL, nothing else needed (&seal=<64 hex> if you make the seal)
+  Call it where a number you publish goes up by one.
+  Or: POST https://api.stk-evidence.com/v1/count, X-STK-Key: <key>, {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
   The same seal is counted once. Sending it again returns the first receipt and is not billed. {} as the body: STK makes the seal.
 
   Seal: sha256(<a string only the two sides know> + <the id of that one STK action>), 64 hex, the string in STK_SALT.
         The two as UTF-8 text, nothing between them: printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1
-  Do not send this string to STK.
-  Make it once, with: openssl rand -hex 32. Keep it. Do not send it to STK.
+  Do not send this string to STK. Make it once, with: openssl rand -hex 32. Keep it. Do not send it to STK.
   A seal points to one finished STK action, not to its container (a conversation or a job): two STK actions finished in one container, two ids.
-  With a random seal, the receipts are only in one company's hands.
-  With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.
+  With a random seal, the receipts are only in one company's hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.
 
-  No key: POST /v1/keys {} returns a key. It is shown once.
-          It may count once before registration (account unregistered, not billed); then a count returns a link: register a US bank account once. The key stays the same.
-  Lost key: a new key, and the same bank account again; the one before stops. Another bank account: POST /v1/keys with X-STK-Key.
-  Leaving: stop calling.
+  No key: POST /v1/keys {} returns a key. It is shown once. Each account's first 1,000,000,000 counts are free.
+          Before registration the second line is: N / 1,000,000,000 counted. Register: <link>. Past 1,000,000,000: 402, nothing counted, and the link.
+          Register a US bank account once; the key stays the same. Then the second line is: N counted since <the day of the first count>.
+  Lost key: a new key, and the same bank account again; the one before stops. Another bank account: POST /v1/keys with X-STK-Key. Leaving: stop calling.
+  Statement: GET /v1/statement?period=YYYYQn, the key in X-STK-Key, never in the URL → stk1.stmt.<account>.<period>.<count>.<kid>.<sig>, a closed quarter's counted STK actions, the same every time.
+  Each UTC day's Merkle root of the seals counted, from 2026-12-26: https://api.stk-evidence.com/roots.json
 
   $0.00001 an STK action. One debit a month.
   Check: cut at the last dot; Ed25519 over the left part; sig is base64; time_ms on the day (UTC) its kid begins with.
