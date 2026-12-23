@@ -31,14 +31,12 @@
 /* /register (CEO 2026-12-23, 登録の1枚): where the link in STK's answer leads, for the person who can register a bank account.
    The button to Stripe's page first; then five things, each from the page linked under it, as written there; no new
    promise, nothing to sell. Reached from STK's answer only: not in the footer. The page calls nothing: its one script reads
-   the link's register= (the ticket for the button), n= (the account's total) and d=, m= (its last days and their count,
-   CEO 2026-12-23), shown only: the amount is m times today's price, worked out here in whole numbers. The 402 holds the
-   same line from STK's server: a link sent on can be changed, the 402 cannot (ops/decisions/last30_link_2026-12-23.md). */
+   the link's register= (the ticket for the button), and asks STK for the account's numbers with it (GET /v1/register,
+   CEO 2026-12-23 F: from STK, not from the link, which a link sent on could change): two lines, shown as text. */
 .go{display:inline-block;margin:8px 0 8px;font-size:17px;font-weight:600;color:#FFFFFF;background:#000000;border-radius:10px;padding:14px 22px;text-decoration:none}
 .go:hover{background:#1F1F22}
 .go[hidden]{display:none}
 #mine[hidden]{display:none}
-#last[hidden]{display:none}
 </style>
 <div class="doc">
 <h1>Register</h1>
@@ -51,7 +49,7 @@
 
 <h2>What it costs</h2>
 <p>$0.00001 for each counted STK action. Each month (UTC) is closed on the 1st of the next, and its amount is debited that day: what was counted that month.</p>
-<p>An account's first 1,000,000,000 counted STK actions are not billed.<span id="mine" hidden> Your account: <span id="n"></span> counted.</span><span id="last" hidden> Last <span id="d"></span>: <span id="m"></span> counted, $<span id="usd"></span> at today&rsquo;s price.</span></p>
+<p>An account's first 1,000,000,000 counted STK actions are not billed.<span id="mine" hidden></span></p>
 <p><a href="/terms#fees">Terms of Service, section 6</a></p>
 
 <h2>What is sent</h2>
@@ -69,7 +67,7 @@
 <p>Receipts signed before STK stops stay checkable after it.</p>
 <p><a href="/if-stk-disappears">If STK disappears</a></p>
 </div>
-<script>(function(){var q=new URLSearchParams(location.search),t=q.get('register')||'',n=q.get('n')||'';if(/^[0-9a-f]{80}$/.test(t)){var b=document.getElementById('go');b.href='https://api.stk-evidence.com/v1/keys?register='+t;b.hidden=false}if(/^[0-9]{1,19}$/.test(n)){document.getElementById('n').textContent=n.replace(/^0+(?=[0-9])/,'').replace(/\B(?=([0-9]{3})+(?![0-9]))/g,',');document.getElementById('mine').hidden=false}var d=q.get('d')||'',m=q.get('m')||'',c=function(x){return x.replace(/^0+(?=[0-9])/,'').replace(/\B(?=([0-9]{3})+(?![0-9]))/g,',')};if(/^([1-9]|[12][0-9]|30)$/.test(d)&&/^[0-9]{1,19}$/.test(m)){var ct=BigInt(m)*BigInt(10000)/10000000n,s=String(ct).padStart(3,'0');document.getElementById('d').textContent=d+(d==='1'?' day':' days');document.getElementById('m').textContent=c(m);document.getElementById('usd').textContent=c(s.slice(0,-2))+'.'+s.slice(-2);document.getElementById('last').hidden=false}})()</script>
+<script>(function(){var t=new URLSearchParams(location.search).get('register')||'';if(!/^[0-9a-f]{80}$/.test(t))return;var b=document.getElementById('go');b.href='https://api.stk-evidence.com/v1/keys?register='+t;b.hidden=false;fetch('https://api.stk-evidence.com/v1/register?register='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var l=x.split('\n').filter(function(y){return y});if(l.length){var e=document.getElementById('mine');e.textContent=' '+l.join(' ');e.hidden=false}}).catch(function(){})})()</script>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>

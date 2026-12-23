@@ -57,6 +57,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <tr><td><a href="#count-url"><code>GET /v1/count</code></a></td><td>The same count, its key in the URL.</td></tr>
 <tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>Stripe&rsquo;s page for your US bank account. No key.</td></tr>
 <tr><td><a href="#keys-back"><code>GET /v1/keys</code></a></td><td>Your key, once, where Stripe sends you back.</td></tr>
+<tr><td><a href="#register-numbers"><code>GET /v1/register</code></a></td><td>The register page&rsquo;s numbers for its link: your account&rsquo;s total and its last 30 days.</td></tr>
 <tr><td><a href="#statement"><code>GET /v1/statement</code></a></td><td>Your account&rsquo;s counted STK actions in a quarter that has ended, one signed line.</td></tr>
 </tbody>
 </table></div>
@@ -78,6 +79,8 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <p>The same count as <code>POST /v1/count</code>, the key in the URL: it counts wherever a URL is called, a browser&rsquo;s address bar too. <code>&amp;seal=&lt;64 hex&gt;</code> may follow; nothing else. The answer is the same two lines; an error is its message alone, as text (the 402 past the free ones: three lines). A browser&rsquo;s prefetch of the URL is not counted, and is answered 200 with a page that loads the URL again when it is opened: the open is the count. The URL holds the key: keep it as the key is kept.</p>
 <p id="url-or-seal">Without <code>&amp;seal=</code>, STK makes a new seal at each call. A call not answered with a receipt (a 502, a 503, or no answer) is not counted, and calling the URL again is a new count: if the first had been counted, it is counted twice. So with the URL alone, what is missing cannot be taken back. The URL is for trying STK. To count every STK action, send a seal of your own (<code>&amp;seal=</code>, or <code>POST /v1/count</code>) and send the same seal again until it has its receipt: a seal already counted gets its first receipt back and is not counted twice.</p>
+<h3 id="register-numbers"><code>GET /v1/register</code></h3>
+<p><code>?register=&lt;the link&rsquo;s value&gt;</code>, from the link the 402 and the second line give: two lines, <code>text/plain</code>, <code>Your account: &lt;total&gt; counted.</code> and <code>Last &lt;days&gt; days: &lt;counted&gt; counted, &lt;amount&gt; at today&rsquo;s price.</code>, as the 402 says them. The register page shows them, from STK. Nothing is counted. A value that is not STK&rsquo;s: 404.</p>
 <h3 id="statement"><code>GET /v1/statement</code></h3>
 <pre class="code" id="statement-example">curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'
 →  stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
