@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Register · STK</title>
-<meta name="description" content="Registering a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
+<meta name="description" content="Registering a card or a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
 <link rel="canonical" href="https://stk-evidence.com/register">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/register">
 <meta property="og:title" content="Register · STK">
-<meta property="og:description" content="Registering a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
+<meta property="og:description" content="Registering a card or a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Register · STK">
-<meta name="twitter:description" content="Registering a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
+<meta name="twitter:description" content="Registering a card or a US bank account for an STK key: what STK is, what it costs, what is sent, how to stop, and if STK disappears.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -28,7 +28,7 @@
 <main class="wrap">
 <!-- noindex -->
 <style>
-/* /register (CEO 2026-12-23, 登録の1枚): where the link in STK's answer leads, for the person who can register a bank account.
+/* /register (CEO 2026-12-23, 登録の1枚): where the link in STK's answer leads, for the person who can register a card or a bank account.
    The button to Stripe's page first; then five things, each from the page linked under it, as written there; no new
    promise, nothing to sell. Reached from STK's answer only: not in the footer. The page calls nothing: its one script reads
    the link's register= (the ticket for the button), and asks STK for the account's numbers with it (GET /v1/register,
@@ -40,7 +40,7 @@
 </style>
 <div class="doc">
 <h1>Register</h1>
-<p><a class="go" id="go" hidden href="https://api.stk-evidence.com/v1/keys">Register a US bank account on Stripe&rsquo;s page</a></p>
+<p><a class="go" id="go" hidden href="https://api.stk-evidence.com/v1/keys">Register a card or a US bank account on Stripe&rsquo;s page</a></p>
 
 <h2>What it is</h2>
 <p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention.</p>
@@ -54,7 +54,6 @@
 
 <h2>What is sent</h2>
 <p>STK never receives the conversation, your customer, or the id of an STK action: only the seal.</p>
-<p>A seal of yours is 64 hex characters: SHA-256 of a string only you and the other side know and the id of the one STK action. STK is never sent that string, and cannot read anything back from the seal without it.</p>
 <p><a href="/security">Security</a></p>
 
 <h2>How to stop</h2>
@@ -64,7 +63,6 @@
 
 <h2>If STK disappears</h2>
 <p>The keys are published as files: keys.json from STK&rsquo;s server, one file for each key on this site, and at the Internet Archive.</p>
-<p>Receipts signed before STK stops stay checkable after it.</p>
 <p><a href="/if-stk-disappears">If STK disappears</a></p>
 </div>
 <script>(function(){var t=new URLSearchParams(location.search).get('register')||'';if(!/^[0-9a-f]{80}$/.test(t))return;var b=document.getElementById('go');b.href='https://api.stk-evidence.com/v1/keys?register='+t;b.hidden=false;fetch('https://api.stk-evidence.com/v1/register?register='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var l=x.split('\n').filter(function(y){return y});if(l.length){var e=document.getElementById('mine');e.textContent=' '+l.join(' ');e.hidden=false}}).catch(function(){})})()</script>
