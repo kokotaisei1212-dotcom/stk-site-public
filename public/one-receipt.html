@@ -83,12 +83,12 @@ openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in msg -sigfile sig</code>
 <thead><tr><th>Failure</th><th>Where</th><th>What was done</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>Server stopped</td><td>P</td><td>POST /v1/count every 0.5 s through four deploys (2026-12-04, 12-05 twice, 12-09)</td><td>502 from Render for 23.2 s + 1.5 s, 34.2 s + 3.5 s, 82 s and 71 s.</td></tr>
-<tr><td>Server killed</td><td>M</td><td>kill -9 while counting under load</td><td>3,102 of 3,102 rows kept; the database&rsquo;s integrity check: ok</td></tr>
-<tr><td>Disk full</td><td>M</td><td>A 16 MB disk image filled</td><td>New seals: 503 at once, Retry-After 60, nothing signed. A seal counted before: 200, its first line again. The process stayed up. Space freed: 200 again with no restart.</td></tr>
+<tr><td>Server killed</td><td>M</td><td>kill -9 while counting under load (measured 2026-12-15)</td><td>3,102 of 3,102 rows kept; the database&rsquo;s integrity check: ok</td></tr>
+<tr><td>Disk full</td><td>M</td><td>A 16 MB disk image filled (measured 2026-12-15)</td><td>New seals: 503 at once, Retry-After 60, nothing signed. A seal counted before: 200, its first line again. The process stayed up. Space freed: 200 again with no restart.</td></tr>
 <tr><td>Sent twice</td><td>P</td><td>2 seals, each sent 3 times (2026-12-06)</td><td>6 answers, all 200; each seal&rsquo;s 3 answers byte-identical. Stripe&rsquo;s invoice item: 2 actions counted.</td></tr>
 <tr><td>STK gone</td><td>P</td><td>The check in step 7, with only the line, the key and openssl</td><td>Passes with the key as the Internet Archive captured it on 2026-11-28, before the signature. Nothing from STK&rsquo;s servers is read.</td></tr>
 <tr><td>Line changed</td><td>P</td><td>One digit of time_ms changed (&hellip;023 to &hellip;024)</td><td>openssl: <code>Signature Verification Failure</code></td></tr>
-<tr><td>Key changed</td><td>P</td><td>Every committed version of keys.json read (19)</td><td>Key 20261206-ef13799d is the same in all 19. Across all versions, 2 keys were taken out, both on 2026-11-29 and both for the day 2027-06-16; no key was changed.</td></tr>
+<tr><td>Key changed</td><td>P</td><td>Every committed version of keys.json up to 2026-12-16 02:15 UTC read (19)</td><td>Key 20261206-ef13799d is the same in all 19. Across all versions, 2 keys were taken out, both on 2026-11-29 and both for the day 2027-06-16; no key was changed.</td></tr>
 </tbody>
 </table></div>
 <p>The disk now holds a seal in 26.6 bytes, its index included (measured 2026-12-23): 1 GB holds about 37 million seals.</p>
