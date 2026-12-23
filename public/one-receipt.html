@@ -43,7 +43,7 @@ Nothing is installed, and nothing is reserved in advance.</p>
     <ul>
       <li><code>fp</code> = the first 128 bits of SHA-256 of account and seal: <code>b3f1994c5bb194ec47534c8bb97bfcdb</code>. The seal cannot be read back from it.</li>
       <li><code>t</code> = 1796521417023, <code>k</code> = 20261206-ef13799d, <code>s</code> = the signature.</li>
-      <li>Measured: 112.3 bytes a row at 100,000 rows, 112.8 at 417,216 rows; 37.9 bytes without the signature column.</li>
+      <li>This table, as it was then (measured 2026-12-15, on a Mac): 112.3 bytes a row at 100,000 rows, 112.8 at 417,216 rows; 37.9 bytes without the signature column.</li>
     </ul></li>
   <li><strong>Signed.</strong> Ed25519 over the line before its last dot, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;</code>: 118 bytes here. The signing key is that UTC day&rsquo;s; its private half is kept encrypted (AES-256-GCM). Keys are made 200 days ahead.</li>
   <li><strong>Returned.</strong> 200, <code>text/plain</code>, one line of 207 bytes. Sent twice more, it came back with the same bytes.
@@ -91,7 +91,7 @@ openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in msg -sigfile sig</code>
 <tr><td>Key changed</td><td>P</td><td>Every committed version of keys.json read (19)</td><td>Key 20261206-ef13799d is the same in all 19. Across all versions, 2 keys were taken out, both on 2026-11-29 and both for the day 2027-06-16; no key was changed.</td></tr>
 </tbody>
 </table></div>
-<p>The disk at 112.3 bytes a seal: 1 GB holds about 8.83 million seals.</p>
+<p>The disk now holds a seal in 26.6 bytes, its index included (measured 2026-12-23): 1 GB holds about 37 million seals.</p>
 
 <h2>Sources</h2>
 <ul>
