@@ -12,7 +12,7 @@ STK counts one finished AI STK action and signs it.
   With a random seal, the receipts are only in one company's hands. With the same seal on both sides, the two sets of receipts side by side show any STK action only one side has.
 
   No key: POST /v1/keys {} returns a key. It is shown once. It counts from the first call; nothing is billed before registration.
-          Before registration the second line is: N counted. Statement: <link>. Nothing stops it; a 402 is only a refused payment.
+          Before registration the second line is: N counted. Statement: <link>. Nothing stops it, ever; an account that stops paying is counted the same way.
           Register a card or a US bank account once; the key stays the same; billing and statements start then. Then the second line is: N counted since <the day of the first count>. <YYYY-MM>: <the amount the month's close charges or debits>.
   Lost key: a new key, and the same bank account again (the one before stops), or the same card again and the amount it was charged sent back: POST /v1/keys with the new key in X-STK-Key and {"charge": "<amount>"}. Another card or bank account: POST /v1/keys with X-STK-Key. Leaving: stop calling.
   Statement (after registration): GET /v1/statement?period=YYYY-MM or YYYYQn, the key in X-STK-Key, never in the URL → stk1.stmt.<account>.<period>.<count>.<kid>.<sig>, a closed month's or quarter's counted STK actions from registration on, the same every time.
