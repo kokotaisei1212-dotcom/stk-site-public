@@ -46,7 +46,8 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 @keyframes nokey{to{visibility:visible}}
 /* CEO 2026-12-24: never a moment with nothing to copy: the box holds the key's curl line from the start, and the count's
    curl line replaces it once the key comes, with a seal the browser made when the page loaded (CEO 2026-12-25: STK makes
-   no seal; run again, the same receipt and the same count); nothing hides the box, no timer can empty it */
+   no seal; run again, the same receipt and the same count); nothing hides the box, no timer can empty it. The key's call
+   is a plain text POST, which a browser sends without an OPTIONS first, tried 3 times on no answer (CEO 2026-12-25) */
 .tool .nokey.now{animation:none;visibility:visible}
 .tool .nokey.got{display:none}
 .tool .nokey code{font-family:var(--mono);font-size:14px;word-break:break-all}
@@ -63,10 +64,10 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 <script>(function(){var l=document.getElementById('key-line'),b=l.nextElementSibling,n=document.getElementById('no-key'),got=false,r8=new Uint8Array(32);
 crypto.getRandomValues(r8);var s=Array.prototype.map.call(r8,function(x){return('0'+x.toString(16)).slice(-2)}).join('');
 function fail(why){if(got)return;n.firstElementChild.textContent=': '+why;n.className='nokey now'}
-var w=setTimeout(function(){fail('no answer from STK in 8 seconds')},8000);
-fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.text().then(function(x){var j={};try{j=JSON.parse(x)}catch(e){}
+var w=setTimeout(function(){fail('no answer from STK in 8 seconds')},8000),t=0;
+function ask(){fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',body:'{}'}).then(function(r){return r.text().then(function(x){var j={};try{j=JSON.parse(x)}catch(e){}
 if(r.ok&&/^stk_live_[A-Za-z0-9_-]{32}$/.test(j.key||'')){got=true;clearTimeout(w);l.textContent='curl "https://api.stk-evidence.com/v1/count?key='+j.key+'&seal='+s+'"';b.textContent='Copy';n.className='nokey got';return}
-clearTimeout(w);fail(r.ok?'STK answered without a key':'STK answered '+r.status+(typeof j.message=='string'?': '+j.message.replace(/\.$/,''):''))})},function(e){clearTimeout(w);fail('the browser did not get an answer from STK ('+(e&&e.message||e)+')')})})()</script>
+clearTimeout(w);fail(r.ok?'STK answered without a key':'STK answered '+r.status+(typeof j.message=='string'?': '+j.message.replace(/\.$/,''):''))})},function(e){if(++t<3)return setTimeout(ask,1000*t);clearTimeout(w);fail('the browser did not get an answer from STK ('+(e&&e.message||e)+')')})}ask()})()</script>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>

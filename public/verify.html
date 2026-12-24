@@ -30,13 +30,14 @@
 <h1>Verify</h1>
 <p>You do not need an STK account, and you do not need to contact STK or the vendor, to check a line.</p>
 <ol class="steps">
-  <li>Cut the receipt at its last dot: the left part, and <code>sig</code>.</li>
-  <li>Check its day: <code>time_ms</code> must fall on the day its <code>kid</code> begins with (<code>YYYYMMDD</code>), from 00:00:00.000 to 23:59:59.999 UTC. If it does not, the receipt is not STK&rsquo;s.</li>
+  <li>Cut the line at its last dot: the left part, and <code>sig</code>.</li>
+  <li>Check its day. A receipt: <code>time_ms</code> must fall on the day its <code>kid</code> begins with (<code>YYYYMMDD</code>), from 00:00:00.000 to 23:59:59.999 UTC. A statement: its <code>kid</code>&rsquo;s day must be after its period ended. If it does not, the line is not STK&rsquo;s.</li>
   <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>.</li>
   <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
 </ol>
+<p>Two kinds of line are checked the same way: a receipt, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, and a statement, <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code> (<a href="/receipt-format">Receipt format</a>). The box below tells which it was given.</p>
 <div id="check" class="check">
-<label for="line">Paste one receipt</label>
+<label for="line">Paste one receipt or one statement</label>
 <input id="line" autocomplete="off" spellcheck="false" placeholder="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
 <button type="button">Check</button>
 <p id="out" aria-live="polite"></p>
@@ -50,26 +51,42 @@
 .check p{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
 </style>
 <script>
-/* CEO 2026-12-21: one line checked in this browser, the four steps above, nothing sent to STK; the only request the key's JSON */
+/* CEO 2026-12-21: one line checked in this browser, the four steps above, nothing sent to STK; the only request the key's JSON.
+   CEO 2026-12-25: a receipt (6 parts) or a statement (7 parts, stk1.stmt.), told apart by the line itself */
+function kind(p) {
+  if (p.length === 6 && p[0] === "stk1" && /^[0-9a-f]{64}$/.test(p[1]) && /^[0-9]{1,15}$/.test(p[2]) && /^[0-9]{8}-[0-9a-f]+$/.test(p[4])) return "receipt";
+  if (p.length === 7 && p[0] === "stk1" && p[1] === "stmt" && /^[0-9A-Za-z_-]+$/.test(p[2]) && /^[0-9]{4}(Q[1-4]|-(0[1-9]|1[0-2]))$/.test(p[3]) && /^(0|[1-9][0-9]{0,18})$/.test(p[4]) && /^[0-9]{8}-[0-9a-f]+$/.test(p[5])) return "statement";
+  return "";
+}
+function ended(period) {   /* the first day after the period, YYYYMMDD: the day a statement of it can first be signed */
+  var y = +period.slice(0, 4), m = period[4] === "Q" ? 3 * +period[5] : +period.slice(5, 7);
+  return m === 12 ? (y + 1) + "0101" : y + String(m + 1).padStart(2, "0") + "01";
+}
 async function check() {
   var out = document.getElementById("out"), t = document.getElementById("line").value.trim(), p = t.split(".");
   function say(m) { out.textContent = m; }
   function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
   say("");
-  if (p.length !== 6 || p[0] !== "stk1" || !/^[0-9a-f]{64}$/.test(p[1]) || !/^[0-9]{1,15}$/.test(p[2]) || !/^[0-9]{8}-[0-9a-f]+$/.test(p[4]))
-    return say("Not valid: this is not one receipt line.");
-  if (new Date(+p[2]).toISOString().slice(0, 10).replace(/-/g, "") !== p[4].slice(0, 8))
+  var what = kind(p);
+  if (!what)
+    return say("Not valid: this is neither a receipt (stk1.<seal>.<time_ms>.<account>.<kid>.<sig>) nor a statement (stk1.stmt.<account>.<period>.<count>.<kid>.<sig>). Paste one whole line, as it came.");
+  var kid = what === "receipt" ? p[4] : p[5];
+  if (what === "receipt" && new Date(+p[2]).toISOString().slice(0, 10).replace(/-/g, "") !== kid.slice(0, 8))
     return say("Not valid: its time_ms is not on the day its kid begins with.");
+  if (what === "statement" && kid.slice(0, 8) < ended(p[3]))
+    return say("Not valid: its kid's day is before its period ended.");
   var k;
-  try { var r = await fetch("/keys/" + p[4] + ".json", {cache: "no-store"}); if (!r.ok) return say("Not valid: no key " + p[4] + "."); k = await r.json(); }
+  try { var r = await fetch("/keys/" + kid + ".json", {cache: "no-store"}); if (!r.ok) return say("Not valid: no key " + kid + "."); k = await r.json(); }
   catch (x) { return say("The key could not be read. Try again."); }
-  if (k.invalid) return say("Not valid: key " + p[4] + " is marked invalid.");
+  if (k.invalid) return say("Not valid: key " + kid + " is marked invalid.");
   var key, sig;
   try { key = await crypto.subtle.importKey("raw", b64(k.public_key), {name: "Ed25519"}, false, ["verify"]); }
   catch (x) { return say("This browser cannot check Ed25519. Use the four steps."); }
-  try { sig = b64(p[5]); } catch (x) { return say("Not valid: the signature does not match the line."); }
+  try { sig = b64(p[p.length - 1]); } catch (x) { return say("Not valid: the signature does not match the line."); }
   var ok = await crypto.subtle.verify({name: "Ed25519"}, key, sig, new TextEncoder().encode(t.slice(0, t.lastIndexOf("."))));
-  say(ok ? "Valid: signed by STK with key " + p[4] + "." : "Not valid: the signature does not match the line.");
+  if (!ok) return say("Not valid: the signature does not match the line.");
+  say(what === "receipt" ? "Valid receipt: signed by STK with key " + kid + "."
+      : "Valid statement: account " + p[2] + ", " + p[3] + ", " + BigInt(p[4]).toLocaleString("en-US") + " counted STK actions, signed by STK with key " + kid + ".");
 }
 document.querySelector("#check button").addEventListener("click", check);
 document.getElementById("line").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });

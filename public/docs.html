@@ -77,7 +77,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <pre class="code">https://api.stk-evidence.com/v1/count?key=&lt;key&gt;&amp;seal=&lt;64 hex&gt;
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <p>The same count as <code>POST /v1/count</code>, the key in the URL: it counts wherever a URL is called, a browser&rsquo;s address bar too. <code>&amp;seal=&lt;64 hex&gt;</code> is required; nothing else. The answer is the same two lines; an error is its message alone, as text. A browser&rsquo;s prefetch of the URL is not counted, and is answered 200 with a page that loads the URL again when it is opened: the open is the count. The URL holds the key: keep it as the key is kept.</p>
-<p id="url-or-seal">The same URL called again, or opened again, gets the same receipt and is not counted again. The URL on the first page carries a seal your browser made when the page loaded: it is for trying STK. To count every STK action, send the seal of that action (section 2), and send the same seal again until it has its receipt. A call not answered with a receipt (a 502, a 503, or no answer) is not counted.</p>
+<p id="url-or-seal">The same URL called again, or opened again, gets the same receipt and is not counted again. The URL on the first page carries a seal your browser made when the page loaded: it is for trying STK. To count every STK action, send the seal of that action (section 2), and send the same seal again until it has its receipt. An error from STK (400, 401, 503) counted nothing. A 502 or no answer may have come after the seal was counted (STK stopped just after writing it), or before: either way the same seal sent again gets its receipt, and is counted once.</p>
 <h3 id="statement"><code>GET /v1/statement</code></h3>
 <pre class="code" id="statement-example">curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'
 →  stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
@@ -113,9 +113,9 @@ X-STK-Key: &lt;key&gt;
 <tr><td>413</td><td>all</td><td>A body over 16,384 bytes.</td></tr>
 <tr><td>422</td><td>all</td><td>A field the call does not take, a body to <code>POST /v1/keys</code> other than <code>{}</code>, or a period not of the form <code>YYYY-MM</code> (2026-12 or later) or <code>YYYYQn</code> (2026Q4 or later), or of one not ended (the message gives the time to ask again).</td></tr>
 <tr><td>429</td><td><code>/v1/keys</code></td><td>Never for a count: a count with a key of STK&rsquo;s has no rate limit, and a key that is not one of STK&rsquo;s gets 401, however many. More than 120 register links a minute from one address that are not STK&rsquo;s; or more than 20 bank pages an hour from one address, or 300 from all addresses together; or more than 20 bank pages an hour for one account. With <code>Retry-After</code>.</td></tr>
-<tr><td>502</td><td>all</td><td>STK is being deployed: Render answers, not STK, for 40 seconds to 2 minutes (measured 2026-12-22 and 2026-12-23: every call in them; Render moves STK&rsquo;s disk to the new server, about 3 of them are STK starting). Nothing is counted. With a seal of your own, send the same seal again until STK answers; a seal already counted gets its first receipt and is not billed again.</td></tr>
+<tr><td>502</td><td>all</td><td>STK is being deployed: Render answers, not STK, for 40 seconds to 2 minutes (measured 2026-12-22 and 2026-12-23: every call in them; Render moves STK&rsquo;s disk to the new server, about 3 of them are STK starting). The seal may have been counted just before STK stopped, or not. Either way, send the same seal again until STK answers: it gets its receipt, counted and billed once.</td></tr>
 <tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or STK&rsquo;s disk full. Nothing is counted. Send the same seal again later.</td></tr>
-<tr><td>500</td><td><code>POST /v1/count</code></td><td>A seal counted before whose first receipt STK cannot give again as it was: &ldquo;This seal was counted before; its first receipt cannot be given again. Use the receipt you were given.&rdquo; Nothing is counted or billed; STK never gives another line for that seal.</td></tr>
+<tr><td>500</td><td><code>/v1/count</code></td><td>Rare. STK already has this seal on its disk but cannot make its first receipt again exactly as it was (a seal first counted before 2026-12-22 whose kept signature no longer checks). The message: &ldquo;This seal was counted before; its first receipt cannot be given again. Use the receipt you were given.&rdquo; This call counts and bills nothing, and STK gives no other line for that seal: keep the receipt you got the first time.</td></tr>
 <tr><td>500</td><td>all</td><td>A fault in STK. Send the same request again later.</td></tr>
 </tbody>
 </table></div>
@@ -157,7 +157,7 @@ sort -u sent -o sent; rm -f r</pre>
 </tbody>
 </table></div>
 
-<p>On 502, 503 or 500, send the same seal again until STK answers 200. The same seal is counted once, however many times you send it.</p>
+<p>On 502, 503, 500 or no answer, send the same seal again until STK answers 200: whether or not it was counted, it gets its receipt. The same seal is counted once, however many times you send it.</p>
 
 <h2 id="check">4. Checking a line</h2>
 <p>In four steps: <a href="/verify">Verify</a>. The key files: <a href="/key-files">Keys</a>.</p>
@@ -170,6 +170,7 @@ curl -sf "https://stk-evidence.com/keys.json" | grep -q "\"kid\": \"$KID\"" &amp
 { printf '\060\052\060\005\006\003\053\145\160\003\041\000'; sed -n 's/.*"public_key": "\(.*\)".*/\1/p' key.json | base64 -d; } | openssl pkey -pubin -inform DER -out key.pem
 printf %s "$B" &gt; body.txt; printf %s "${L##*.}" | base64 -d &gt; sig.bin
 openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.bin &gt; /dev/null 2&gt;&amp;1 &amp;&amp; echo "STK's" || { echo "not STK's"; exit 1; }</pre>
+<p id="roots-what">The day&rsquo;s root (<a href="/receipt-format#roots">Receipt format</a>) is not a way to check a receipt. No call gives the path from a receipt to its day&rsquo;s root, and a root is made from every account&rsquo;s seals, so it cannot be rebuilt from your receipts alone. What it does: once in <code>roots.json</code>, a day&rsquo;s root does not change, so the set of seals STK counted that day is fixed the day after, under a published key. Your evidence is your receipts, each checked as above.</p>
 
 <h2 id="paying">5. Paying, and not paying</h2>
 <p id="gate">No gate: a key counts from its first call, registered or not; each receipt names the key&rsquo;s account, made with the key. Nothing is billed before a card or a US bank account is registered for it, on Stripe&rsquo;s page (section 1); from that moment each count is billed, and statements are given.</p>
