@@ -31,12 +31,10 @@
 /* /register (CEO 2026-12-23, 登録の1枚): where the link in STK's answer leads, for the person who can register a card or a bank account.
    The button to Stripe's page first; then five things, each from the page linked under it, as written there; no new
    promise, nothing to sell. Reached from STK's answer only: not in the footer. The page calls nothing: its one script reads
-   the link's register= (the ticket for the button), and asks STK for the account's numbers with it (GET /v1/register,
-   CEO 2026-12-23 F: from STK, not from the link, which a link sent on could change): two lines, shown as text. */
+   the link's register= (the ticket for the button). No numbers (CEO 2026-12-24: GET /v1/register removed). */
 .go{display:inline-block;margin:8px 0 8px;font-size:17px;font-weight:600;color:#FFFFFF;background:#000000;border-radius:10px;padding:14px 22px;text-decoration:none}
 .go:hover{background:#1F1F22}
 .go[hidden]{display:none}
-#mine[hidden]{display:none}
 </style>
 <div class="doc">
 <h1>Register</h1>
@@ -48,8 +46,8 @@
 <p><a href="/terms">Terms of Service</a></p>
 
 <h2>What it costs</h2>
-<p>$0.000001 for each counted STK action. Each month (UTC) is closed on the 1st of the next, and its amount is charged or debited that day: what was billed that month.</p>
-<p>An account's first 30 days (UTC), from its first count, are not billed.<span id="mine" hidden></span></p>
+<p>10,000,000 counted STK actions for $1. Each month (UTC) is closed on the 1st of the next, and its amount is charged or debited that day: what was billed that month.</p>
+<p>Nothing is billed before registration. Billing starts the moment you register, and so do statements.</p>
 <p><a href="/terms#fees">Terms of Service, section 6</a></p>
 
 <h2>What is sent</h2>
@@ -65,7 +63,7 @@
 <p>The keys are published as files: keys.json from STK&rsquo;s server, one file for each key on this site, and at the Internet Archive.</p>
 <p><a href="/if-stk-disappears">If STK disappears</a></p>
 </div>
-<script>(function(){var t=new URLSearchParams(location.search).get('register')||'';if(!/^[0-9a-f]{80}$/.test(t))return;var b=document.getElementById('go');b.href='https://api.stk-evidence.com/v1/keys?register='+t;b.hidden=false;fetch('https://api.stk-evidence.com/v1/register?register='+t,{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(x){var l=x.split('\n').filter(function(y){return y});if(l.length){var e=document.getElementById('mine');e.textContent=' '+l.join(' ');e.hidden=false}}).catch(function(){})})()</script>
+<script>(function(){var t=new URLSearchParams(location.search).get('register')||'';if(!/^[0-9a-f]{80}$/.test(t))return;var b=document.getElementById('go');b.href='https://api.stk-evidence.com/v1/keys?register='+t;b.hidden=false})()</script>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/cancel">Cancel</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
