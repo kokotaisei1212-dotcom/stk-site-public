@@ -43,11 +43,11 @@
 <ul>
 <li><code>stmt</code>: a statement, from <a href="/docs#statement"><code>GET /v1/statement</code></a>.</li>
 <li><code>account</code>: the account, as on its receipts.</li>
-<li><code>period</code>: the quarter, <code>YYYYQn</code>, of days in UTC.</li>
+<li><code>period</code>: the month, <code>YYYY-MM</code>, or the quarter, <code>YYYYQn</code>, of days in UTC.</li>
 <li><code>count</code>: the STK actions the account counted in it, free or billed.</li>
 <li><code>kid</code> and <code>sig</code>: as in a receipt.</li>
 </ul>
-<p>A quarter&rsquo;s line, once given, is the same every time.</p>
+<p>A month&rsquo;s or a quarter&rsquo;s line, once given, is the same every time.</p>
 <h2 id="roots">Day&rsquo;s root</h2>
 <pre class="code">stk1.root.&lt;day&gt;.&lt;root&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <ul>
