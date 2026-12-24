@@ -107,7 +107,7 @@ X-STK-Key: &lt;key&gt;
 <tbody>
 <tr><th>Number</th><th>Call</th><th>When</th></tr>
 <tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped (a key replaced by another). The message gives the way to a key.</td></tr>
-<tr><td>403</td><td><code>GET /v1/statement</code></td><td>No card or US bank account is registered for the key yet, or its account stopped paying (<a href="/terms#pay">Terms, section 6</a>): statements come while it pays. The message: <code>Statements come once a card or a US bank account is registered for this key. Statement: &lt;link&gt;</code></td></tr>
+<tr><td>403</td><td><code>GET /v1/statement</code></td><td>No card or US bank account is registered for the key yet, or its account stopped paying (<a href="/terms#pay">Terms, section 6</a>): statements come while it pays. The message: <code>Statements come once a card is registered for this key. Statement: &lt;link&gt;</code></td></tr>
 <tr><td>409</td><td><code>GET /v1/keys</code></td><td>That page is not done, or was used already, or its email address has an account with another card or bank account; or a card check is not due (one a day), or its amount is wrong.</td></tr>
 <tr><td>413</td><td>all</td><td>A body over 16,384 bytes.</td></tr>
 <tr><td>422</td><td>all</td><td>A field the call does not take, a seal not of its form, a body to <code>POST /v1/keys</code> other than <code>{}</code>, or a period not of the form <code>YYYY-MM</code> (2026-12 or later) or <code>YYYYQn</code> (2026Q4 or later), or of one not ended (the message gives the time to ask again).</td></tr>
