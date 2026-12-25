@@ -34,6 +34,7 @@
   <tbody>
     <tr><td>Render</td><td>Answers your calls to the API, and holds on its disk all STK keeps: the fingerprint of each seal counted, each account's id, the hashes of its keys, its count of each day and its statements, the days' roots, and STK's signing keys, their private halves encrypted; no email address; serves this website (from 2026-11-22), and receives the IP address of each visit to it</td><td>Virginia, United States (Singapore until 2026-11-26)</td></tr>
     <tr><td>GitHub</td><td>This website's public repository, from which Render serves the site</td><td>Per GitHub's terms</td></tr><tr><td>Vercel</td><td>The domain's registration and DNS; nothing of a company's</td><td>Per Vercel's terms</td></tr>
+    <tr><td>Stripe</td><td>Payment only, outside the API. An account registered for paying, through a link STK gives, gives on Stripe's page its email address, a name and a billing address, a card or a US bank account, and the authorization to charge or debit it; Stripe keeps them, and the invoices and their charges and debits. The API does not use Stripe: no count, receipt or statement passes through it. Also, from before 2026-12-25: STK's public keys and the private halves of STK's signing keys (encrypted by STK before they were written); nothing about your customers</td><td>Per Stripe's terms</td></tr>
     <tr><td>Cloudflare</td><td>Render serves the API and this website through Cloudflare: each call to the API and each visit to this website passes through it, with its IP address and headers (your key among them)</td><td>Per Render's and Cloudflare's terms</td></tr>
     <tr><td>Zoho</td><td>Receives and keeps email sent to an address at stk-evidence.com, and the reports mail providers send about the domain's mail</td><td>Zoho's Japan service (zoho.jp)</td></tr>
   </tbody>
@@ -41,7 +42,7 @@
 <p>2026-11-26: Render's server for the API moved from Singapore to Virginia, United States. No sub-processor is added or replaced. The domain stays with Vercel: its transfer to Name.com is cancelled, and Name.com is taken off this list; it never held anything of a company's.</p>
 <p>2026-11-26: Resend used for one more email, starting no earlier than 2026-12-11 12:00 UTC: the month's one email to each account billed. 2026-11-30: that email taken off before it started; Resend holds no account's address.</p>
 <p>2026-12-24: Resend no longer used: the API sends no email.</p>
-<p>2026-12-25: Stripe no longer used: STK bills nothing through it and writes nothing more to it. What it holds from before (the email addresses, cards and bank accounts of the accounts registered for paying, their invoices, STK's public keys and the private halves of STK's signing keys, encrypted by STK) stays with Stripe.</p>
+<p>2026-12-25: Stripe taken out of the API: no count, receipt or statement passes through it, and the API writes nothing to it. Stripe stays for payment only (above). What it holds from before (the email addresses, cards and bank accounts of the accounts registered for paying, their invoices, STK's public keys and the private halves of STK's signing keys, encrypted by STK) stays with Stripe.</p>
 <p>A new or replaced subprocessor is listed here at least 14 days before it starts.</p>
 </div>
 </main>

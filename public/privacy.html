@@ -36,7 +36,8 @@
 For legal notices only. Not for support.</p>
 
 <h2>2. Your account</h2>
-<p>When a key is made, STK keeps on its disk, for good, a keyed hash of it (HMAC-SHA256) and the id of its account, made with it, and then the account's total of counted STK actions. The key itself is not kept: only a keyed hash of it. STK asks for no email address, no name, and no card or bank account.</p>
+<p>When a key is made, STK keeps on its disk, for good, a keyed hash of it (HMAC-SHA256) and the id of its account, made with it, and then the account's total of counted STK actions. The key itself is not kept: only a keyed hash of it. The API asks for no email address, no name, and no card or bank account.</p>
+<p>To pay, an account can be registered on Stripe's page, through a link STK gives. That page asks for an email address, a name and a billing address, and a card or a US bank account (you sign in to your bank through Stripe), and the authorization to charge or debit it; Stripe keeps them. Of a card, STK sees its brand, its last 4 digits and its expiry month only; of a bank account, the bank's name and its last 4 digits only.</p>
 <p>With each call, STK receives the IP address of the connection. STK does not keep it.</p>
 
 
@@ -51,10 +52,10 @@ For legal notices only. Not for support.</p>
 
 <h2>6. How long</h2>
 <p>STK receives and keeps no row. STK keeps, on its disk at Render, for good: a fingerprint of each seal counted (the first 128 bits of SHA-256 of your account and the seal, 80 bits for a seal counted from 2026-12-22 11:03 UTC to 2026-12-25 04:42:40 UTC; the seal cannot be read back from it), with its first receipt's time and key and your account's number, to count each seal once and give your account's total (a seal counted before 2026-12-22 11:03 UTC: its first 128 bits); from when a key is made, a keyed hash of it, its account's id and the account's total; and your account's counted STK actions of each day, and each month's and quarter's statement as first given. Nothing of it is deleted with time.</p>
-<p>Before 2026-12-25, an account registered for paying had its email address, its card or bank account and its invoices at Stripe. They stay with Stripe as payment records; STK writes nothing more there (<a href="/subprocessors">Subprocessors</a>).</p>
+<p>An account registered for paying has its email address, its card or bank account and its invoices at Stripe, kept by Stripe as payment records; the API writes nothing there (<a href="/subprocessors">Subprocessors</a>).</p>
 
 <h2>7. Your rights</h2>
-<p>What STK keeps about your account is on its disk (section 6): the keys' hashes, the account's id and its counts; no email address. STK holds no row and nothing of your customers, so it has none of that to give, correct or delete.</p>
+<p>What STK keeps about your account is on its disk (section 6): the keys' hashes, the account's id and its counts; no email address. STK holds no row and nothing of your customers, so it has none of that to give, correct or delete. For an account registered for paying, your rights reach what Stripe holds for it too (section 6): its email address, name, billing address and card or bank account, which STK can have Stripe give, correct or delete, except what Stripe must keep as payment records.</p>
 
 <h2>8. Changes</h2>
 <p>STK posts changes on this page with a new date.</p>
