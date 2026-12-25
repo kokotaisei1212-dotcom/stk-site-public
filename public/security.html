@@ -31,17 +31,14 @@
 <ul>
 <li>A count&rsquo;s seal: its fingerprint (the first 128 bits of SHA-256 of your account and the seal, 80 bits for a seal counted from 2026-12-22 11:03 UTC to 2026-12-25 04:42:40 UTC; the seal cannot be read back from it), with its first receipt&rsquo;s time and key and your account&rsquo;s number, on STK&rsquo;s disk at Render, for good (a seal counted before 2026-12-22 11:03 UTC: its first 128 bits, with its receipt&rsquo;s time, key and signature).</li>
 <li>Your account&rsquo;s total of counted STK actions: on STK&rsquo;s disk at Render, for good.</li>
-<li>Each day&rsquo;s count of your account&rsquo;s counted STK actions, written with each seal: on STK&rsquo;s disk at Render, for 3 days, to bill the day; and, with those billed among them, for good, with each month&rsquo;s and quarter&rsquo;s statement as first given.</li>
-<li>Each day&rsquo;s count, signed by STK: in Stripe, as an invoice item, kept as a payment record.</li>
-<li>A copy, on STK&rsquo;s disk at Render, so that STK starts without Stripe: your key&rsquo;s keyed hash, whether a card or a bank account is registered, your unpaid invoices, and STK&rsquo;s signing keys, their private halves encrypted. No email address.</li>
-<li>Your key: only its keyed hash (HMAC-SHA256): on STK&rsquo;s disk from when it is made, with its account&rsquo;s id, for good; in Stripe and in that copy once a card or a bank account is registered for it, until a new key replaces it.</li>
-<li>Your email address: in Stripe, until the account is deleted, 7 years after its last day with a counted STK action (30 days if none).</li>
-<li>Your bank account and the authorization to debit it: in Stripe only, until then; STK sees the bank&rsquo;s name and the last 4 digits.</li>
-<li>Your card and the authorization to charge it: in Stripe only, until then; STK sees the card&rsquo;s brand, its last 4 digits and its expiry month.</li>
+<li>Each day&rsquo;s count of your account&rsquo;s counted STK actions, written with each seal: on STK&rsquo;s disk at Render, for good, with each month&rsquo;s and quarter&rsquo;s statement as first given.</li>
+<li>Your key: only its keyed hash (HMAC-SHA256): on STK&rsquo;s disk from when it is made, with its account&rsquo;s id, for good.</li>
+<li>STK&rsquo;s signing keys: on STK&rsquo;s disk at Render, their private halves encrypted.</li>
+<li>No email address, no name, no card or bank account.</li>
 </ul>
 <p>STK never writes to your systems, and never connects to them.</p>
 <p>Nothing needs to be installed: STK is an HTTPS call.</p>
-<p>The private halves of STK&rsquo;s signing keys are encrypted by STK before they are written to its disk and to Stripe.</p>
+<p>The private halves of STK&rsquo;s signing keys are encrypted by STK before they are written to its disk.</p>
 <p>All calls are over TLS.</p>
 <p>Who else holds it: <a href="/subprocessors">Subprocessors</a>.</p>
 <p>STK never receives the conversation, your customer, or the id of an STK action: only the seal.</p>

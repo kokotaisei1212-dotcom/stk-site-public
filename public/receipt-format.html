@@ -33,7 +33,7 @@
 <li><code>stk1</code>: the form of the line.</li>
 <li><code>seal</code>: the 64 hex sent with the count.</li>
 <li><code>time_ms</code>: when STK signed, in milliseconds since 1970 (UTC).</li>
-<li><code>account</code>: the account at STK of the key that counted it, made with the key: the same from the first receipt, before and after a card or a bank account is registered.</li>
+<li><code>account</code>: the account at STK of the key that counted it, made with the key: the same on every receipt of the key.</li>
 <li><code>kid</code>: the key that signed; its file is <code>/keys/&lt;kid&gt;.json</code>.</li>
 <li><code>sig</code>: Ed25519, base64, over everything before the last dot, as it is.</li>
 </ul>
@@ -44,7 +44,7 @@
 <li><code>stmt</code>: a statement, from <a href="/docs#statement"><code>GET /v1/statement</code></a>.</li>
 <li><code>account</code>: the account, as on its receipts.</li>
 <li><code>period</code>: the month, <code>YYYY-MM</code>, or the quarter, <code>YYYYQn</code>, of days in UTC.</li>
-<li><code>count</code>: the STK actions the account counted in it, free or billed.</li>
+<li><code>count</code>: the STK actions the account counted in it.</li>
 <li><code>kid</code> and <code>sig</code>: as in a receipt.</li>
 </ul>
 <p>A month&rsquo;s or a quarter&rsquo;s line, once given, is the same every time.</p>

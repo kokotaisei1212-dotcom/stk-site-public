@@ -49,13 +49,12 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 </ol>
 
 <h2 id="calls">1. The calls</h2>
-<p>Base: <code>https://api.stk-evidence.com</code>. Every answer has <code>Cache-Control: no-store</code>. Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else; its message is the next thing to do. Nothing in an error is counted or billed.</p>
-<h3 id="reference">All of STK&rsquo;s API</h3>
+<p>Base: <code>https://api.stk-evidence.com</code>. Every answer has <code>Cache-Control: no-store</code>. Every error is <code>{"error": &lt;its number&gt;, "message": "&lt;one sentence&gt;"}</code> and nothing else; its message is the next thing to do. Nothing in an error is counted.</p>
+<h3 id="reference">All of STK&rsquo;s API: three calls</h3>
 <div class="table"><table>
 <tbody>
-<tr><td><a href="#count"><code>POST /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back.</td></tr>
-<tr><td><a href="#count-url"><code>GET /v1/count</code></a></td><td>The same count, its key in the URL.</td></tr>
 <tr><td><a href="#keys"><code>POST /v1/keys</code></a></td><td>A key, shown once.</td></tr>
+<tr><td><a href="#count"><code>POST /v1/count</code></a>, <a href="#count-url"><code>GET /v1/count</code></a></td><td>An STK action your AI finished: counted, and a signed line back. <code>GET</code>: the same count, its key in the URL.</td></tr>
 <tr><td><a href="#statement"><code>GET /v1/statement</code></a></td><td>Your account&rsquo;s counted STK actions in a month or a quarter that has ended, one signed line.</td></tr>
 </tbody>
 </table></div>
@@ -76,7 +75,7 @@ table{display:block;max-width:100%;overflow-x:auto} li code,td code{overflow-wra
 <pre class="code" id="statement-example">curl -H "X-STK-Key: $STK_KEY" 'https://api.stk-evidence.com/v1/statement?period=2026Q4'
 →  stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <p>Your key in <code>X-STK-Key</code>, never in the URL: the line is pasted into reports and mail, and the request with it. <code>?period=YYYY-MM</code>: a month that has ended, 2026-12 or later; or <code>?period=YYYYQn</code>: a quarter that has ended, 2026Q4 or later; nothing else. For every key, at any time. One line back, <code>text/plain</code>: every STK action your account counted in that period; each receipt is in its period&rsquo;s statement.</p>
-<p>Months and quarters are of days in UTC: Q1 January to March, Q2 April to June, Q3 July to September, Q4 October to December. A count is in the month and the quarter of its receipt&rsquo;s <code>time_ms</code>. A month or a quarter ends 10 minutes after its last day: at 00:10 UTC on the first day of the next, as billing closes a month. Asked before: 422, with the time to ask again. Asked after: one line, signed with the key of the day it is first asked; asked again, the same line, every time. A month or a quarter that has ended does not change. The line is checked as a receipt (section 4); its form: <a href="/receipt-format">Receipt format</a>.</p>
+<p>Months and quarters are of days in UTC: Q1 January to March, Q2 April to June, Q3 July to September, Q4 October to December. A count is in the month and the quarter of its receipt&rsquo;s <code>time_ms</code>. A month or a quarter ends 10 minutes after its last day: at 00:10 UTC on the first day of the next. Asked before: 422, with the time to ask again. Asked after: one line, signed with the key of the day it is first asked; asked again, the same line, every time. A month or a quarter that has ended does not change. The line is checked as a receipt (section 4); its form: <a href="/receipt-format">Receipt format</a>.</p>
 <h3 id="count"><code>POST /v1/count</code></h3>
 <pre class="code">POST https://api.stk-evidence.com/v1/count
 X-STK-Key: &lt;key&gt;
@@ -87,13 +86,13 @@ X-STK-Key: &lt;key&gt;
 <h4 id="returns">What STK returns</h4>
 <p>200, two lines, <code>text/plain</code>: the receipt, then the account&rsquo;s total, never reset, and the day (UTC) of its first count: <code>&lt;total&gt; counted since &lt;day&gt;.</code> The receipt: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again, at any time, gets the same receipt back and is not counted again: the total stays.</p>
 <p>Save each line that comes back. Your count is the number of different lines.</p>
-<p>Price: 10,000,000 counted STK actions for $1. Billed from the moment your account is registered for paying (<a href="/terms#register">Terms, section 4</a>); none before. The price itself: <a href="/terms#fees">Terms, section 6</a>. An invoice&rsquo;s total is rounded down to the cent once; a month carried to the next invoice carries its fraction of a cent with it. A call with no key or a wrong key gets 401 and is not billed.</p>
+<p>Price: 10,000,000 counted STK actions for $1. The price itself: <a href="/terms#fees">Terms, section 6</a>. A call with no key or a wrong key gets 401 and is not counted.</p>
 <p>The same for everyone. No minimum, no term, no discount. United States.</p>
 <h4 id="receive">What STK receives</h4>
 <p>Your key, and your seal. Nothing of the conversation, the customer or your records. The same seal is never counted again.</p>
 <h4 id="not-done">What STK does not do</h4>
 <p>STK does not watch your AI. It counts what you send, when you send it, and signs it.</p>
-<p>It cannot know about STK actions you do not send. A count you never make does not exist, and it will not show up on your bill.</p>
+<p>It cannot know about STK actions you do not send. A count you never make does not exist, and it will not show up in your statement.</p>
 <p>Inside a vendor's product, what is counted is what the vendor reported.</p>
 
 <h3 id="errors">Errors</h3>
@@ -101,13 +100,12 @@ X-STK-Key: &lt;key&gt;
 <tbody>
 <tr><th>Number</th><th>Call</th><th>When</th></tr>
 <tr><td>400</td><td><code>/v1/count</code></td><td>No seal, or a seal that is not 64 lowercase hex (empty, spaces, capitals, a line break, too long or too short). Nothing is counted.</td></tr>
-<tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key, or a key stopped (a key replaced by another). The message gives the way to a key.</td></tr>
+<tr><td>401</td><td>all</td><td>No <code>X-STK-Key</code>, or not a key. The message gives the way to a key.</td></tr>
 <tr><td>413</td><td>all</td><td>A body over 16,384 bytes.</td></tr>
 <tr><td>422</td><td>all</td><td>A field the call does not take, a body to <code>POST /v1/keys</code> other than <code>{}</code> or a key in its <code>X-STK-Key</code>, or a period not of the form <code>YYYY-MM</code> (2026-12 or later) or <code>YYYYQn</code> (2026Q4 or later), or of one not ended (the message gives the time to ask again).</td></tr>
-<tr><td>429</td><td><code>GET /v1/keys</code></td><td>Never for a count: a count with a key of STK&rsquo;s has no rate limit, and a key that is not one of STK&rsquo;s gets 401, however many. More than 120 returns a minute from one address of Stripe&rsquo;s page that are not STK&rsquo;s. With <code>Retry-After</code>.</td></tr>
-<tr><td>502</td><td>all</td><td>STK is being deployed: Render answers, not STK, for 40 seconds to 2 minutes (measured 2026-12-22 and 2026-12-23: every call in them; Render moves STK&rsquo;s disk to the new server, about 3 of them are STK starting). The seal may have been counted just before STK stopped, or not. Either way, send the same seal again until STK answers: it gets its receipt, counted and billed once.</td></tr>
+<tr><td>502</td><td>all</td><td>STK is being deployed: Render answers, not STK, for 40 seconds to 2 minutes (measured 2026-12-22 and 2026-12-23: every call in them; Render moves STK&rsquo;s disk to the new server, about 3 of them are STK starting). The seal may have been counted just before STK stopped, or not. Either way, send the same seal again until STK answers: it gets its receipt, counted once.</td></tr>
 <tr><td>503</td><td>all</td><td>STK cannot sign or read its records just now, with <code>Retry-After: 60</code>: no published signing key for today, a server starting, or STK&rsquo;s disk full. Nothing is counted. Send the same seal again later.</td></tr>
-<tr><td>500</td><td><code>/v1/count</code></td><td>Rare. STK already has this seal on its disk but cannot give its first receipt again exactly as it was: a seal first counted before 2026-12-22 11:03 UTC whose kept signature no longer checks, or a later seal whose signing key STK no longer holds. The message: &ldquo;This seal was counted before; its first receipt cannot be given again. Use the receipt you were given.&rdquo; This call counts and bills nothing, and STK gives no other line for that seal: keep the receipt you got the first time.</td></tr>
+<tr><td>500</td><td><code>/v1/count</code></td><td>Rare. STK already has this seal on its disk but cannot give its first receipt again exactly as it was: a seal first counted before 2026-12-22 11:03 UTC whose kept signature no longer checks, or a later seal whose signing key STK no longer holds. The message: &ldquo;This seal was counted before; its first receipt cannot be given again. Use the receipt you were given.&rdquo; This call counts nothing, and STK gives no other line for that seal: keep the receipt you got the first time.</td></tr>
 <tr><td>500</td><td>all</td><td>A fault in STK. Send the same request again later.</td></tr>
 </tbody>
 </table></div>
@@ -165,27 +163,22 @@ openssl pkeyutl -verify -pubin -inkey key.pem -rawin -in body.txt -sigfile sig.b
 <p id="roots-what">The day&rsquo;s root (<a href="/receipt-format#roots">Receipt format</a>) is not a way to check a receipt. No call gives the path from a receipt to its day&rsquo;s root, and a root is made from every account&rsquo;s seals, so it cannot be rebuilt from your receipts alone. What it does: once in <code>roots.json</code>, a day&rsquo;s root does not change, so the set of seals STK counted that day is fixed the day after, under a published key. Your evidence is your receipts, each checked as above.</p>
 
 <h2 id="paying">5. Paying</h2>
-<p id="gate"><span id="pay"></span><span id="only-ach"></span><span id="debit-refused"></span><span id="payment-max"></span><span id="bank-day-limit"></span><span id="card-refused"></span>Counting, signing, the receipts and the statements: for every key, at any time, at no charge, paid or not. Billing starts at the moment your account is registered for paying, through a link STK gives you (<a href="/terms#register">Terms, section 4</a>); nothing counted before it is billed. Nothing you owe, or do not pay, stops a count, a receipt or a statement. How a month is charged or debited: <a href="/terms#pay">Terms, section 6</a>.</p>
+<p id="gate"><span id="pay"></span><span id="only-ach"></span><span id="debit-refused"></span><span id="payment-max"></span><span id="bank-day-limit"></span><span id="card-refused"></span>Counting, signing, the receipts and the statements: for every key, at any time, the same whether or not anything is paid. Payment is made directly with STK; it is not part of the API (<a href="/terms#fees">Terms, section 6</a>).</p>
 <p id="evidence">Your evidence is the lines you saved. Count them.</p>
-<p id="fewer">The count on the invoice is the STK actions counted that day, as STK&rsquo;s disk holds them, whichever STK server counted them. It can be lower, never higher: a day STK could not write to Stripe by the end of the next day, or counted on a disk STK lost, is not billed.</p>
-<h3 id="limits">Known limits</h3>
-<p>What STK cannot do today, or can get wrong, at Stripe and with one server.</p>
-<h4 id="stripe-limit">STK's own limit at Stripe</h4>
-<p><strong>What happens.</strong> Stripe limits what STK may debit by bank account over a rolling week, and does not publish the amount. A debit above it is not sent to your bank: STK begins it again the next day, every day until Stripe takes it. It is not one of the 3 tries, and STK signs for your account throughout.</p>
+<h3 id="limits"><span id="fewer"></span><span id="stripe-limit"></span>Known limits</h3>
+<p>What STK cannot do today, or can get wrong, with one server and one disk.</p>
 
-<h4 id="no-records">STK that cannot reach Stripe</h4>
-<p><strong>What happens.</strong> STK signs only with keys whose public keys it has already published in <a href="/keys.json">keys.json</a>, which STK serves from its disk; each day's keys are made 200 days ahead. With no published key for the day it signs nothing: every count with a key is answered 503, and nothing is billed. When it can publish a key again, the next count is signed. A server that is starting and cannot read its records in Stripe answers 503 if it has no copy of them on its disk: send the same seal again when STK answers. When STK is deployed, it gives no answer for 40 seconds to 2 minutes (measured 2026-12-23; Render answers 502), until the new process has started: send the same seal again when STK answers. Your code decides what your AI does whatever STK answers. Nobody has to do anything.</p>
+<h4 id="no-records">No signing key</h4>
+<p><strong>What happens.</strong> STK signs only with keys whose public keys it has already published in <a href="/keys.json">keys.json</a>, which STK serves from its disk; each day's keys are made 200 days ahead. With no published key for the day it signs nothing: every count with a key is answered 503. When it can publish a key again, the next count is signed. When STK is deployed, it gives no answer for 40 seconds to 2 minutes (measured 2026-12-23; Render answers 502), until the new process has started: send the same seal again when STK answers. Your code decides what your AI does whatever STK answers. Nobody has to do anything.</p>
 
 <h4 id="start-day">A day STK started again on</h4>
-<p><strong>What happens.</strong> STK writes each seal it counts to its disk with that day&rsquo;s count, in one write, before it gives the receipt, and writes each company&rsquo;s count of the day to Stripe every 2 minutes. When its server starts again in a day (a deploy, or after it stopped), the day is billed the count on the disk: nothing counted before the start is lost, and nothing is counted twice. A seal written to the disk whose receipt never left (the server stopped first) is counted and billed; sent again, it gets that first receipt. STK does not deploy in the hour before or after 00:00 UTC; each deploy is in the <a href="/changelog">Changelog</a>.</p>
-<p><strong>Who pays.</strong> Nobody: each seal counted is billed once.</p>
+<p><strong>What happens.</strong> STK writes each seal it counts to its disk with that day&rsquo;s count, in one write, before it gives the receipt. When its server starts again in a day (a deploy, or after it stopped), nothing counted before the start is lost, and nothing is counted twice. A seal written to the disk whose receipt never left (the server stopped first) is counted; sent again, it gets that first receipt. STK does not deploy in the hour before or after 00:00 UTC; each deploy is in the <a href="/changelog">Changelog</a>.</p>
 
 <h4 id="how-much">How much STK signs</h4>
 <p><strong>What happens.</strong> A key has no day limit, and a day has none. Every seal counted stays on STK&rsquo;s disk for good: when the disk is full, every count with a key is answered 503 until STK has more disk.</p>
-<p><strong>Who pays.</strong> Nobody: what is not signed is not billed.</p>
 
 <h2 id="stop">6. Stopping</h2>
-<p>Take the key out of your systems and stop calling. No message is needed. The last invoice bills what was counted and not yet billed. Your account is deleted 7 years after its last day (UTC) with a counted STK action.</p>
+<p>Take the key out of your systems and stop calling. No message is needed.</p>
 </div>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
