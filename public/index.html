@@ -23,50 +23,25 @@
 <header class="bar" id="bar"><div class="wrap"></div></header>
 <main class="wrap">
 <style>
-/* the first page (CEO 2026-12-19, three things from 2026-12-20), no explanation: the name, the definition, the call (CEO 2026-12-22: the URL alone and Copy; its key taken from the API by the page's one call, kept nowhere in the browser: the URL copied is the account's, the same each time it is pasted; pasted anywhere a URL is called, it counts: a receipt, the total and the link). Each command run against the API before it was written here; no form: the sheet takes its own key (CEO 2026-12-19).
-   Made to stay as it is for fifty years: no font file, no image; the copy button, and the one call that takes the URL's key (CEO 2026-12-22) */
+/* the first page (CEO 2026-12-26: a page to read, what STK is, for anyone; no key made here, no call to the API, nothing
+   to copy): the name, the definition, the one line. Made to stay as it is for fifty years: no font file, no image, no script */
 .home .bar{border-bottom:0}
 .home .bar .wrap{height:0}
-body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}   /* the line for a key the one thing to see, in the middle of the screen; the line under it, then the footer (CEO 2026-12-19) */
+body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}   /* in the middle of the screen, then the footer (CEO 2026-12-19) */
 .home main.wrap{padding-top:4px;width:100%;box-sizing:border-box}
 .home footer{padding-top:28px}
 .tool{padding-block:32px 28px}
 .tool h1{margin:0;font-family:var(--serif);font-size:clamp(30px,3.2vw,42px);font-weight:400;line-height:1.1;letter-spacing:-.01em}
 .tool .def p{margin:10px 0 0;max-width:40em;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:var(--muted)}
 .tool .def a{color:var(--muted)}
-.tool .def + .key{margin-top:28px}   /* the name and the definition back over the URL (CEO 2026-12-22: A) */
-.tool .key{display:flex;align-items:center;gap:8px;margin:0;min-height:clamp(68px,7vw,92px);border:2px solid var(--rule);border-radius:16px;padding:8px 8px 8px 20px;box-sizing:border-box;background:var(--bg)}
-.tool pre{margin:0;flex:1;min-width:0;overflow-x:auto;font-family:var(--mono);font-size:clamp(15px,1.45vw,19px);line-height:1.5;white-space:pre;padding-block:6px}
-.tool .copy{flex:none;align-self:stretch;font:inherit;font-size:clamp(15px,1.3vw,17px);font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:10px;padding:0 clamp(16px,1.8vw,24px);cursor:pointer}
-.tool .copy:hover{background:#1F1F22}
-.tool .copy:disabled{opacity:.4;cursor:default}
-.tool .where{margin:12px 0 0;max-width:40em;font-size:clamp(15px,1.25vw,17px);line-height:1.55}   /* where the URL is called (CEO 2026-12-23): one sentence, as written */
-.tool .nokey{margin:12px 0 0;max-width:46em;font-size:15px;line-height:1.55;color:var(--muted);visibility:hidden;animation:nokey 0s 8s forwards}   /* the key not taken (CEO 2026-12-23): what failed and the call by hand; shown by the script at once, or by this alone after 8 s (scripts off or refused) */
-@keyframes nokey{to{visibility:visible}}
-/* CEO 2026-12-24: never a moment with nothing to copy: the box holds the key's curl line from the start, and the count's
-   curl line replaces it once the key comes, with a seal the browser made when the page loaded (CEO 2026-12-25: STK makes
-   no seal; run again, the same receipt and the same count); nothing hides the box, no timer can empty it. The key's call
-   is a plain text POST, which a browser sends without an OPTIONS first, tried 3 times on no answer (CEO 2026-12-25) */
-.tool .nokey.now{animation:none;visibility:visible}
-.tool .nokey.got{display:none}
-.tool .nokey code{font-family:var(--mono);font-size:14px;word-break:break-all}
+.tool .where{margin:28px 0 0;max-width:40em;font-size:clamp(15px,1.25vw,17px);line-height:1.55}   /* what STK does, one sentence, as written (CEO 2026-12-26) */
 </style>
 <section class="tool" aria-labelledby="meter">
 <h1 id="meter">STK</h1>
 <div class="def">
 <p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
 </div>
-<div class="key" translate="no"><pre id="key-line"></pre><button type="button" class="copy" disabled onclick="navigator.clipboard.writeText(document.getElementById('key-line').textContent);this.textContent='Copied'">Copy</button></div>
-<p class="where">Call it where a number you publish goes up by one.</p>
-<p class="nokey" id="no-key">No key reached this page<span></span>. In a terminal, <code>curl -X POST https://api.stk-evidence.com/v1/keys -H 'Content-Type: application/json' -d '{}'</code> gets one; the URL is https://api.stk-evidence.com/v1/count?key= followed by it, then &amp;seal= and 64 lowercase hex of your own.</p>
-<script>(function(){var l=document.getElementById('key-line'),b=l.nextElementSibling,n=document.getElementById('no-key'),got=false,r8=new Uint8Array(32);
-crypto.getRandomValues(r8);var s=Array.prototype.map.call(r8,function(x){return('0'+x.toString(16)).slice(-2)}).join('');
-function fail(why){if(got)return;n.firstElementChild.textContent=': '+why;n.className='nokey now'}
-var w=setTimeout(function(){fail('no answer from STK in 8 seconds')},8000),t=0;
-var m=/^\/c\/([a-z0-9]{1,16})$/.exec(location.pathname),bd=m?JSON.stringify({code:m[1]}):'{}';
-function ask(){fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',body:bd}).then(function(r){return r.text().then(function(x){var j={};try{j=JSON.parse(x)}catch(e){}
-if(r.ok&&/^stk_live_[A-Za-z0-9_-]{32}$/.test(j.key||'')){got=true;clearTimeout(w);l.textContent='curl "https://api.stk-evidence.com/v1/count?key='+j.key+'&seal='+s+'"';b.textContent='Copy';b.disabled=false;n.className='nokey got';return}
-clearTimeout(w);fail(r.ok?'STK answered without a key':'STK answered '+r.status+(typeof j.message=='string'?': '+j.message.replace(/\.$/,''):''))})},function(e){if(++t<3)return setTimeout(ask,1000*t);clearTimeout(w);fail('the browser did not get an answer from STK ('+(e&&e.message||e)+')')})}ask()})()</script>
+<p class="where">STK counts each one from outside your company, and signs it.</p>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "documentation": "https://stk-evidence.com/docs", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
 </main>
