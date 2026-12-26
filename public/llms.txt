@@ -1,9 +1,9 @@
 STK counts one finished AI STK action and signs it.
 
-  GET https://api.stk-evidence.com/v1/count?key=<key>&seal=<64 hex>   one URL, nothing else needed, to try STK (the one STK gives with your key carries a seal made with it)
+  GET https://api.stk-evidence.com/v1/count?key=<key>&seal=<64 hex>   one URL, nothing else needed, to try STK (STK gives your key with the POST below, a seal made with it)
   Call it where a number you publish goes up by one.
   Or: POST https://api.stk-evidence.com/v1/count, X-STK-Key: <key>, {"seal":"<64 hex>"}   →   stk1.<seal>.<time_ms>.<account>.<kid>.<sig>
-  The same seal is counted once. Sending it again returns the first receipt and is not counted again. No seal: 400; STK never makes one. An error from STK: not counted. A 502 or no answer: counted or not; either way the same seal sent again gets its receipt, counted once. Send the same seal again until it has its receipt.
+  The same seal is counted once in its UTC month. Sending it again in that month returns the first receipt and is not counted again; after the month has closed (00:10 UTC on the first day of the next month), it is counted again, as a new seal. No seal: 400; STK never makes one. An error from STK: not counted. A 502 or no answer: counted or not; either way the same seal sent again gets its receipt, counted once. Send the same seal again until it has its receipt.
 
   Seal: sha256(<a string only the two sides know> + <the id of that one STK action>), 64 hex, the string in STK_SALT.
         The two as UTF-8 text, nothing between them: printf %s "$STK_SALT$ID" | openssl dgst -sha256 -r | cut -d' ' -f1
