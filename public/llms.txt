@@ -18,7 +18,7 @@ STK counts one finished AI STK action and signs it.
   Statement: GET /v1/statement?period=YYYY-MM or YYYYQn, the key in X-STK-Key, never in the URL → stk1.stmt.<account>.<period>.<count>.<kid>.<sig>, every STK action the account counted in a closed month or quarter, the same every time.
   Each UTC day's Merkle root of the seals counted, from 2026-12-26: https://api.stk-evidence.com/roots.json
 
-  Price: 10,000,000 counted STK actions for $1. Payment is made directly with STK; it is not part of the API.
+  Price: 10,000,000 counted STK actions for $1. From 2027-02 (UTC months): 10,000 counted STK actions for $1. Payment is made directly with STK; it is not part of the API.
   Check: cut at the last dot; Ed25519 over the left part; sig is base64; time_ms on the day (UTC) its kid begins with.
          Key: https://stk-evidence.com/keys/<kid>.json
   Terms: https://stk-evidence.com/terms
