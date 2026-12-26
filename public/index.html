@@ -63,7 +63,8 @@ body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
 crypto.getRandomValues(r8);var s=Array.prototype.map.call(r8,function(x){return('0'+x.toString(16)).slice(-2)}).join('');
 function fail(why){if(got)return;n.firstElementChild.textContent=': '+why;n.className='nokey now'}
 var w=setTimeout(function(){fail('no answer from STK in 8 seconds')},8000),t=0;
-function ask(){fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',body:'{}'}).then(function(r){return r.text().then(function(x){var j={};try{j=JSON.parse(x)}catch(e){}
+var m=/^\/c\/([a-z0-9]{1,16})$/.exec(location.pathname),bd=m?JSON.stringify({code:m[1]}):'{}';
+function ask(){fetch('https://api.stk-evidence.com/v1/keys',{method:'POST',body:bd}).then(function(r){return r.text().then(function(x){var j={};try{j=JSON.parse(x)}catch(e){}
 if(r.ok&&/^stk_live_[A-Za-z0-9_-]{32}$/.test(j.key||'')){got=true;clearTimeout(w);l.textContent='curl "https://api.stk-evidence.com/v1/count?key='+j.key+'&seal='+s+'"';b.textContent='Copy';n.className='nokey got';return}
 clearTimeout(w);fail(r.ok?'STK answered without a key':'STK answered '+r.status+(typeof j.message=='string'?': '+j.message.replace(/\.$/,''):''))})},function(e){if(++t<3)return setTimeout(ask,1000*t);clearTimeout(w);fail('the browser did not get an answer from STK ('+(e&&e.message||e)+')')})}ask()})()</script>
 </section>
