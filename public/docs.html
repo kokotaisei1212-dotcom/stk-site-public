@@ -83,6 +83,7 @@ X-STK-Key: &lt;key&gt;
 →  stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <p>The body is <code>{"seal": "&lt;64 hex&gt;"}</code> (section 2). No seal, or a seal not of its form: 400. Any other field: 422. STK never makes a seal.</p>
 <p id="own-seal">The seal is the hash of the identifier. The same seal returns the same line, the same bytes, and is counted once in its UTC month. If the answer never arrived, send the same seal again.</p>
+<p id="not-in-path">STK is not in your path. Call it in the background; a failed call can be ignored, and if STK is down, nothing of yours stops. A seal not answered with 200 may not be counted: send the same seal again later, and it is counted once.</p>
 <h4 id="returns">What STK returns</h4>
 <p>200, two lines, <code>text/plain</code>: the receipt, then the account&rsquo;s total, never reset, and the day (UTC) of its first count: <code>&lt;total&gt; counted since &lt;day&gt;.</code> The receipt: <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>. <code>time_ms</code>: when STK signed, ms since 1970 (UTC). <code>account</code>: your account at STK. <code>kid</code>: the key that signed, in <a href="/keys.json">keys.json</a>. <code>sig</code>: Ed25519, base64, over the line before its last dot, as it is. No value holds a dot. The same seal again, at any time, gets the same receipt back and is not counted again: the total stays.</p>
 <p>Save each line that comes back. Your count is the number of different lines.</p>

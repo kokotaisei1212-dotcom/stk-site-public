@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Verify a signed count of AI actions · STK</title>
+<title>Verify an STK receipt · STK</title>
 <meta name="description" content="How to check an STK receipt, the signed line for one STK action: four steps and the key&#x27;s address.">
 <link rel="canonical" href="https://stk-evidence.com/verify">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STK">
 <meta property="og:url" content="https://stk-evidence.com/verify">
-<meta property="og:title" content="Verify a signed count of AI actions · STK">
+<meta property="og:title" content="Verify an STK receipt · STK">
 <meta property="og:description" content="How to check an STK receipt, the signed line for one STK action: four steps and the key&#x27;s address.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Verify a signed count of AI actions · STK">
+<meta name="twitter:title" content="Verify an STK receipt · STK">
 <meta name="twitter:description" content="How to check an STK receipt, the signed line for one STK action: four steps and the key&#x27;s address.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
@@ -36,6 +36,7 @@
   <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
 </ol>
 <p>Two kinds of line are checked the same way: a receipt, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, and a statement, <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code> (<a href="/receipt-format">Receipt format</a>). The box below tells which it was given.</p>
+<p id="link">A line can be given as a link: <code>https://stk-evidence.com/verify#&lt;the line&gt;</code>. Opened, this page checks it at once. The part after <code>#</code> stays in the browser: it is not sent to STK.</p>
 <div id="check" class="check">
 <label for="line">Paste one receipt or one statement</label>
 <input id="line" autocomplete="off" spellcheck="false" placeholder="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
@@ -85,11 +86,22 @@ async function check() {
   try { sig = b64(p[p.length - 1]); } catch (x) { return say("Not valid: the signature does not match the line."); }
   var ok = await crypto.subtle.verify({name: "Ed25519"}, key, sig, new TextEncoder().encode(t.slice(0, t.lastIndexOf("."))));
   if (!ok) return say("Not valid: the signature does not match the line.");
+  history.replaceState(null, "", "#" + t);   /* the address is now the link to this line */
   say(what === "receipt" ? "Valid receipt: signed by STK with key " + kid + "."
       : "Valid statement: account " + p[2] + ", " + p[3] + ", " + BigInt(p[4]).toLocaleString("en-US") + " counted STK actions, signed by STK with key " + kid + ".");
 }
 document.querySelector("#check button").addEventListener("click", check);
 document.getElementById("line").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+/* CEO 2026-12-28: a link to hand over, /verify#<line>: read from the part after #, which the browser never sends; checked when the page opens */
+function fromHash() {
+  var h = location.hash.slice(1);
+  if (!h) return;
+  try { h = decodeURIComponent(h); } catch (x) {}
+  document.getElementById("line").value = h.trim();
+  check();
+}
+addEventListener("hashchange", fromHash);
+fromHash();
 </script>
 </main>
 <footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
