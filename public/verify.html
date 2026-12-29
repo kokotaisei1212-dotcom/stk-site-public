@@ -28,6 +28,13 @@
 <div class="doc">
 <div class="eyebrow">Evidence</div>
 <h1>Verify</h1>
+<div id="check" class="check">
+<p id="out" aria-live="polite"></p>
+<p id="reg"></p>
+<label for="line">Paste one receipt or one statement</label>
+<input id="line" autocomplete="off" spellcheck="false" placeholder="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
+<button type="button">Check</button>
+</div>
 <p>You do not need an STK account, and you do not need to contact STK or the vendor, to check a line.</p>
 <ol class="steps">
   <li>Cut the line at its last dot: the left part, and <code>sig</code>.</li>
@@ -35,17 +42,13 @@
   <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>.</li>
   <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
 </ol>
-<p>Two kinds of line are checked the same way: a receipt, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, and a statement, <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code> (<a href="/receipt-format">Receipt format</a>). The box below tells which it was given.</p>
+<p>Two kinds of line are checked the same way: a receipt, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, and a statement, <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code> (<a href="/receipt-format">Receipt format</a>). The box at the top tells which it was given, and whether the account is registered, and since which month.</p>
 <p id="link">A line can be given as a link: <code>https://stk-evidence.com/verify#&lt;the line&gt;</code>. Opened, this page checks it at once. The part after <code>#</code> stays in the browser: it is not sent to STK.</p>
-<div id="check" class="check">
-<label for="line">Paste one receipt or one statement</label>
-<input id="line" autocomplete="off" spellcheck="false" placeholder="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
-<button type="button">Check</button>
-<p id="out" aria-live="polite"></p>
-</div>
 </div>
 <style>
-.check{margin:28px 0 0}
+.check{margin:0 0 28px}
+#out:empty,#reg:empty{display:none}
+#out{font-weight:600}
 .check label{display:block;margin:0 0 6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
 .check input{width:100%;box-sizing:border-box;font-family:var(--mono);font-size:15px;padding:10px 12px;border:2px solid var(--rule);border-radius:10px;background:var(--bg)}
 .check button{margin-top:10px;font:inherit;font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
@@ -64,8 +67,8 @@ function ended(period) {   /* the first day after the period, YYYYMMDD: the day 
   return m === 12 ? (y + 1) + "0101" : y + String(m + 1).padStart(2, "0") + "01";
 }
 async function check() {
-  var out = document.getElementById("out"), t = document.getElementById("line").value.trim(), p = t.split(".");
-  function say(m) { out.textContent = m; }
+  var out = document.getElementById("out"), nm = document.getElementById("reg"), t = document.getElementById("line").value.trim(), p = t.split(".");
+  function say(m) { out.textContent = m; nm.textContent = ""; }
   function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
   say("");
   var what = kind(p);
@@ -89,6 +92,12 @@ async function check() {
   history.replaceState(null, "", "#" + t);   /* the address is now the link to this line */
   say(what === "receipt" ? "Valid receipt: signed by STK with key " + kid + "."
       : "Valid statement: account " + p[2] + ", " + p[3] + ", " + BigInt(p[4]).toLocaleString("en-US") + " counted STK actions, signed by STK with key " + kid + ".");
+  /* CEO 2026-12-29: registered or not, and since which month, from the roster, outside the signature; no name */
+  var a = what === "receipt" ? p[3] : p[2];
+  try {
+    var q = await fetch("/a/" + encodeURIComponent(a) + ".json", {cache: "no-store"}), j = await q.json();
+    nm.textContent = j.registered ? "Registered since " + j.since : "Not registered";
+  } catch (x) { nm.textContent = "Registration could not be read."; }
 }
 document.querySelector("#check button").addEventListener("click", check);
 document.getElementById("line").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
@@ -104,6 +113,6 @@ addEventListener("hashchange", fromHash);
 fromHash();
 </script>
 </main>
-<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

@@ -28,7 +28,7 @@
 <div class="doc">
 <div class="eyebrow">Privacy Policy</div>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: December 26, 2026.</p>
+<p class="muted">Last updated: December 29, 2026.</p>
 
 <h2>1. Who provides STK</h2>
 <p>STK is provided by Taisei Izawa (井澤大成), an individual in Toyama, Japan.</p>
@@ -37,7 +37,7 @@ For legal notices only. Not for support.</p>
 
 <h2>2. Your account</h2>
 <p>When a key is made, STK keeps on its disk, for good, a keyed hash of it (HMAC-SHA256) and the id of its account, made with it, and then the account's total of counted STK actions. The key itself is not kept: only a keyed hash of it. The API asks for no email address, no name, and no card or bank account.</p>
-<p>To pay, an account can be registered on Stripe's page, through a link STK gives. That page asks for an email address, a name and a billing address, and a card or a US bank account (you sign in to your bank through Stripe), and the authorization to charge or debit it; Stripe keeps them. Of a card, STK sees its brand, its last 4 digits and its expiry month only; of a bank account, the bank's name and its last 4 digits only.</p>
+<p>To pay, an account can be registered on Stripe's page, from <a href="/register">Register</a>. STK keeps whether an account is registered and the UTC month it was, and anyone who checks one of its lines on <a href="/verify">Verify</a> sees both; no name. That page asks for an email address, a name and a billing address, and a card or a US bank account (you sign in to your bank through Stripe), and the authorization to charge or debit it; Stripe keeps them. Of a card, STK sees its brand, its last 4 digits and its expiry month only; of a bank account, the bank's name and its last 4 digits only.</p>
 <p>With each call, STK receives the IP address of the connection. STK does not keep it.</p>
 
 
@@ -61,6 +61,6 @@ For legal notices only. Not for support.</p>
 <p>STK posts changes on this page with a new date.</p>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>
