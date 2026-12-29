@@ -22,7 +22,7 @@
 <body class="page">
 <header class="bar" id="bar"><div class="wrap">
 <a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"><a href="/docs">Docs</a></nav>
+<nav class="links" aria-label="Pages"></nav>
 </div></header>
 <main class="wrap">
 <style>
@@ -41,6 +41,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-12-29T04:47:45Z" data-kind="change"><td>2026-12-29 04:47:45</td><td><span class="k k-change">Change</span></td><td>Docs and <code>/llms.txt</code> are taken off; their addresses lead to the first page. The <a href="/msa">MSA</a> (sections 2, 5 and 10) names section 6 of the <a href="/terms">Terms</a> for the price, in place of Docs; the price did not change. STK&rsquo;s server counts how many calls <code>GET /v1/count</code> and <code>/roots.json</code> get each UTC day: the number only, nothing of who sent them. No call of the API changed.</td></tr>
 <tr data-at="2026-12-29T04:17:10Z" data-kind="change"><td>2026-12-29 04:17:10</td><td><span class="k k-change">Change</span></td><td>An account can be registered from <a href="/register">Register</a>: a payment method on Stripe&rsquo;s page, and nothing to fill in on STK&rsquo;s; the key is shown once on that page. <a href="/verify">Verify</a> shows its result at the top, and under it whether the line&rsquo;s account is registered and since which UTC month; no name. Each account&rsquo;s registration is at <code>https://api.stk-evidence.com/a/&lt;account&gt;.json</code>, outside every signature: no receipt or statement changed. <a href="/privacy">Privacy</a> and <a href="/subprocessors">Subprocessors</a> say so.</td></tr>
 <tr data-at="2026-12-28T07:27:51Z" data-kind="change"><td>2026-12-28 07:27:51</td><td><span class="k k-change">Change</span></td><td>STK&rsquo;s server reads a count with less work, so one server answers more counts a second (about 1,050 where it answered about 870, measured on one CPU). Every answer, receipts and errors alike, is the same as before, byte for byte.</td></tr>
 <tr data-at="2026-12-28T06:57:01Z" data-kind="change"><td>2026-12-28 06:57:01</td><td><span class="k k-change">Change</span></td><td>STK&rsquo;s signing keys are also kept by a second server of STK&rsquo;s own at the same host, in another region (Oregon), as they are on STK&rsquo;s disk: their private halves encrypted, with a key that server does not hold. Each new key is sent there when it is made. When a UTC month closes, the private halves of its keys are deleted there too, as on STK&rsquo;s disk. Receipts, counts and the keys in <a href="/keys.json">/keys.json</a> did not change.</td></tr>
@@ -220,6 +221,6 @@
 </table></div>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/docs">Docs</a> · <a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
+<footer><div class="wrap"><p><a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>
