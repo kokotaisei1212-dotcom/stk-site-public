@@ -19,7 +19,10 @@
 <pre class="code">stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <h2 id="invoice">Sealed invoice</h2>
 <pre class="code">stk1.inv.&lt;seal&gt;.&lt;amount&gt;.&lt;currency&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<p><code>seal</code>: the SHA-256 of the invoice number, its events&rsquo; ids sorted, the amount and the currency, one a line, joined by a line break.</p>
+<pre class="code">seal = sha256( invoice.number \n
+               the id of each line item (il_&hellip;), in ascending order, one a line \n
+               invoice.amount_due \n
+               invoice.currency )</pre>
 <h3>On the invoice</h3>
 <pre>Invoice fingerprint   &lt;seal&gt;
 Recorded by an independent party on &lt;time_ms, as YYYY-MM-DD HH:MM UTC&gt;  &middot;  stk-evidence.com/verify#&lt;the line&gt;</pre>
