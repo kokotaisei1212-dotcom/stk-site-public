@@ -49,6 +49,15 @@
 <pre>Invoice fingerprint   &lt;seal&gt;
 Recorded by an independent party on &lt;time_ms, as YYYY-MM-DD HH:MM UTC&gt;  &middot;  stk-evidence.com/verify#&lt;the line&gt;</pre>
 <p>The link holds the whole line (about 225 characters): opened, <a href="/verify">Verify</a> checks it at once, and the part after <code>#</code> stays in the browser.</p>
+<h2 id="pq">Second signature</h2>
+<p>A sealed invoice signed from 2026-12-31 comes with a second line under it:</p>
+<pre class="code">stk1.pq.&lt;kid&gt;.&lt;sig&gt;</pre>
+<ul>
+<li><code>pq</code>: the second signature, ML-DSA-65 (FIPS 204).</li>
+<li><code>kid</code>: STK&rsquo;s ML-DSA-65 key of the day of the sealed invoice&rsquo;s line; its file is <code>/keys/&lt;kid&gt;.json</code>.</li>
+<li><code>sig</code>: ML-DSA-65, with an empty context, base64, over the same part of the sealed invoice&rsquo;s line as its Ed25519 signature.</li>
+</ul>
+<p>Keep both lines. A sealed invoice of a day before 2026-12-31 has the Ed25519 signature only. Receipts and statements have the Ed25519 signature only, as before.</p>
 </div>
 </main>
 </body>
