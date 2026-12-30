@@ -35,10 +35,12 @@
 </ul>
 <p>A month&rsquo;s or a quarter&rsquo;s line, once given, is the same every time.</p>
 <h2 id="invoice">Sealed invoice</h2>
-<pre class="code">stk1.inv.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
+<pre class="code">stk1.inv.&lt;seal&gt;.&lt;amount&gt;.&lt;currency&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <ul>
 <li><code>inv</code>: a sealed invoice, from <code>POST /v1/seal</code>.</li>
-<li><code>seal</code>: the 64 hex sent, and nothing else: the SHA-256 of the invoice number, its events&rsquo; ids sorted, the amount (an integer in the currency&rsquo;s smallest unit) and the currency, one a line, joined by a line break. STK receives the seal only; the amount is in it, and cannot be read back from it.</li>
+<li><code>seal</code>: the 64 hex sent: the SHA-256 of the invoice number, its events&rsquo; ids sorted, the amount and the currency, one a line, joined by a line break.</li>
+<li><code>amount</code>: as sent, an integer in the currency&rsquo;s smallest unit (<code>100000</code> for $1,000.00).</li>
+<li><code>currency</code>: as sent, three lowercase letters.</li>
 <li><code>time_ms</code>, <code>account</code>, <code>kid</code> and <code>sig</code>: as in a receipt.</li>
 </ul>
 <p>A sealed invoice&rsquo;s line is given once, when it is signed. STK keeps no copy: its holder keeps it. The same seal sent again gets a new line, with its own time.</p>
