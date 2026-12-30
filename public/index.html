@@ -2,49 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>STK — counted from outside</title>
-<meta name="description" content="An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STK</title>
+<meta name="description" content="An invoice sealed with STK carries one signed line: its fingerprint, its amount, its currency and the time it was recorded.">
 <link rel="canonical" href="https://stk-evidence.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="STK">
-<meta property="og:url" content="https://stk-evidence.com/">
-<meta property="og:title" content="STK — counted from outside">
-<meta property="og:description" content="An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="STK — counted from outside">
-<meta name="twitter:description" content="An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.83d6d0b.css">
+<link rel="stylesheet" href="/site.fdee975.css">
 </head>
 <body class="home">
-<header class="bar" id="bar"><div class="wrap"></div></header>
-<main class="wrap">
-<style>
-/* the first page (CEO 2026-12-26: a page to read, what STK is, for anyone; no key made here, no call to the API, nothing
-   to copy): the name, the definition, the one line. Made to stay as it is for fifty years: no font file, no image, no script */
-.home .bar{border-bottom:0}
-.home .bar .wrap{height:0}
-body.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}   /* in the middle of the screen, then the footer (CEO 2026-12-19) */
-.home main.wrap{padding-top:4px;width:100%;box-sizing:border-box}
-.home footer{padding-top:28px}
-.tool{padding-block:32px 28px}
-.tool h1{margin:0;font-family:var(--serif);font-size:clamp(30px,3.2vw,42px);font-weight:400;line-height:1.1;letter-spacing:-.01em}
-.tool .def p{margin:10px 0 0;max-width:40em;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:var(--muted)}
-.tool .def a{color:var(--muted)}
-.tool .where{margin:28px 0 0;max-width:40em;font-size:clamp(15px,1.25vw,17px);line-height:1.55}   /* what STK does, one sentence, as written (CEO 2026-12-26) */
-</style>
-<section class="tool" aria-labelledby="meter">
-<h1 id="meter">STK</h1>
-<div class="def">
-<p>An STK action is one identifier in your own records that reaches a finished state without waiting for human intervention. Definition: <a href="/counted">/counted</a> (CC BY 4.0).</p>
-</div>
-<p class="where">STK counts each one from outside your company, and signs it.</p>
-</section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://stk-evidence.com/", "name": "STK", "url": "https://stk-evidence.com/", "provider": {"@type": "Organization", "name": "STK", "url": "https://stk-evidence.com"}}</script>
+<main>
+<h1>STK</h1>
+<p>An invoice sealed with STK carries one signed line: its fingerprint, its amount, its currency and the time it was recorded, signed with Ed25519. Anyone holding the invoice can check that line against STK&rsquo;s public keys, without asking STK or the issuer. STK keeps no copy of the line: its holder keeps it.</p>
+<ul class="list">
+<li><a href="/counted">Counted: the definition</a> <span class="d">2026-12-28</span></li>
+<li><a href="/verify">Verify a receipt</a> <span class="d">2026-12-30</span></li>
+<li><a href="/receipt-format">Receipt format</a> <span class="d">2026-12-30</span></li>
+<li><a href="/key-files">Keys</a> <span class="d">2026-12-05</span></li>
+<li><a href="/if-stk-disappears">If STK disappears</a> <span class="d">2026-12-26</span></li>
+<li><a href="/terms">Terms</a> <span class="d">2026-12-30</span></li>
+<li><a href="/privacy">Privacy</a> <span class="d">2026-12-30</span></li>
+<li><a href="/subprocessors">Subprocessors</a> <span class="d">2026-12-30</span></li>
+<li><a href="/security">Security</a> <span class="d">2026-12-30</span></li>
+<li><a href="/changelog">Changelog</a> <span class="d">2026-12-30</span></li>
+</ul>
+<p class="d">Updated 2026-12-30</p>
 </main>
-<footer><div class="wrap"><p><a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

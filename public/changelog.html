@@ -2,29 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Changelog · STK</title>
 <meta name="description" content="One timeline, newest first: every change to the service, every mistake STK found in itself.">
 <link rel="canonical" href="https://stk-evidence.com/changelog">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="STK">
-<meta property="og:url" content="https://stk-evidence.com/changelog">
-<meta property="og:title" content="Changelog · STK">
-<meta property="og:description" content="One timeline, newest first: every change to the service, every mistake STK found in itself.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Changelog · STK">
-<meta name="twitter:description" content="One timeline, newest first: every change to the service, every mistake STK found in itself.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.83d6d0b.css">
+<link rel="stylesheet" href="/site.fdee975.css">
 </head>
 <body class="page">
-<header class="bar" id="bar"><div class="wrap">
-<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"></nav>
-</div></header>
-<main class="wrap">
+<p class="up"><a href="/">STK</a></p>
+<main>
 <style>
 .k{display:inline-block;min-width:7.5em;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid currentColor;text-align:center;white-space:nowrap}
 .k-rules{color:var(--ink)}
@@ -41,6 +27,7 @@
 <thead><tr><th>Date (UTC)</th><th>Kind</th><th>What</th></tr></thead>
 <tbody id="rows">
 <!-- Mistake rows go here, the day each is fixed: <tr data-at="YYYY-MM-DDTHH:MM:SSZ" data-kind="mistake"> -->
+<tr data-at="2026-12-30T03:53:43Z" data-kind="change"><td>2026-12-30 03:53:43</td><td><span class="k k-change">Change</span></td><td><code>POST /v1/seal</code> takes the seal alone, <code>{"seal": "&lt;64 hex&gt;"}</code>; a body with an amount or a currency is refused (400). Its line is <code>stk1.inv.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, given once and kept nowhere; for each account and UTC month, STK keeps how many invoices it sealed. <code>POST /v1/register</code> and <code>/a/&lt;account&gt;.json</code> are taken off (404); <code>/register</code> leads to the first page. STK's server no longer reads from Stripe or sends it anything. <code>/keys.json</code> and <code>/keys/&lt;kid&gt;.json</code> can be read from any page. No receipt, statement or key changes.</td></tr>
 <tr data-at="2026-12-29T08:24:50Z" data-kind="change"><td>2026-12-29 08:24:50</td><td><span class="k k-change">Change</span></td><td><a href="/verify">Verify</a> no longer shows whether an account is registered. Registration is how an account pays STK, not part of the evidence: a line is checked by its signature alone, as before. No line changes. <code>/a/&lt;account&gt;.json</code> stays.</td></tr>
 <tr data-at="2026-12-29T08:11:41Z" data-kind="change"><td>2026-12-29 08:11:41</td><td><span class="k k-change">Change</span></td><td>A count no longer carries the header <code>X-STK-Register</code>. The body, the receipt and its signature are the same as before. <code>POST /v1/register</code> stays.</td></tr>
 <tr data-at="2026-12-29T06:14:08Z" data-kind="change"><td>2026-12-29 06:14:08</td><td><span class="k k-change">Change</span></td><td>A key registers without the site: <code>POST /v1/register</code> with the key in <code>X-STK-Key</code> and no body gives the payment page&rsquo;s link with the key&rsquo;s account, or, for a registered account, <code>{"registered": true, "since": "YYYY-MM"}</code>. A count of an account not registered carries the header <code>X-STK-Register: https://api.stk-evidence.com/v1/register</code>; the body, the receipt and its signature are the same either way. <code>GET /v1/count</code> is taken off (405): <code>POST /v1/count</code> counts the same. <code>/roots.json</code> is taken off (404), and no day&rsquo;s root is made from now on; the roots made for 2026-12-26 to 2026-12-28 stay on STK&rsquo;s disk, not published. The count of calls to these two addresses, started 04:57:40 today, ends with them. <a href="/terms">Terms</a>, sections 7 and 11 (what STK keeps), and <a href="/receipt-format">Receipt format</a> say so.</td></tr>
@@ -225,6 +212,5 @@
 </table></div>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

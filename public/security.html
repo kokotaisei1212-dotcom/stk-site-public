@@ -2,29 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Security · STK</title>
 <meta name="description" content="What STK receives, keeps, for how long, and who else holds it.">
 <link rel="canonical" href="https://stk-evidence.com/security">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="STK">
-<meta property="og:url" content="https://stk-evidence.com/security">
-<meta property="og:title" content="Security · STK">
-<meta property="og:description" content="What STK receives, keeps, for how long, and who else holds it.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Security · STK">
-<meta name="twitter:description" content="What STK receives, keeps, for how long, and who else holds it.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.83d6d0b.css">
+<link rel="stylesheet" href="/site.fdee975.css">
 </head>
 <body class="page">
-<header class="bar" id="bar"><div class="wrap">
-<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"></nav>
-</div></header>
-<main class="wrap">
+<p class="up"><a href="/">STK</a></p>
+<main>
 <div class="doc">
 <div class="eyebrow">Information</div>
 <h1>Security</h1>
@@ -32,6 +18,7 @@
 <li>A count&rsquo;s seal: its fingerprint (the first 128 bits of SHA-256 of your account and the seal, 80 bits for a seal counted from 2026-12-22 11:03 UTC to 2026-12-25 04:42:40 UTC; the seal cannot be read back from it), with its first receipt&rsquo;s time and key and your account&rsquo;s number, on STK&rsquo;s disk at Render until the UTC month it was counted in closes (00:10 UTC on the first day of the next month; deleted within the hour after) (a seal counted before 2026-12-22 11:03 UTC: its first 128 bits, with its receipt&rsquo;s time, key and signature).</li>
 <li>Your account&rsquo;s total of counted STK actions: on STK&rsquo;s disk at Render, for good.</li>
 <li>Each day&rsquo;s count of your account&rsquo;s counted STK actions, written with each seal: on STK&rsquo;s disk at Render, for good, with each month&rsquo;s and quarter&rsquo;s statement as first given.</li>
+<li>Your sealed invoices: no line and no seal kept; for good, for each UTC month, how many invoices your account sealed.</li>
 <li>Your key: only its keyed hash (HMAC-SHA256): on STK&rsquo;s disk from when it is made, with its account&rsquo;s id, for good.</li>
 <li>STK&rsquo;s signing keys: on STK&rsquo;s disk at Render, their private halves encrypted.</li>
 <li>On STK&rsquo;s disk: no email address, no name, no card or bank account.</li>
@@ -44,6 +31,5 @@
 <p>STK never receives the conversation, your customer, or the id of an STK action: only the seal.</p>
 </div>
 </main>
-<footer><div class="wrap"><p><a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

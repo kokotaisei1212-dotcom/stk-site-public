@@ -2,65 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Verify an STK receipt · STK</title>
-<meta name="description" content="How to check an STK receipt, the signed line for one STK action: four steps and the key&#x27;s address.">
+<meta name="description" content="Paste one receipt line: its signature is checked in this browser against STK&#x27;s public key.">
 <link rel="canonical" href="https://stk-evidence.com/verify">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="STK">
-<meta property="og:url" content="https://stk-evidence.com/verify">
-<meta property="og:title" content="Verify an STK receipt · STK">
-<meta property="og:description" content="How to check an STK receipt, the signed line for one STK action: four steps and the key&#x27;s address.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Verify an STK receipt · STK">
-<meta name="twitter:description" content="How to check an STK receipt, the signed line for one STK action: four steps and the key&#x27;s address.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.83d6d0b.css">
+<link rel="stylesheet" href="/site.fdee975.css">
 </head>
 <body class="page">
-<header class="bar" id="bar"><div class="wrap">
-<a class="mark" href="/" aria-label="STK, the first page"><span class="case"><span class="cell">STK</span></span><span class="nub"></span></a>
-<nav class="links" aria-label="Pages"></nav>
-</div></header>
-<main class="wrap">
-<div class="doc">
-<div class="eyebrow">Evidence</div>
+<p class="up"><a href="/">STK</a></p>
+<main>
 <h1>Verify</h1>
-<div id="check" class="check">
-<p id="out" aria-live="polite"></p>
-<label for="line">Paste one receipt or one statement</label>
-<input id="line" autocomplete="off" spellcheck="false" placeholder="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
+<div id="check">
+<label for="line">Paste one receipt, one statement or one sealed invoice</label><br>
+<input id="line" autocomplete="off" spellcheck="false" size="60" placeholder="stk1.inv.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
 <button type="button">Check</button>
+<p id="out" aria-live="polite"></p>
 </div>
-<p>You do not need an STK account, and you do not need to contact STK or the vendor, to check a line.</p>
-<ol class="steps">
+<h2>What is checked</h2>
+<p>The line&rsquo;s signature, in this browser, against STK&rsquo;s public key for it: the page reads <code>https://api.stk-evidence.com/keys/&lt;kid&gt;.json</code> once, and nothing else. A genuine signature says the line is as STK signed it, at the time it says. It does not say which invoice it belongs to: the line holds the invoice&rsquo;s fingerprint, not its amount.</p>
+<h2>Making the seal again from the invoice</h2>
+<p>The seal is the SHA-256 (in lowercase hex) of four things, one a line, joined by a line break, with no line break at the end: the invoice number; its events&rsquo; ids, sorted by their characters, one a line; the amount, an integer in the currency&rsquo;s smallest unit (<code>100000</code> for $1,000.00); and the currency, three lowercase letters. It equals the line&rsquo;s fingerprint, or it is another invoice. One cent different makes another seal.</p>
+<pre>python3 -c 'import hashlib,sys; n,a,c,*e=sys.argv[1:]; print(hashlib.sha256("\n".join([n,*sorted(e),a,c]).encode()).hexdigest())' INV-001 100000 usd evt_1 evt_2</pre>
+<p>To check a line by hand, without this page:</p>
+<ol>
   <li>Cut the line at its last dot: the left part, and <code>sig</code>.</li>
-  <li>Check its day. A receipt: <code>time_ms</code> must fall on the day its <code>kid</code> begins with (<code>YYYYMMDD</code>), from 00:00:00.000 to 23:59:59.999 UTC. A statement: its <code>kid</code>&rsquo;s day must be after its period ended. If it does not, the line is not STK&rsquo;s.</li>
-  <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>.</li>
+  <li>Check its day. A receipt or a sealed invoice: <code>time_ms</code> must fall on the day its <code>kid</code> begins with (<code>YYYYMMDD</code>), from 00:00:00.000 to 23:59:59.999 UTC. A statement: its <code>kid</code>&rsquo;s day must be after its period ended. If it does not, the line is not STK&rsquo;s.</li>
+  <li>Take its key: <code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>, where <code>kid</code> is the part just before <code>sig</code>; a copy is at the Internet Archive (<a href="/if-stk-disappears">If STK disappears</a>).</li>
   <li>Check the Ed25519 signature: <code>sig</code> (base64) over the left part, with the key&rsquo;s <code>public_key</code>.</li>
 </ol>
-<p>Two kinds of line are checked the same way: a receipt, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, and a statement, <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code> (<a href="/receipt-format">Receipt format</a>). The box at the top tells which it was given.</p>
+<p>Three kinds of line are checked the same way: a receipt, <code>stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, a statement, <code>stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</code>, and a sealed invoice, <code>stk1.inv.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</code> (<a href="/receipt-format">Receipt format</a>).</p>
 <p id="link">A line can be given as a link: <code>https://stk-evidence.com/verify#&lt;the line&gt;</code>. Opened, this page checks it at once. The part after <code>#</code> stays in the browser: it is not sent to STK.</p>
-</div>
 <style>
-.check{margin:0 0 28px}
+#out{white-space:pre-line;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;overflow-wrap:anywhere}
 #out:empty{display:none}
-#out{font-weight:600}
-.check label{display:block;margin:0 0 6px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-.check input{width:100%;box-sizing:border-box;font-family:var(--mono);font-size:15px;padding:10px 12px;border:2px solid var(--rule);border-radius:10px;background:var(--bg)}
-.check button{margin-top:10px;font:inherit;font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
-.check p{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
+#line{max-width:100%;font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
 <script>
-/* CEO 2026-12-21: one line checked in this browser, the four steps above, nothing sent to STK; the only request the key's JSON.
+/* CEO 2026-12-21: one line checked in this browser, the four steps below, nothing sent to STK; the only request the key's JSON (CEO 2026-12-30: from the API).
    CEO 2026-12-25: a receipt (6 parts) or a statement (7 parts, stk1.stmt.), told apart by the line itself */
 function kind(p) {
   if (p.length === 6 && p[0] === "stk1" && /^[0-9a-f]{64}$/.test(p[1]) && /^[0-9]{1,15}$/.test(p[2]) && /^[0-9]{8}-[0-9a-f]+$/.test(p[4])) return "receipt";
   if (p.length === 7 && p[0] === "stk1" && p[1] === "stmt" && /^[0-9A-Za-z_-]+$/.test(p[2]) && /^[0-9]{4}(Q[1-4]|-(0[1-9]|1[0-2]))$/.test(p[3]) && /^(0|[1-9][0-9]{0,18})$/.test(p[4]) && /^[0-9]{8}-[0-9a-f]+$/.test(p[5])) return "statement";
+  if (p.length === 7 && p[0] === "stk1" && p[1] === "inv" && /^[0-9a-f]{64}$/.test(p[2]) && /^[0-9]{1,15}$/.test(p[3]) && /^[0-9A-Za-z_-]+$/.test(p[4]) && /^[0-9]{8}-[0-9a-f]+$/.test(p[5])) return "invoice";   /* CEO 2026-12-30: the seal only */
   return "";
 }
+/* CEO 2026-12-30: what a sealed invoice's line holds, and nothing it does not hold (no invoice number, no amount) */
+function utc(ms) { return new Date(+ms).toISOString().slice(0, 16).replace("T", " ") + " UTC"; }
+var GENUINE = "\u2713 The signature is genuine", FORGED = "\u2717 The signature is not genuine";
+var NOT_AS = FORGED + "\nThis line is not as it was recorded. Check with whoever issued the invoice.";
 function ended(period) {   /* the first day after the period, YYYYMMDD: the day a statement of it can first be signed */
   var y = +period.slice(0, 4), m = period[4] === "Q" ? 3 * +period[5] : +period.slice(5, 7);
   return m === 12 ? (y + 1) + "0101" : y + String(m + 1).padStart(2, "0") + "01";
@@ -72,26 +61,30 @@ async function check() {
   say("");
   var what = kind(p);
   if (!what)
-    return say("Not valid: this is neither a receipt (stk1.<seal>.<time_ms>.<account>.<kid>.<sig>) nor a statement (stk1.stmt.<account>.<period>.<count>.<kid>.<sig>). Paste one whole line, as it came.");
+    return say("Not valid: this is not a receipt (stk1.<seal>.<time_ms>.<account>.<kid>.<sig>), a statement (stk1.stmt.<account>.<period>.<count>.<kid>.<sig>) or a sealed invoice (stk1.inv.<seal>.<time_ms>.<account>.<kid>.<sig>). Paste one whole line, as it came.");
   var kid = what === "receipt" ? p[4] : p[5];
+  if (what === "invoice" && new Date(+p[3]).toISOString().slice(0, 10).replace(/-/g, "") !== kid.slice(0, 8))
+    return say(NOT_AS);
   if (what === "receipt" && new Date(+p[2]).toISOString().slice(0, 10).replace(/-/g, "") !== kid.slice(0, 8))
     return say("Not valid: its time_ms is not on the day its kid begins with.");
   if (what === "statement" && kid.slice(0, 8) < ended(p[3]))
     return say("Not valid: its kid's day is before its period ended.");
   var k;
-  try { var r = await fetch("/keys/" + kid + ".json", {cache: "no-store"}); if (!r.ok) return say("Not valid: no key " + kid + "."); k = await r.json(); }
-  catch (x) { return say("The key could not be read. Try again."); }
+  /* CEO 2026-12-30: the key from the API, read once; not read: said so, with the way to check by hand */
+  try { var r = await fetch("https://api.stk-evidence.com/keys/" + kid + ".json", {cache: "no-store"}); if (r.status === 404) return say(what === "invoice" ? NOT_AS : "Not valid: no key " + kid + "."); if (!r.ok) throw 0; k = await r.json(); }
+  catch (x) { return say("The key " + kid + " could not be read from api.stk-evidence.com, so nothing was checked. To check the line by hand, with a copy of the key: https://stk-evidence.com/if-stk-disappears"); }
   if (k.invalid) return say("Not valid: key " + kid + " is marked invalid.");
   var key, sig;
   try { key = await crypto.subtle.importKey("raw", b64(k.public_key), {name: "Ed25519"}, false, ["verify"]); }
   catch (x) { return say("This browser cannot check Ed25519. Use the four steps."); }
-  try { sig = b64(p[p.length - 1]); } catch (x) { return say("Not valid: the signature does not match the line."); }
+  try { sig = b64(p[p.length - 1]); } catch (x) { return say(what === "invoice" ? NOT_AS : "Not valid: the signature does not match the line."); }
   var ok = await crypto.subtle.verify({name: "Ed25519"}, key, sig, new TextEncoder().encode(t.slice(0, t.lastIndexOf("."))));
-  if (!ok) return say("Not valid: the signature does not match the line.");
+  if (!ok) return say(what === "invoice" ? NOT_AS : "Not valid: the signature does not match the line.");
   history.replaceState(null, "", "#" + t);   /* the address is now the link to this line */
   say(what === "receipt" ? "Valid receipt: signed by STK with key " + kid + "."
+      : what === "invoice" ? GENUINE + "\n  Recorded at   " + utc(p[3]) + "\n  fingerprint   " + p[2]
+        + "\n\nMake the seal again from the invoice in hand, and compare it with the fingerprint above. If the amount differs by one cent, they do not match."
       : "Valid statement: account " + p[2] + ", " + p[3] + ", " + BigInt(p[4]).toLocaleString("en-US") + " counted STK actions, signed by STK with key " + kid + ".");
-  /* CEO 2026-12-29 (later): no registration line; registration is STK's payment, not evidence */
 }
 document.querySelector("#check button").addEventListener("click", check);
 document.getElementById("line").addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
@@ -107,6 +100,5 @@ addEventListener("hashchange", fromHash);
 fromHash();
 </script>
 </main>
-<footer><div class="wrap"><p><a href="/verify">Verify</a> · <a href="/register">Register</a> · <a href="/key-files">Keys</a> · <a href="/counted">Counted</a> · <a href="/receipt-format">Receipt format</a> · <a href="/changelog">Changelog</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/dpa">DPA</a> · <a href="/msa">MSA</a> · <a href="/subprocessors">Subprocessors</a> · <a href="/security">Security</a> · <a href="/if-stk-disappears">If STK disappears</a></p></div></footer>
 </body>
 </html>

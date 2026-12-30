@@ -1,0 +1,13 @@
+/* CEO 2026-12-30: a plain page. Black text on white, underlined links, one column; no image, no font file, no band. */
+body{margin:0 auto;padding:24px 20px 48px;max-width:720px;background:#FFFFFF;color:#000000;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
+a{color:#00007F}
+h1{font-size:24px;font-weight:normal;margin:24px 0 16px}
+h2{font-size:19px;font-weight:normal;margin:28px 0 8px}
+h3{font-size:17px;font-weight:bold;margin:20px 0 6px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap}
+table{border-collapse:collapse;font-size:15px}
+td,th{text-align:left;vertical-align:top;padding:4px 12px 4px 0;border-top:1px solid #CCCCCC}
+.up{margin:0}
+.eyebrow{display:none}
+.d{color:#555555}
