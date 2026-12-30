@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Receipt format · STK</title>
-<meta name="description" content="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;, each part.">
+<meta name="description" content="stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
 <link rel="canonical" href="https://stk-evidence.com/receipt-format">
 <link rel="stylesheet" href="/site.fdee975.css">
 </head>
@@ -15,49 +15,16 @@
 <div class="eyebrow">Evidence</div>
 <h1>Receipt format</h1>
 <pre class="code">stk1.&lt;seal&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<ul>
-<li><code>stk1</code>: the form of the line.</li>
-<li><code>seal</code>: the 64 hex sent with the count.</li>
-<li><code>time_ms</code>: when STK signed, in milliseconds since 1970 (UTC).</li>
-<li><code>account</code>: the account at STK of the key that counted it, made with the key: the same on every receipt of the key.</li>
-<li><code>kid</code>: the key that signed; its file is <code>/keys/&lt;kid&gt;.json</code>.</li>
-<li><code>sig</code>: Ed25519, base64, over everything before the last dot, as it is.</li>
-</ul>
-<p>No part holds a dot.</p>
 <h2 id="statement">Statement</h2>
 <pre class="code">stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<ul>
-<li><code>stmt</code>: a statement, from <code>GET /v1/statement</code>.</li>
-<li><code>account</code>: the account, as on its receipts.</li>
-<li><code>period</code>: the month, <code>YYYY-MM</code>, or the quarter, <code>YYYYQn</code>, of days in UTC.</li>
-<li><code>count</code>: the STK actions the account counted in it.</li>
-<li><code>kid</code> and <code>sig</code>: as in a receipt.</li>
-</ul>
-<p>A month&rsquo;s or a quarter&rsquo;s line, once given, is the same every time.</p>
 <h2 id="invoice">Sealed invoice</h2>
 <pre class="code">stk1.inv.&lt;seal&gt;.&lt;amount&gt;.&lt;currency&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<ul>
-<li><code>inv</code>: a sealed invoice, from <code>POST /v1/seal</code>.</li>
-<li><code>seal</code>: the 64 hex sent: the SHA-256 of the invoice number, its events&rsquo; ids sorted, the amount and the currency, one a line, joined by a line break.</li>
-<li><code>amount</code>: as sent, an integer in the currency&rsquo;s smallest unit (<code>100000</code> for $1,000.00).</li>
-<li><code>currency</code>: as sent, three lowercase letters.</li>
-<li><code>time_ms</code>, <code>account</code>, <code>kid</code> and <code>sig</code>: as in a receipt.</li>
-</ul>
-<p>A sealed invoice&rsquo;s line is given once, when it is signed. STK keeps no copy: its holder keeps it. The same seal sent again gets a new line, with its own time.</p>
+<p><code>seal</code>: the SHA-256 of the invoice number, its events&rsquo; ids sorted, the amount and the currency, one a line, joined by a line break.</p>
 <h3>On the invoice</h3>
-<p>Two lines, the invoice their subject:</p>
 <pre>Invoice fingerprint   &lt;seal&gt;
 Recorded by an independent party on &lt;time_ms, as YYYY-MM-DD HH:MM UTC&gt;  &middot;  stk-evidence.com/verify#&lt;the line&gt;</pre>
-<p>The link holds the whole line (about 225 characters): opened, <a href="/verify">Verify</a> checks it at once, and the part after <code>#</code> stays in the browser.</p>
 <h2 id="pq">Second signature</h2>
-<p>A sealed invoice signed from 2026-12-31 comes with a second line under it:</p>
 <pre class="code">stk1.pq.&lt;kid&gt;.&lt;sig&gt;</pre>
-<ul>
-<li><code>pq</code>: the second signature, ML-DSA-65 (FIPS 204).</li>
-<li><code>kid</code>: STK&rsquo;s ML-DSA-65 key of the day of the sealed invoice&rsquo;s line; its file is <code>/keys/&lt;kid&gt;.json</code>.</li>
-<li><code>sig</code>: ML-DSA-65, with an empty context, base64, over the same part of the sealed invoice&rsquo;s line as its Ed25519 signature.</li>
-</ul>
-<p>Keep both lines. A sealed invoice of a day before 2026-12-31 has the Ed25519 signature only. Receipts and statements have the Ed25519 signature only, as before.</p>
 </div>
 </main>
 </body>

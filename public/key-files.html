@@ -14,15 +14,8 @@
 <div class="doc">
 <div class="eyebrow">Evidence</div>
 <h1>Keys</h1>
-<p><a href="/keys.json"><code>https://stk-evidence.com/keys.json</code></a>: every public key STK has signed with.</p>
-<p><code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code>: one key. The <code>kid</code> in a receipt names its file.</p>
-<ul>
-<li><code>day</code>: the day (UTC) the key signs for. A key signs only receipts whose <code>time_ms</code> falls on its day.</li>
-<li><code>algorithm</code>: always <code>Ed25519</code>. <code>public_key</code>: base64.</li>
-<li><code>invalid</code>, <code>invalid_note</code>: null, always.</li>
-<li><code>root</code>, <code>root_sig</code>: null. No root key certifies STK&rsquo;s keys.</li>
-<li><code>verify</code>: how to check a receipt with this key.</li>
-</ul>
+<p><a href="/keys.json"><code>https://stk-evidence.com/keys.json</code></a></p>
+<p><code>https://stk-evidence.com/keys/&lt;kid&gt;.json</code></p>
 </div>
 </main>
 </body>
