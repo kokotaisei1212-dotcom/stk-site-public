@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Register · STK</title>
-<meta name="description" content="A payment method, on Stripe&#x27;s page. Your key is shown once, on this page.">
 <link rel="canonical" href="https://stk-evidence.com/register">
 <link rel="stylesheet" href="/site.fdee975.css">
 </head>
@@ -14,41 +13,25 @@
 <div class="doc">
 <div class="eyebrow">Register</div>
 <h1>Register</h1>
-<div id="reg" class="check">
-<p class="fee">0.01% of the amount of each invoice sealed. Charged monthly.</p>
-<button type="button">Get the key</button>
-<p id="key" aria-live="polite"></p>
-<p id="pay"></p>
-</div>
+<p>0.01% of the amount of each invoice sealed. Charged monthly.</p>
+<p><label for="acct">Account</label> <input id="acct" maxlength="16" autocomplete="off" spellcheck="false"></p>
+<p><a id="pay">Add a payment method</a></p>
 </div>
 <style>
-.check{margin:28px 0 0}
-.check button{font:inherit;font-weight:600;color:#FFFFFF;background:#000000;border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
-.check p.fee{font-family:inherit}
-.check p{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
+#acct{font-family:var(--mono);font-size:15px;width:18ch;padding:6px 8px;border:1px solid #000000;border-radius:6px}
+#pay:not([href]){color:#555555}
 </style>
 <script>
-/* CEO 2026-12-29: no field. The key from POST /v1/keys, shown once here and kept nowhere; then Stripe's page with the
-   key's account (client_reference_id) for the payment method. */
+/* CEO 2026-12-30: registration only. The account's id (the second line of POST /v1/keys), typed here, goes to Stripe's
+   page as client_reference_id; no key here, no call to the API. */
 var LINK = "https://buy.stripe.com/14AcN5bFE1QSgnt5ErfQI0b";
-async function get() {
-  var b = document.querySelector("#reg button"), out = document.getElementById("key"), pay = document.getElementById("pay");
-  b.disabled = true;
-  var key;
-  try {
-    var r = await fetch("https://api.stk-evidence.com/v1/keys", {method: "POST", headers: {"Content-Type": "text/plain"}, body: ""});
-    if (!r.ok) throw 0;
-    key = (await r.text()).trim();
-  } catch (x) { b.disabled = false; return out.textContent = "No key this minute. Try again."; }
-  var h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)));
-  var acct = Array.from(h.slice(0, 8), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
-  out.textContent = "Your key, shown once: " + key + " Keep it now: it is not shown again. Its account: " + acct + ".";
-  var a = document.createElement("a");
-  a.href = LINK + "?client_reference_id=" + acct;
-  a.textContent = "Add a payment method";
-  pay.appendChild(a);
+var i = document.getElementById("acct"), a = document.getElementById("pay");
+function set() {
+  var v = i.value.trim().toLowerCase();
+  if (/^[0-9a-f]{16}$/.test(v)) a.href = LINK + "?client_reference_id=" + v; else a.removeAttribute("href");
 }
-document.querySelector("#reg button").addEventListener("click", get);
+i.addEventListener("input", set);
+set();
 </script>
 </main>
 </body>
