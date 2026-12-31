@@ -20,8 +20,9 @@
 <pre class="code">stk1.stmt.&lt;account&gt;.&lt;period&gt;.&lt;count&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
 <h2 id="invoice">Sealed invoice</h2>
 <pre class="code">stk1.inv.&lt;seal&gt;.&lt;amount&gt;.&lt;currency&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;</pre>
-<pre class="code">seal = sha256( invoice.id \n
-               the id of each line item (il_&hellip;), in ascending order, one a line \n
+<pre class="code">seal = sha256( invoice.account_name \n
+               invoice.customer_name \n
+               each line, sorted by description then amount: its description \n its amount \n
                invoice.amount_due \n
                invoice.currency )</pre>
 <h3>On the invoice</h3>

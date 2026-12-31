@@ -14,6 +14,12 @@
 <div id="check">
 <label for="line">Paste one line</label><br>
 <input id="line" autocomplete="off" spellcheck="false" size="60" placeholder="stk1.inv.&lt;seal&gt;.&lt;amount&gt;.&lt;currency&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid&gt;.&lt;sig&gt;">
+<details id="pdf"><summary>From the invoice</summary>
+<label for="seller">Seller</label><br><input id="seller" autocomplete="off" spellcheck="false" size="40"><br>
+<label for="buyer">Bill to</label><br><input id="buyer" autocomplete="off" spellcheck="false" size="40"><br>
+<label for="items">Description and amount, one line each</label><br><textarea id="items" rows="4" cols="50" spellcheck="false"></textarea><br>
+<label for="due">Amount due</label><br><input id="due" autocomplete="off" spellcheck="false" size="20"><br>
+</details>
 <button type="button">Check</button>
 <p id="out" aria-live="polite"></p>
 </div>
@@ -73,6 +79,36 @@ function unpack(s) {
   var back = ["i", b64uOf(hexOf(m[1])), m[2], m[3], ms.toString(36), b64uOf(hexOf(m[5])), b64uOf(hexOf(m[6])), m[7]].join(".");
   return Number.isSafeInteger(ms) && back === s ? line : s;
 }
+/* CEO 2026-12-31: by choice, the fingerprint made again from what the invoice shows (seller, bill to, each line's description
+   and amount, amount due and its currency) and set beside the line's: sha256 of them, one a line, the lines sorted */
+function units(text, cur) {   /* "$1,250.00" in usd: "125000" (the smallest unit), or "" */
+  var d = 2;
+  try { d = new Intl.NumberFormat("en-US", {style: "currency", currency: cur.toUpperCase()}).resolvedOptions().maximumFractionDigits; } catch (x) { return ""; }
+  var m = /^([0-9]+)(?:\.([0-9]+))?$/.exec(text.replace(/[^0-9.]/g, ""));
+  if (!m || (m[2] || "").length > d) return "";
+  return String(BigInt(m[1] + (m[2] || "").padEnd(d, "0")));
+}
+function byPoints(a, b) {
+  var x = Array.from(a), y = Array.from(b);
+  for (var i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i].codePointAt(0) - y[i].codePointAt(0);
+  return x.length - y.length;
+}
+async function fromInvoice() {   /* the fingerprint from the fields; null when none is filled, "" when not all are */
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var seller = v("seller"), buyer = v("buyer"), due = v("due"), rows = v("items");
+  if (!seller && !buyer && !due && !rows) return null;
+  var c = /([A-Za-z]{3})\s*$/.exec(due);
+  if (!seller || !buyer || !c) return "";
+  var cur = c[1].toLowerCase(), amount = units(due.slice(0, c.index), cur), items = [];
+  rows.split("\n").forEach(function (r) {
+    var x = /^(.*\S)\s+(\S+)$/.exec(r.trim());
+    if (r.trim()) items.push(x ? [x[1], units(x[2], cur)] : ["", ""]);
+  });
+  if (!amount || items.some(function (x) { return !x[0] || !x[1]; })) return "";
+  items.sort(function (a, b) { return byPoints(a[0], b[0]) || (BigInt(a[1]) < BigInt(b[1]) ? -1 : BigInt(a[1]) > BigInt(b[1]) ? 1 : 0); });
+  var text = [seller, buyer].concat([].concat.apply([], items)).concat([amount, cur]).join("\n");
+  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+}
 async function check() {
   var out = document.getElementById("out"), all = document.getElementById("line").value.replace(/\s+/g, "");
   /* CEO 2026-12-31: spaces and line breaks dropped before reading (a line copied from a PDF, or written with spaces to
@@ -126,9 +162,11 @@ async function check() {
     if (!qok) return say(ED + GENUINE + "\n" + PQ + FORGED + "\nThis line is not as it was recorded. Check with whoever issued the invoice.");
     sigs += "\n" + PQ + GENUINE;
   }   /* CEO 2026-12-30: only what was checked; nothing about a signature not given */
+  var mine = what === "invoice" ? await fromInvoice() : null;
   history.replaceState(null, "", "#" + t + (pq ? "%0A" + pq : ""));   /* the address is now the link to this line (and its second line) */
   say(what === "receipt" ? "Valid receipt: signed by STK with key " + kid + "."
       : what === "invoice" ? sigs + "\n  " + money(p[3], p[4]) + "\n  Recorded at   " + utc(p[5]) + "\n  fingerprint   " + p[2].slice(0, 8) + "\u2026" + p[2].slice(-4)
+        + (mine === null ? "" : "\n  from invoice  " + (mine ? mine.slice(0, 8) + "\u2026" + mine.slice(-4) + (mine === p[2] ? "  \u2713 the same" : "  \u2717 not the same") : "not all filled"))
         + "\n\nCompare this amount with the invoice in hand. If it differs by one cent, this receipt is not that invoice\u2019s."
       : "Valid statement: account " + p[2] + ", " + p[3] + ", " + BigInt(p[4]).toLocaleString("en-US") + " counted STK actions, signed by STK with key " + kid + ".");
   /* CEO 2026-12-29 (later): no registration line; registration is STK's payment, not evidence */
