@@ -60,9 +60,22 @@ function ended(period) {   /* the first day after the period, YYYYMMDD: the day 
   var y = +period.slice(0, 4), m = period[4] === "Q" ? 3 * +period[5] : +period.slice(5, 7);
   return m === 12 ? (y + 1) + "0101" : y + String(m + 1).padStart(2, "0") + "01";
 }
+/* CEO 2026-12-31: the line on an invoice, written shorter (/verify#i.<seal>.<amount>.<currency>.<time_ms>.<account>.<kid's hex>.<sig>:
+   seal, account, the kid's hex in base64url, time_ms in base 36, the kid's day that of time_ms) given back as it was signed;
+   only the one way of writing each line; anything else as it is */
+function hexOf(b) { return Array.from(atob(b.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat(-b.length & 3)), function (c) { return c.charCodeAt(0).toString(16).padStart(2, "0"); }).join(""); }
+function b64uOf(h) { return btoa(h.match(/../g).map(function (x) { return String.fromCharCode(parseInt(x, 16)); }).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function unpack(s) {
+  var m = /^i\.([A-Za-z0-9_-]{43})\.(0|[1-9][0-9]{0,15})\.([a-z]{3})\.([0-9a-z]{1,10})\.([A-Za-z0-9_-]{11})\.([A-Za-z0-9_-]{6})\.([A-Za-z0-9+\/=]+)$/.exec(s);
+  if (!m) return s;
+  var ms = parseInt(m[4], 36), d = new Date(ms).toISOString().slice(0, 10).replace(/-/g, "");
+  var line = ["stk1", "inv", hexOf(m[1]), m[2], m[3], String(ms), hexOf(m[5]), d + "-" + hexOf(m[6]), m[7]].join(".");
+  var back = ["i", b64uOf(hexOf(m[1])), m[2], m[3], ms.toString(36), b64uOf(hexOf(m[5])), b64uOf(hexOf(m[6])), m[7]].join(".");
+  return Number.isSafeInteger(ms) && back === s ? line : s;
+}
 async function check() {
   var out = document.getElementById("out"), all = document.getElementById("line").value.trim();
-  var two = all.split(/\s*(?=stk1\.pq\.)/), t = two[0].trim(), pq = (two[1] || "").trim(), p = t.split(".");   /* the line, and a sealed invoice's second line under it */
+  var two = all.split(/\s*(?=stk1\.pq\.)/), t = unpack(two[0].trim()), pq = (two[1] || "").trim(), p = t.split(".");   /* the line, and a sealed invoice's second line under it */
   function say(m) { out.textContent = m; }
   function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
   say("");

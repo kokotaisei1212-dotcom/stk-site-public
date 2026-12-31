@@ -25,8 +25,8 @@
                invoice.amount_due \n
                invoice.currency )</pre>
 <h3>On the invoice</h3>
-<pre>Invoice fingerprint   &lt;seal&gt;
-Recorded by an independent party on &lt;time_ms, as YYYY-MM-DD HH:MM UTC&gt;  &middot;  stk-evidence.com/verify#&lt;the stk1.inv line&gt;</pre>
+<pre>stk-evidence.com/verify#i.&lt;seal&gt;.&lt;amount&gt;.&lt;currency&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid's hex&gt;.&lt;sig&gt;
+base64url: seal, account, kid's hex  &middot;  base 36: time_ms</pre>
 <h2 id="pq">Second signature</h2>
 <pre class="code">stk1.pq.&lt;kid&gt;.&lt;sig&gt;</pre>
 </div>
