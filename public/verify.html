@@ -74,7 +74,10 @@ function unpack(s) {
   return Number.isSafeInteger(ms) && back === s ? line : s;
 }
 async function check() {
-  var out = document.getElementById("out"), all = document.getElementById("line").value.trim();
+  var out = document.getElementById("out"), all = document.getElementById("line").value.replace(/\s+/g, "");
+  /* CEO 2026-12-31: spaces and line breaks dropped before reading (a line copied from a PDF, or written with spaces to
+     break there); a line given with its address in front (stk-evidence.com/verify#...) read from after the # */
+  if (all.indexOf("#") >= 0) all = all.slice(all.lastIndexOf("#") + 1);
   var two = all.split(/\s*(?=stk1\.pq\.)/), t = unpack(two[0].trim()), pq = (two[1] || "").trim(), p = t.split(".");   /* the line, and a sealed invoice's second line under it */
   function say(m) { out.textContent = m; }
   function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
