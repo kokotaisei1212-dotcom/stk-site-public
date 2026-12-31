@@ -95,8 +95,13 @@ async function check() {
     return say("Not valid: its time_ms is not on the day its kid begins with.");
   if (what === "statement" && kid.slice(0, 8) < ended(p[3]))
     return say("Not valid: its kid's day is before its period ended.");
-  /* CEO 2026-12-30: each key from the API, read once; not read: said so */
+  /* CEO 2026-12-31: each key from the site's own copy first (/keys/<kid>.json, served without the API), from the API only
+     when the site has none; read from neither: said so */
   async function getKey(id) {
+    try {
+      var s = await fetch("/keys/" + id + ".json", {cache: "no-store"});
+      if (s.ok) return await s.json();
+    } catch (x) {}
     var r = await fetch("https://api.stk-evidence.com/keys/" + id + ".json", {cache: "no-store"});
     if (r.status === 404) return null;
     if (!r.ok) throw 0;
@@ -104,7 +109,7 @@ async function check() {
   }
   var k, qk = null;
   try { k = await getKey(kid); if (pq) qk = await getKey(q[2]); }
-  catch (x) { return say("The key " + (k ? q[2] : kid) + " could not be read from api.stk-evidence.com, so nothing was checked."); }
+  catch (x) { return say("The key " + (k ? q[2] : kid) + " could not be read from stk-evidence.com or api.stk-evidence.com, so nothing was checked."); }
   if (!k || (pq && (!qk || qk.algorithm !== "ML-DSA-65"))) return say(what === "invoice" ? NOT_AS : "Not valid: no key " + kid + ".");
   if (k.invalid) return say("Not valid: key " + kid + " is marked invalid.");
   var key, sig;
