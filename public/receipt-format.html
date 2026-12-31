@@ -26,8 +26,8 @@
                invoice.amount_due \n
                invoice.currency )</pre>
 <h3>On the invoice</h3>
-<pre>stk-evidence.com/verify#i.&lt;seal&gt;.&lt;amount&gt;.&lt;currency&gt;.&lt;time_ms&gt;.&lt;account&gt;.&lt;kid's hex&gt;.&lt;sig&gt;
-base64url: seal, account, kid's hex  &middot;  base 36: time_ms</pre>
+<pre>&lt;host&gt;/verify#&lt;code&gt;
+code: 10 characters, base64url, the third line of POST /v1/seal's answer  &middot;  /r/&lt;code&gt;: the sealed invoice's line</pre>
 <p>The verify page can be served under your own host name.</p>
 <h2 id="pq">Second signature</h2>
 <pre class="code">stk1.pq.&lt;kid&gt;.&lt;sig&gt;</pre>

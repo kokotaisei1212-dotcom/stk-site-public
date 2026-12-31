@@ -108,10 +108,22 @@ async function fromInvoice() {   /* the fingerprint from the fields; null when n
   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
 }
 async function check() {
-  var out = document.getElementById("out"), all = document.getElementById("line").value.replace(/\s+/g, "");
+  var out = document.getElementById("out"), raw = document.getElementById("line").value.trim().split(/\s*\n\s*/);
+  /* CEO 2026-12-31: POST /v1/seal's whole answer pasted: its last line, the short code, dropped (the lines above it are read) */
+  if (raw.length > 1 && /^stk1\./.test(raw[raw.length - 2]) && /^[A-Za-z0-9_-]{10}$/.test(raw[raw.length - 1])) raw.pop();
+  var all = raw.join("\n").replace(/\s+/g, "");
   /* CEO 2026-12-31: spaces and line breaks dropped before reading (a line copied from a PDF, or written with spaces to
      break there); a line given with its address in front (<host>/verify#...) read from after the # */
   if (all.indexOf("#") >= 0) all = all.slice(all.lastIndexOf("#") + 1);
+  /* CEO 2026-12-31: a short code (10 characters of base64url, <host>/verify#<code>): its line read from the host serving this
+     page (/r/<code>), then checked as the line itself, the same answer */
+  if (/^[A-Za-z0-9_-]{10}$/.test(all)) {
+    var got = null;
+    try { got = await fetch("/r/" + all, {cache: "no-store"}); } catch (x) {}
+    if (got && got.status === 404) return say("No line has this code. Check with whoever issued the invoice.");
+    if (!got || !got.ok) return say("The line of this code could not be read, so nothing was checked.");
+    all = (await got.text()).trim();
+  }
   var two = all.split(/\s*(?=stk1\.pq\.)/), t = unpack(two[0].trim()), pq = (two[1] || "").trim(), p = t.split(".");   /* the line, and a sealed invoice's second line under it */
   function say(m) { out.textContent = m; }
   function b64(x) { return Uint8Array.from(atob(x), function (c) { return c.charCodeAt(0); }); }
