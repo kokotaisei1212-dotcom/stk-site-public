@@ -16,6 +16,7 @@
 <p>0.01% of the amount of each invoice sealed. Charged monthly.</p>
 <p><label for="acct">Account</label> <input id="acct" maxlength="16" autocomplete="off" spellcheck="false"></p>
 <p><a id="pay">Add a payment method</a></p>
+<p id="no"></p>
 </div>
 <style>
 #acct{font-family:var(--mono);font-size:15px;width:18ch;padding:6px 8px;border:1px solid #000000;border-radius:6px}
@@ -23,12 +24,17 @@
 </style>
 <script>
 /* CEO 2026-12-30: registration only. The account's id (the second line of POST /v1/keys), typed here, goes to Stripe's
-   page as client_reference_id; no key here, no call to the API. */
+   page as client_reference_id; no key here. CEO 2027-01-01: linked only once /a/<id> on this host says the account exists. */
 var LINK = "https://buy.stripe.com/14AcN5bFE1QSgnt5ErfQI0b";
-var i = document.getElementById("acct"), a = document.getElementById("pay");
+var i = document.getElementById("acct"), a = document.getElementById("pay"), no = document.getElementById("no");
 function set() {
   var v = i.value.trim().toLowerCase();
-  if (/^[0-9a-f]{16}$/.test(v)) a.href = LINK + "?client_reference_id=" + v; else a.removeAttribute("href");
+  a.removeAttribute("href"); no.textContent = "";
+  if (!/^[0-9a-f]{16}$/.test(v)) return;
+  fetch("/a/" + v).then(function (r) {
+    if (i.value.trim().toLowerCase() !== v) return;
+    if (r.status === 204) a.href = LINK + "?client_reference_id=" + v; else no.textContent = "No account has this id.";
+  }, function () { no.textContent = "Not checked. Try again in a minute."; });
 }
 i.addEventListener("input", set);
 set();
