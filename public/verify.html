@@ -121,7 +121,7 @@ function sinceLine(a, lm) {   /* lm: the line's own month, YYYY-MM, as the oldes
       if (!r.ok) return "";
       var j = await r.json(), s = j && j.account === a ? j.sealing_since : null;
       if (typeof s !== "string" || !/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(s)) return "";
-      return s < lm ? "Sealing invoices since " + MONTHS[+s.slice(5) - 1] + " " + s.slice(0, 4) + "." : s === lm ? "Sealing invoices since this month." : "";
+      return s <= lm ? "Sealing invoices since " + MONTHS[+s.slice(5) - 1] + " " + s.slice(0, 4) + "." : "";   /* CEO 2027-01-02 (later): always the month's name, read later as it was meant */
     } catch (x) { return ""; }
   })()]).then(function (x) { clearTimeout(t); return x; });
 }
