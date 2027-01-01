@@ -31,6 +31,7 @@
 <script type="module">import { ml_dsa65 } from "@noble/post-quantum/ml-dsa.js"; globalThis.MLDSA65 = ml_dsa65; dispatchEvent(new Event("mldsa"));</script>
 <script>
 /* CEO 2026-12-21: one line checked in this browser, nothing sent; the only request the key's JSON, from the host serving this page (CEO 2026-12-31).
+   CEO 2027-01-02: and, once a line checks out, its account's /a/<account>.json from the same host (sinceLine).
    CEO 2026-12-25: a receipt (6 parts) or a statement (7 parts, stk1.stmt.), told apart by the line itself */
 function kind(p) {
   if (p.length === 6 && p[0] === "stk1" && /^[0-9a-f]{64}$/.test(p[1]) && /^[0-9]{1,15}$/.test(p[2]) && /^[0-9]{8}-[0-9a-f]+$/.test(p[4])) return "receipt";
@@ -107,7 +108,26 @@ async function fromInvoice() {   /* the fingerprint from the fields; null when n
   var text = [seller, buyer].concat([].concat.apply([], items)).concat([amount, cur]).join("\n");
   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
 }
+/* CEO 2027-01-02: once a line checks out, one line under the answer: since when its account seals, read from the host serving
+   this page (/a/<account>.json) as the key is; the month and year only (no day, no count, no amount); not read in time, not
+   found, or anything else: nothing said, and the answer above as it is */
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function sinceLine(a, lm) {   /* lm: the line's own month, YYYY-MM, as the oldest month is (UTC) */
+  if (!/^[0-9a-f]{16}$/.test(a)) return Promise.resolve("");
+  var t, wait = new Promise(function (r) { t = setTimeout(function () { r(""); }, 3000); });   /* 3 seconds at most */
+  return Promise.race([wait, (async function () {
+    try {
+      var r = await fetch("/a/" + a + ".json", {cache: "no-store"});
+      if (!r.ok) return "";
+      var j = await r.json(), s = j && j.account === a ? j.sealing_since : null;
+      if (typeof s !== "string" || !/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(s)) return "";
+      return s < lm ? "Sealing invoices since " + MONTHS[+s.slice(5) - 1] + " " + s.slice(0, 4) + "." : s === lm ? "Sealing invoices since this month." : "";
+    } catch (x) { return ""; }
+  })()]).then(function (x) { clearTimeout(t); return x; });
+}
+var asked = 0;
 async function check() {
+  var no = ++asked;
   var out = document.getElementById("out"), raw = document.getElementById("line").value.trim().split(/\s*\n\s*/);
   /* CEO 2026-12-31: POST /v1/seal's whole answer pasted: its last line, the short code, dropped (the lines above it are read) */
   if (raw.length > 1 && /^stk1\./.test(raw[raw.length - 2]) && /^[A-Za-z0-9_-]{10}$/.test(raw[raw.length - 1])) raw.pop();
@@ -170,11 +190,17 @@ async function check() {
   }   /* CEO 2026-12-30: only what was checked; nothing about a signature not given */
   var mine = what === "invoice" ? await fromInvoice() : null;
   history.replaceState(null, "", "#" + t + (pq ? "%0A" + pq : ""));   /* the address is now the link to this line (and its second line) */
-  say(what === "receipt" ? "Valid receipt: signed with key " + kid + "."
+  var said = what === "receipt" ? "Valid receipt: signed with key " + kid + "."
       : what === "invoice" ? sigs + "\n  " + money(p[3], p[4]) + "\n  Recorded at   " + utc(p[5]) + "\n  fingerprint   " + p[2].slice(0, 8) + "\u2026" + p[2].slice(-4)
         + (mine === null ? "" : "\n  from invoice  " + (mine ? mine.slice(0, 8) + "\u2026" + mine.slice(-4) + (mine === p[2] ? "  \u2713 the same" : "  \u2717 not the same") : "not all filled"))
         + "\n\nCompare this amount with the invoice in hand. If it differs by one cent, this receipt is not that invoice\u2019s."
-      : "Valid statement: account " + p[2] + ", " + p[3] + ", " + BigInt(p[4]).toLocaleString("en-US") + " counted actions, signed with key " + kid + ".");
+      : "Valid statement: account " + p[2] + ", " + p[3] + ", " + BigInt(p[4]).toLocaleString("en-US") + " counted actions, signed with key " + kid + ".";
+  say(said);   /* the answer first; the line under it only when it comes, and only while this answer is still the one shown */
+  /* CEO 2027-01-02 (later): a receipt's and a sealed invoice's month from its time_ms (UTC), as the oldest month is made;
+     a statement's the month it was signed in (its key's day) */
+  var lm = what === "statement" ? kid.slice(0, 4) + "-" + kid.slice(4, 6) : new Date(+p[what === "receipt" ? 2 : 5]).toISOString().slice(0, 7);
+  var since = await sinceLine(what === "receipt" ? p[3] : what === "invoice" ? p[6] : p[2], lm);
+  if (since && no === asked && out.textContent === said) say(said + "\n" + since);
   /* CEO 2026-12-29 (later): no registration line; registration is a payment, not evidence */
 }
 document.querySelector("#check button").addEventListener("click", check);
