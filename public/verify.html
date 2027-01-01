@@ -16,7 +16,7 @@
 <label for="seller">Seller</label><br><input id="seller" autocomplete="off" spellcheck="false" size="40"><br>
 <label for="buyer">Bill to</label><br><input id="buyer" autocomplete="off" spellcheck="false" size="40"><br>
 <label for="items">Description and amount, one line each</label><br><textarea id="items" rows="4" cols="50" spellcheck="false"></textarea><br>
-<label for="due">Amount due</label><br><input id="due" autocomplete="off" spellcheck="false" size="20"><br>
+<label for="due">Total</label><br><input id="due" autocomplete="off" spellcheck="false" size="20"><br>
 </details>
 <button type="button">Check</button>
 <p id="out" aria-live="polite"></p>
@@ -78,7 +78,7 @@ function unpack(s) {
   return Number.isSafeInteger(ms) && back === s ? line : s;
 }
 /* CEO 2026-12-31: by choice, the fingerprint made again from what the invoice shows (seller, bill to, each line's description
-   and amount, amount due and its currency) and set beside the line's: sha256 of them, one a line, the lines sorted */
+   and amount, total and its currency) and set beside the line's: sha256 of them, one a line, the lines sorted */
 function units(text, cur) {   /* "$1,250.00" in usd: "125000" (the smallest unit), or "" */
   var d = 2;
   try { d = new Intl.NumberFormat("en-US", {style: "currency", currency: cur.toUpperCase()}).resolvedOptions().maximumFractionDigits; } catch (x) { return ""; }

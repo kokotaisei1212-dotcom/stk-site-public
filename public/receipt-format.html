@@ -23,7 +23,7 @@
 <pre class="code">seal = sha256( invoice.account_name \n
                invoice.customer_name \n
                each line, sorted by description then amount: its description \n its amount \n
-               invoice.amount_due \n
+               invoice.total \n
                invoice.currency )</pre>
 <h3>On the invoice</h3>
 <pre>&lt;host&gt;/verify#&lt;code&gt;
