@@ -14,7 +14,7 @@
 <div class="doc">
 <div class="eyebrow">Privacy Policy</div>
 <h1>Privacy Policy</h1>
-<p class="muted">Last updated: December 30, 2026.</p>
+<p class="muted">Last updated: January 1, 2027.</p>
 
 <h2>1. Who provides STK</h2>
 <p>STK is provided by Taisei Izawa (井澤大成), an individual in Toyama, Japan.</p>
@@ -23,7 +23,7 @@ For legal notices only. Not for support.</p>
 
 <h2>2. Your account</h2>
 <p>When a key is made, STK keeps on its disk, for good, a keyed hash of it (HMAC-SHA256) and the id of its account, made with it, and then the account's total of counted STK actions. The key itself is not kept: only a keyed hash of it. The API asks for no email address, no name, and no card or bank account.</p>
-<p>An account can be registered on Stripe's page, from a link STK gives you. STK keeps nothing of a registration, and from 2026-12-30 reads nothing of it from Stripe. That page asks for an email address, a name and a billing address, and a card or a US bank account (you sign in to your bank through Stripe), and the authorization to charge or debit it; Stripe keeps them. Of a card, STK sees its brand, its last 4 digits and its expiry month only; of a bank account, the bank's name and its last 4 digits only.</p>
+<p>An account can be registered on Stripe's page, from a link STK gives you. STK keeps nothing of a registration. Until STK gives its server a key to Stripe, the server reads nothing from Stripe; from then on, once a month, to bill the 0.01% fee, it reads from Stripe the registrations made from its link, with what Stripe gives with them (the email address, name, billing address and payment method among them), and keeps none of it. That page asks for an email address, a name and a billing address, and a card or a US bank account (you sign in to your bank through Stripe), and the authorization to charge or debit it; Stripe keeps them.</p>
 <p>With each call, STK receives the IP address of the connection. STK does not keep it.</p>
 
 
@@ -37,11 +37,11 @@ For legal notices only. Not for support.</p>
 <p>The companies on <a href="/subprocessors">Subprocessors</a>. Nobody else.</p>
 
 <h2>6. How long</h2>
-<p>STK receives and keeps no row. For each sealed invoice (POST /v1/seal), STK keeps no line and no seal: the lines are given once, and their holder keeps them. STK keeps, for good, one row for each account, UTC month and currency: the number of invoices sealed and the sum of their amounts. STK keeps, on its disk at Render, until the UTC month it was counted in closes (00:10 UTC on the first day of the next month; deleted within the hour after): a fingerprint of each seal counted (the first 128 bits of SHA-256 of your account and the seal, 80 bits for a seal counted from 2026-12-22 11:03 UTC to 2026-12-25 04:42:40 UTC; the seal cannot be read back from it), with its first receipt's time and key and your account's number, to count each seal once in its month (a seal counted before 2026-12-22 11:03 UTC: its first 128 bits). STK keeps for good: from when a key is made, a keyed hash of it, its account's id and the account's total; and your account's counted STK actions of each day, and each month's and quarter's statement as first given.</p>
-<p>An account registered for paying has its email address, its card or bank account and its invoices at Stripe, kept by Stripe as payment records. From 2026-12-30, STK's server sends Stripe nothing (<a href="/subprocessors">Subprocessors</a>).</p>
+<p>STK receives and keeps no row. For each sealed invoice (POST /v1/seal), STK keeps, for good, its first line (its seal, amount, currency, time and account) and its code. STK keeps, for good, one row for each account, UTC month and currency: the number of invoices sealed and the sum of their amounts; and, for each account billed, each UTC month and currency: its fee, the fee carried to the next month and the ids of its invoices at Stripe. STK keeps, on its disk at Render, until the UTC month it was counted in closes (00:10 UTC on the first day of the next month; deleted within the hour after): a fingerprint of each seal counted (the first 128 bits of SHA-256 of your account and the seal, 80 bits for a seal counted from 2026-12-22 11:03 UTC to 2026-12-25 04:42:40 UTC; the seal cannot be read back from it), with its first receipt's time and key and your account's number, to count each seal once in its month (a seal counted before 2026-12-22 11:03 UTC: its first 128 bits). STK keeps for good: from when a key is made, a keyed hash of it, its account's id and the account's total; and your account's counted STK actions of each day, and each month's and quarter's statement as first given.</p>
+<p>An account registered for paying has its email address, its card or bank account and its invoices at Stripe, kept by Stripe as payment records. STK's server sends Stripe only each month's invoices of the 0.01% fee, with each one's account, month, currency and sum sealed (<a href="/subprocessors">Subprocessors</a>).</p>
 
 <h2>7. Your rights</h2>
-<p>What STK keeps about your account is on its disk (section 6): the keys' hashes, the account's id and its counts; no email address. STK holds no row and nothing of your customers, so it has none of that to give, correct or delete. For an account registered for paying, your rights reach what Stripe holds for it too (section 6): its email address, name, billing address and card or bank account, and the monthly counts sent to it, which STK can have Stripe give, correct or delete, except what Stripe must keep as payment records.</p>
+<p>What STK keeps about your account is on its disk (section 6): the keys' hashes, the account's id, its counts, its sealed invoices' first lines and codes, and its fees billed and carried; no email address. STK holds no row and nothing of your customers, so it has none of that to give, correct or delete. For an account registered for paying, your rights reach what Stripe holds for it too (section 6): its email address, name, billing address and card or bank account, and the monthly counts and invoices sent to it, which STK can have Stripe give, correct or delete, except what Stripe must keep as payment records.</p>
 
 <h2>8. Changes</h2>
 <p>STK posts changes on this page with a new date.</p>
