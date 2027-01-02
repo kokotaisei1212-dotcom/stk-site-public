@@ -14,7 +14,7 @@
 <div class="doc" id="dpa">
 <div class="eyebrow">DPA</div>
 <h1>Data Processing Agreement</h1>
-<p class="muted">Version of January 1, 2027.</p>
+<p class="muted">Version of January 2, 2027.</p>
 <p>This agreement is the same for every company and is not negotiated.</p>
 
 <h2>1. Parties and scope</h2>
@@ -27,7 +27,7 @@ For legal notices only. Not for support.</p>
 <h2>2. The processing</h2>
 <div class="table"><table>
   <tbody>
-    <tr><td><strong>Purpose</strong></td><td>For each STK action your code sends, to count it and sign a receipt of its seal (SHA-256 of a string only you and the other side know and the id of the one STK action, from which nothing can be read back without that string, which STK is never sent) with the time STK signed it; and to count your account's STK actions (as defined in the Terms, section 5), for its total and its statements; for each invoice your code seals (POST /v1/seal), to sign its line and keep it with its code; and to charge the 0.01% fee through Stripe (Terms, section 6).</td></tr>
+    <tr><td><strong>Purpose</strong></td><td>For each STK action your code sends, to count it and sign a receipt of its seal (SHA-256 of a string only you and the other side know and the id of the one STK action, from which nothing can be read back without that string, which STK is never sent) with the time STK signed it; and to count your account's STK actions (as defined in the Terms, section 5), for its total and its statements; for each invoice your code seals (POST /v1/seal), to sign its line and keep it with its code; and to charge the fee through Stripe (Terms, section 6).</td></tr>
     <tr><td><strong>Data subjects</strong></td><td>The customers who contact you, only through what your code puts in its rows; STK receives no row, only its seal; and the person whose email address an account registered for paying uses (on Stripe's page, Privacy section 2).</td></tr>
     <tr><td><strong>Personal data</strong></td><td>STK receives: in a count, exactly <code>seal</code>; with a call, its key, if it has one, and the address of the connection, which STK does not keep. A count with any other field is refused. STK does not receive the conversation, any name of your customer, the content of the case, or any value, but a sealed invoice's amount and currency: of the customers who contact you, none is asked for. Of you, STK keeps the hashes of your keys, your account's id, your sealed invoices' first lines and codes, and your fees billed and carried (<a href="/privacy">Privacy</a>).</td></tr>
     <tr><td><strong>Special categories</strong></td><td>Not intended. Do not put health or other special-category data, or a customer's name, in your rows: STK receives only their seals, which do not show them, but your rows are your records.</td></tr>

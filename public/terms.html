@@ -14,7 +14,7 @@
 <div class="doc">
 <div class="eyebrow">Terms of Service</div>
 <h1>Terms of Service</h1>
-<p class="muted">Last updated: January 1, 2027.</p>
+<p class="muted">Last updated: January 2, 2027.</p>
 
 <h2 id="who">1. Who provides STK</h2>
 <p>STK is a service provided by Taisei Izawa (井澤大成), an individual in Toyama, Japan. In these terms, "STK" means its provider, or the service, as the context requires.</p>
@@ -40,13 +40,13 @@
 <p id="lock">If one of STK's signing keys fails the check with keys.json, STK never signs with it: it signs with the day's other key, which passes; if no key of the day passes, a count is answered with an error, never with a receipt that does not pass the check.</p>
 
 <h2 id="fees">6. Fees</h2>
-<p id="seal-fee">0.01% of the amount of each invoice sealed. Charged monthly.</p>
+<p id="seal-fee">0.01% of the amount of each invoice sealed in January 2027. 0.1% from February 2027. Charged monthly.</p>
 <p>And $0.00001 per finished STK action (100,000 counted for $1). The rest of this section is what that means exactly.</p>
 <p>The same for everyone. No minimum, no term, no discount. United States.</p>
 <p>The price of the UTC day it is counted on, for each counted STK action (section 5): each seal your key sent to <code>POST /v1/count</code> that STK counted and signed (the same seal twice in its UTC month is one; section 5). A seal STK did not sign is not counted. Each counted STK action is written to STK's disk before its receipt is given. A seal written to the disk whose receipt did not reach you is counted; sent again, it gets that receipt. A seal is counted once in its UTC month. STK does not see your row, so it counts each STK action whatever the row says. The price is the same for every company; nothing you send changes it.</p>
 <p id="price-changes">Price is published per action, and per invoice sealed. A new price applies from the UTC day it is published in these terms, to every STK action counted on that day and after; an invoice sealed is charged at the percentage of the UTC month it was sealed in, and a new percentage is published before its month begins; you can stop at any time (section 11).</p>
 <p id="interest">STK's fee rises with the count and with the amounts sealed. STK cannot add a count on its own: every count comes from a call the reporting company makes.</p>
-<p id="pay">Once a UTC month has ended, STK charges its 0.01% to the payment method of each account registered on Stripe's page, through Stripe, each currency apart, rounded down to the currency's smallest unit. A month whose charge is under Stripe's least charge in its currency, or in a currency with no least charge known, is added to the next month. An account not registered, or with no payment method, is not charged. GET /v1/sealed gives, signed, the sums each charge is made on. Counting, signing, the receipts and the statements are the same whether or not anything is paid.</p>
+<p id="pay">Once a UTC month has ended, STK charges that month's percentage to the payment method of each account registered on Stripe's page, through Stripe, each currency apart, rounded down to the currency's smallest unit. A month whose charge is under Stripe's least charge in its currency, or in a currency with no least charge known, is added to the next month. An account not registered, or with no payment method, is not charged. GET /v1/sealed gives, signed, the sums each charge is made on. Counting, signing, the receipts and the statements are the same whether or not anything is paid.</p>
 <p id="refunds">STK makes no refund on request. What you pay is set by the number of STK actions STK counted and signed and by the invoices sealed, and you can check each one, line by line.</p>
 
 <h2>7. What reaches other companies</h2>
